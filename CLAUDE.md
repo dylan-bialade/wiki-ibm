@@ -104,6 +104,8 @@ Tout document déposé dans `docs/apports/` ou `contributions/` est évalué par
 - N'exécute ni n'extrais zips ou `.exe` des ressources brutes ; ne publie pas de secret, d'identifiant ni de donnée personnelle ; ne reproduis pas de longs passages de job-i.fr ou d'IBM.
 - N'invente pas de commande CL, de message ou de fonction : vérifie sur job-i.fr.
 
+**Liens stables** : `liens.json` est utilisé par des outils extérieurs au wiki. Après tout déplacement ou renommage dans `docs/`, lance `scripts/Verify-Liens.ps1 -Corriger` et corrige les erreurs restantes. Ne renomme ni ne supprime jamais un identifiant (voir `docs/README.md`).
+
 ## 8. Remontée automatique au wiki (sans attendre qu'on te le demande)
 Dès que tu détectes, **pendant n'importe quelle tâche**, une information qui manque au wiki ou qui le contredit, remonte-la **toi-même**, puis dis-le dans le chat (« Remonté au wiki : <fichier> »).
 - **À remonter** : (a) une information **vérifiée** (job-i.fr, ibm.com, ou résultat de test confirmé par l'utilisateur) absente des fiches ; (b) une erreur ou une contradiction dans une fiche ou une page ; (c) un exemple de code que l'utilisateur confirme avoir compilé et testé ; (d) un mot-clé ou un cas « non vérifié » que tu viens de vérifier (ou que tu n'as pas pu vérifier, à remonter comme manque).

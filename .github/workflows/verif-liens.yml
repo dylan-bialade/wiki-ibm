@@ -1,0 +1,18 @@
+name: Verifier les liens stables
+# Bloque le deplacement d'une page qui laisserait liens.json (utilise par des outils exterieurs) pointer dans le vide.
+on:
+  pull_request:
+    paths: ['docs/**', 'liens.json', 'scripts/Verify-Liens.ps1']
+  push:
+    branches: [main]
+    paths: ['docs/**', 'liens.json', 'scripts/Verify-Liens.ps1']
+permissions:
+  contents: read
+jobs:
+  liens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chaque identifiant de liens.json mene a une page existante
+        shell: pwsh
+        run: ./scripts/Verify-Liens.ps1
