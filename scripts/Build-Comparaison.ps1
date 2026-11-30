@@ -1,6 +1,6 @@
 # Build-Comparaison.ps1 - Rend visibles les "facons de faire" differentes entre bibliotheques :
-#  - docs/COMPARAISON-BIBLIOTHEQUES.md + docs/comparaisons/<MEMBRE>.md : meme membre dans plusieurs bibliotheques (identique ou different, similarite, techniques)
-#  - docs/CYCLE-GAP-EXEMPLES.md : sources RPG qui utilisent le cycle (fichier primaire IP, niveaux L1-L9, 1P, OF, LR)
+#  - docs/exemples/COMPARAISON-BIBLIOTHEQUES.md + docs/exemples/comparaisons/<MEMBRE>.md : meme membre dans plusieurs bibliotheques (identique ou different, similarite, techniques)
+#  - docs/exemples/CYCLE-GAP-EXEMPLES.md : sources RPG qui utilisent le cycle (fichier primaire IP, niveaux L1-L9, 1P, OF, LR)
 # Lecture seule sur sources/ ; ne modifie rien d'autre que les fichiers generes ci-dessus. ASCII uniquement.
 param([string]$Root)
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
@@ -25,7 +25,7 @@ foreach ($f in (Sort-By @(Get-ChildItem (Join-Path $Root 'sources') -Recurse -Fi
 }
 
 # ---- 1) meme membre dans plusieurs bibliotheques
-$cdir = Join-Path $Root 'docs/comparaisons'
+$cdir = Join-Path $Root 'docs/exemples/comparaisons'
 New-Item -ItemType Directory -Force $cdir | Out-Null
 Get-ChildItem $cdir -Filter *.md -ErrorAction SilentlyContinue | Remove-Item -Force
 $idx = New-Object System.Collections.ArrayList
@@ -45,7 +45,7 @@ foreach ($g in $groups) {
   foreach ($v in (Sort-By @($g.Group) { $_.Lib + '|' + $_.Path })) {
     $inter = 0; foreach ($x in $v.Set) { if ($ref.Set.Contains($x)) { $inter++ } }
     $union = $v.Set.Count + $ref.Set.Count - $inter; $sim = if ($union -gt 0) { [int](100 * $inter / $union) } else { 100 }
-    [void]$p.Add("| $($v.Lib) | $($v.Fichier) | $($v.Type) | $($v.Lines) | $sim % | $($v.Tech -join ', ') | [$($v.Path.Split('/')[-1])](../../$($v.Path)) |")
+    [void]$p.Add("| $($v.Lib) | $($v.Fichier) | $($v.Type) | $($v.Lines) | $sim % | $($v.Tech -join ', ') | [$($v.Path.Split('/')[-1])](../../../$($v.Path)) |")
   }
   [void]$p.Add('')
   $all = @($g.Group | ForEach-Object { $_.Tech } | Select-Object -Unique)
@@ -58,7 +58,7 @@ foreach ($g in $groups) {
   [void]$p.Add('## Codes'); [void]$p.Add('')
   foreach ($v in (Sort-By @($g.Group) { $_.Lib + '|' + $_.Path })) {
     [void]$p.Add("### $($v.Lib) ($($v.Type), $($v.Lines) lignes)"); [void]$p.Add('')
-    if ($v.Lines -le 150) { [void]$p.Add($fence + 'text'); foreach ($c in $v.Code) { [void]$p.Add($c) }; [void]$p.Add($fence) } else { [void]$p.Add("_Long : voir [$($v.Path.Split('/')[-1])](../../$($v.Path))._") }
+    if ($v.Lines -le 150) { [void]$p.Add($fence + 'text'); foreach ($c in $v.Code) { [void]$p.Add($c) }; [void]$p.Add($fence) } else { [void]$p.Add("_Long : voir [$($v.Path.Split('/')[-1])](../../../$($v.Path))._") }
     [void]$p.Add('')
   }
   [IO.File]::WriteAllText((Join-Path $cdir (($g.Name -replace '[^A-Za-z0-9_-]','_') + '.md')), (($p -join "`n").TrimEnd() + "`n"), $utf8)
@@ -72,7 +72,7 @@ $m = New-Object System.Collections.ArrayList
 [void]$m.Add(''); [void]$m.Add('Les contributions de collaborateurs sont comparees dans [VARIANTES](VARIANTES.md). Exemples du cycle RPG : [CYCLE-GAP-EXEMPLES](CYCLE-GAP-EXEMPLES.md).'); [void]$m.Add('')
 [void]$m.Add('| Membre | Bibliotheques | Versions distinctes | Lignes | Techniques differentes | Types |'); [void]$m.Add('|---|---|---|---|---|---|')
 foreach ($r in $idx) { [void]$m.Add($r) }
-[IO.File]::WriteAllText((Join-Path $Root 'docs/COMPARAISON-BIBLIOTHEQUES.md'), (($m -join "`n").TrimEnd() + "`n"), $utf8)
+[IO.File]::WriteAllText((Join-Path $Root 'docs/exemples/COMPARAISON-BIBLIOTHEQUES.md'), (($m -join "`n").TrimEnd() + "`n"), $utf8)
 
 # ---- 2) exemples du cycle RPG
 $cy = New-Object System.Collections.ArrayList
@@ -95,14 +95,14 @@ foreach ($it in ($items | Where-Object { $_.Type -like 'RPG/*' -and $_.Type -not
 }
 $c = New-Object System.Collections.ArrayList
 [void]$c.Add('# Exemples du cycle RPG (cycle GAP) dans les bibliotheques'); [void]$c.Add('')
-[void]$c.Add("Genere le $(Get-Date -Format 'yyyy-MM-dd HH:mm'). Detection : un fichier **primaire** (IP) ou **secondaire** (IS) en specification F dans un source en colonnes. Explication du cycle : [fiche 03](cheatsheets/03-rpg-par-version.md) et [job-i.fr](https://job-i.fr/cycle-gap-rpg). Detection heuristique : a confirmer en ouvrant le source.")
+[void]$c.Add("Genere le $(Get-Date -Format 'yyyy-MM-dd HH:mm'). Detection : un fichier **primaire** (IP) ou **secondaire** (IS) en specification F dans un source en colonnes. Explication du cycle : [fiche 03](../cheatsheets/03-rpg-par-version.md) et [job-i.fr](https://job-i.fr/cycle-gap-rpg). Detection heuristique : a confirmer en ouvrant le source.")
 [void]$c.Add('')
 if ($cy.Count -eq 0) { [void]$c.Add('_Aucun source avec fichier primaire detecte._') } else {
   [void]$c.Add('| Bibliotheque | Membre | Type | Lignes | Primaire (IP) | Secondaire (IS) | Niveaux (L1-L9) | 1P | OF | Source |'); [void]$c.Add('|---|---|---|---|---|---|---|---|---|---|')
   foreach ($x in (Sort-By @($cy) { $_.It.Lib + '|' + $_.It.Membre + '|' + $_.It.Path })) {
     $yn = { param($b) if ($b) { 'oui' } else { '-' } }
-    [void]$c.Add("| $($x.It.Lib) | $($x.It.Membre) | $($x.It.Type) | $($x.It.Lines) | $(& $yn $x.IP) | $(& $yn $x.IS) | $(($x.Lv -join ' ')) | $(& $yn $x.P1) | $(& $yn $x.OF) | [$($x.It.Path.Split('/')[-1])](../$($x.It.Path)) |")
+    [void]$c.Add("| $($x.It.Lib) | $($x.It.Membre) | $($x.It.Type) | $($x.It.Lines) | $(& $yn $x.IP) | $(& $yn $x.IS) | $(($x.Lv -join ' ')) | $(& $yn $x.P1) | $(& $yn $x.OF) | [$($x.It.Path.Split('/')[-1])](../../$($x.It.Path.Replace('#','%23'))) |")
   }
 }
-[IO.File]::WriteAllText((Join-Path $Root 'docs/CYCLE-GAP-EXEMPLES.md'), (($c -join "`n").TrimEnd() + "`n"), $utf8)
+[IO.File]::WriteAllText((Join-Path $Root 'docs/exemples/CYCLE-GAP-EXEMPLES.md'), (($c -join "`n").TrimEnd() + "`n"), $utf8)
 Write-Output "OK : $($items.Count) sources lues ; $($groups.Count) membres communs ($nDiff differents, $nIdent identiques) ; $($cy.Count) source(s) avec cycle (fichier primaire/secondaire)."

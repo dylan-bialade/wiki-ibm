@@ -35,16 +35,16 @@
 
 - [Fiche 03 : RPG par version](../cheatsheets/03-rpg-par-version.md)
 - [Fiche 06 : cycle et sous-routines](../cheatsheets/06-cycle-rpg-et-sous-routines.md)
-- [Cycle RPG III (cours, exemples, full free)](../CYCLE-RPG.md)
-- [Impression RPG (état à cycle, PRTCTL)](../IMPRESSION-RPG.md)
+- [Cycle RPG III (cours, exemples, full free)](../guides/CYCLE-RPG.md)
+- [Impression RPG (état à cycle, PRTCTL)](../guides/IMPRESSION-RPG.md)
 - [Cours détaillé de cette partie (synthèses sourcées)](#cours-détaillé)
 
 ## L'essentiel (vérifié dans le wiki)
 
-- **Cycle** : un tour = en-têtes/détail, lecture, totaux, test `LR`, transfert des zones, calculs de détail ; le total d'un groupe est calculé **avant** le transfert des zones du nouvel enregistrement ([cours du cycle](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)).
-- **Spécification O** : type en col. 15, espaces en 17-18, saut en 19-20, indicateurs en 23-31, zone en 32-37, code d'édition en 38, `B` en 39, position de fin en 40-43, constante ou mot d'édition en 45-70 ([§7](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)).
-- **Série progressive CYC01 à CYC14** : du cycle seul au bilan mensuel (ruptures `L1`/`L2`, tableaux, `CHAIN` dans le cycle, rapprochement `IP`/`IS`, fichier décrit dans le programme) ([partie 3](../CYCLE-RPG.md#partie-3--série-de-14-programmes-progressifs-corrigé-pesées-de-collecte)).
-- **Exemples dans le dépôt** : programmes PERSOCYC / PERSOIMP (fiche 06, « Mes exemples ») et état à cycle réécrit ([Impression RPG](../IMPRESSION-RPG.md)).
+- **Cycle** : un tour = en-têtes/détail, lecture, totaux, test `LR`, transfert des zones, calculs de détail ; le total d'un groupe est calculé **avant** le transfert des zones du nouvel enregistrement ([cours du cycle](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)).
+- **Spécification O** : type en col. 15, espaces en 17-18, saut en 19-20, indicateurs en 23-31, zone en 32-37, code d'édition en 38, `B` en 39, position de fin en 40-43, constante ou mot d'édition en 45-70 ([§7](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)).
+- **Série progressive CYC01 à CYC14** : du cycle seul au bilan mensuel (ruptures `L1`/`L2`, tableaux, `CHAIN` dans le cycle, rapprochement `IP`/`IS`, fichier décrit dans le programme) ([partie 3](../guides/CYCLE-RPG.md#partie-3--série-de-14-programmes-progressifs-corrigé-pesées-de-collecte)).
+- **Exemples dans le dépôt** : programmes PERSOCYC / PERSOIMP (fiche 06, « Mes exemples ») et état à cycle réécrit ([Impression RPG](../guides/IMPRESSION-RPG.md)).
 
 ## Pages job-i de référence (titres de sections, lus le 2026-11-23)
 
@@ -96,7 +96,7 @@ Un programme est une suite de spécifications dans **cet ordre** : H (contrôle)
 
 Conséquence : un littéral en facteur 1 ou 2 tient en 10 positions apostrophes comprises (**8 caractères utiles**).
 
-**Spécification F** (exemple job-i) : `FARTICLE UF E K DISK` = fichier en mise à jour (`U`, col. 15), procédure complète (`F`, col. 16), décrit en externe (`E`, col. 19), accès par clé (`K`, col. 31), `DISK` en col. 40. Fichier écran : `CF E WORKSTN` (combiné, affichage et saisie). **Spécification O** : voir le [cours du cycle, §7](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples) (type col. 15, zone 32-37, code d'édition 38, position de fin 40-43, constante dès 45) ; mots d'édition : [job-i](https://job-i.fr/mots-edition-rpg).
+**Spécification F** (exemple job-i) : `FARTICLE UF E K DISK` = fichier en mise à jour (`U`, col. 15), procédure complète (`F`, col. 16), décrit en externe (`E`, col. 19), accès par clé (`K`, col. 31), `DISK` en col. 40. Fichier écran : `CF E WORKSTN` (combiné, affichage et saisie). **Spécification O** : voir le [cours du cycle, §7](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples) (type col. 15, zone 32-37, code d'édition 38, position de fin 40-43, constante dès 45) ; mots d'édition : [job-i](https://job-i.fr/mots-edition-rpg).
 
 **Règle de nommage** : en RPG III un nom de **fichier**, de **format** et de **zone** doivent être distincts. Cas rencontré par job-i : un LF nommé `ARTLIB` comme la zone `ARTLIB` → compilation refusée (QRG4143, QRG5194, QRG6048, gravité 30). Autre règle : `GENLVL` vaut 9 par défaut, donc un seul message de gravité ≥ 10 empêche la création du programme (QRG9001).
 
@@ -105,18 +105,18 @@ Conséquence : un littéral en facteur 1 ou 2 tient en 10 positions apostrophes 
 | Ordre H-F-E-L-I-C-O, colonnes de la spécification C, limite 8 caractères utiles d'un littéral | vérifié | [job-i : coder en RPG III](https://job-i.fr/coder-rpg-iii) |
 | Spécification F (U, F, E, K, DISK, WORKSTN) | vérifié (exemples de la page) | idem |
 | Noms fichier/format/zone distincts, QRG4143 / 5194 / 6048, GENLVL 9, QRG9001 | vérifié (listing et texte de la page) | idem |
-| Spécifications E, L, I (zones de contrôle) | vérifié dans le wiki | [Cycle RPG III §4-5](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples) |
-| Spécification O | vérifié dans le wiki | [Cycle RPG III §7](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples) |
+| Spécifications E, L, I (zones de contrôle) | vérifié dans le wiki | [Cycle RPG III §4-5](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples) |
+| Spécification O | vérifié dans le wiki | [Cycle RPG III §7](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples) |
 
 ### 3. Le cycle RPG
 
 Le cycle est le moteur du RPG III : le programme **ne boucle pas**, c'est le cycle qui relit un enregistrement du fichier primaire, déclenche les ruptures (`L1`-`L9`), imprime les en-têtes, les lignes de détail et de total, et se termine par `LR`. Un tour dans l'ordre du wiki : en-têtes/détail, lecture, **totaux** (avant le transfert des zones du nouvel enregistrement), test `LR`, transfert des zones, calculs de détail. Indicateurs : `1P`, `LR`, `L1`-`L9`, `OF`, `MR`. Un programme **sans fichier primaire** ou sans cycle utile se termine par `SETON LR` (sinon le cycle relance les calculs sans fin, selon job-i).
 
-Pour tout le détail (étapes, ruptures, cascade des totaux, rapprochement, dépassement de page, 14 programmes progressifs) : [Cycle RPG III](../CYCLE-RPG.md) et [fiche 06](../cheatsheets/06-cycle-rpg-et-sous-routines.md). L'impression par cycle et sa réécriture en full free sont dans [Impression RPG](../IMPRESSION-RPG.md).
+Pour tout le détail (étapes, ruptures, cascade des totaux, rapprochement, dépassement de page, 14 programmes progressifs) : [Cycle RPG III](../guides/CYCLE-RPG.md) et [fiche 06](../cheatsheets/06-cycle-rpg-et-sous-routines.md). L'impression par cycle et sa réécriture en full free sont dans [Impression RPG](../guides/IMPRESSION-RPG.md).
 
 | Élément | Statut | Source |
 |---|---|---|
-| Un tour de cycle (7 étapes), indicateurs, ruptures, OF, MR | vérifié dans le wiki (cours existant) | [CYCLE-RPG.md](../CYCLE-RPG.md) |
+| Un tour de cycle (7 étapes), indicateurs, ruptures, OF, MR | vérifié dans le wiki (cours existant) | [CYCLE-RPG.md](../guides/CYCLE-RPG.md) |
 | `SETON LR` obligatoire pour terminer ; sans lui le cycle relance les calculs | vérifié (formulation de job-i sur un programme sans fichier) | [job-i : coder en RPG III](https://job-i.fr/coder-rpg-iii) |
 | Page job-i du cycle | existence vérifiée, contenu non relu pour ce cours | [cycle-gap-rpg](https://job-i.fr/cycle-gap-rpg) |
 
@@ -201,7 +201,7 @@ C                     UPDAT ARTICLR
 
 `WRITE` (ajout) : [WRITE](https://job-i.fr/rpg-iii/write) ; `DELET` : [DELETE](https://job-i.fr/instructions-rpg/delete) (existence vérifiée, non relues). **Sortie par exception** : `EXCPT nom` écrit les lignes `E` de la spécification O portant ce nom (imprimante : fichier en colonnes 7-14 ; fichier disque décrit en externe : **nom du format**, sinon QRG6100 ; `ADD` en 16-18 pour ajouter, sinon mise à jour de l'enregistrement courant ; seules les zones citées sont modifiées).
 
-**Fichiers d'impression** : [Impression RPG](../IMPRESSION-RPG.md) (PRTCTL, OFLIND) et [fiche 08](../cheatsheets/08-impression-et-printer-ibm-i.md).
+**Fichiers d'impression** : [Impression RPG](../guides/IMPRESSION-RPG.md) (PRTCTL, OFLIND) et [fiche 08](../cheatsheets/08-impression-et-printer-ibm-i.md).
 
 | Élément | Statut | Source |
 |---|---|---|
@@ -220,7 +220,7 @@ C                     UPDAT ARTICLR
 
 Un sous-fichier est une liste d'enregistrements écrite ligne à ligne dans un **fichier écran** puis affichée en une fois. En DDS : un format **SFL** (une ligne) et un format **SFLCTL** (contrôle, en-tête). Mots-clés : `SFLSIZ` (≤ 9999, plus grand que `SFLPAG` pour que le système étende et pagine), `SFLPAG` (lignes affichées), `SFLDSP`, `SFLDSPCTL`, `SFLCLR` (vider, via une écriture du contrôle avec l'indicateur allumé), `SFLEND(*MORE)`, `SFLRCDNBR` (page affichée), `SFLMSG`. Opérations RPG : `SFILE(SFL1:RANG)` relie le format à la zone du rang ; `WRITE SFL1` écrit une ligne ; `EXFMT SF1CTL` affiche et attend ; `READC SFL1` lit la ligne modifiée suivante (option saisie).
 
-Trois méthodes de chargement : **statique** (tout en une fois, SFLSIZ > SFLPAG ; conseillée par job-i : code le plus court, pas de position à mémoriser), **extensible** (une page, `PAGEDOWN` rend la main) et **page à page** (SFLSIZ = SFLPAG, vidage/rechargement à chaque touche). Pour un gros fichier, une zone « Afficher à partir de » positionne la lecture par `SETLL`. Piège signalé par job-i : `SFLMSG` sur une liste vide. Les exemples complets (un seul DSPF pour RPG III, IV colonné et full free) sont sur [job-i : sous-fichier](https://job-i.fr/sous-fichier-rpg) ; les sous-fichiers du dépôt : [INDEX-SOURCES](../INDEX-SOURCES.md) et [fiche 03](../cheatsheets/03-rpg-par-version.md).
+Trois méthodes de chargement : **statique** (tout en une fois, SFLSIZ > SFLPAG ; conseillée par job-i : code le plus court, pas de position à mémoriser), **extensible** (une page, `PAGEDOWN` rend la main) et **page à page** (SFLSIZ = SFLPAG, vidage/rechargement à chaque touche). Pour un gros fichier, une zone « Afficher à partir de » positionne la lecture par `SETLL`. Piège signalé par job-i : `SFLMSG` sur une liste vide. Les exemples complets (un seul DSPF pour RPG III, IV colonné et full free) sont sur [job-i : sous-fichier](https://job-i.fr/sous-fichier-rpg) ; les sous-fichiers du dépôt : [INDEX-SOURCES](../exemples/INDEX-SOURCES.md) et [fiche 03](../cheatsheets/03-rpg-par-version.md).
 
 | Élément | Statut | Source |
 |---|---|---|
@@ -230,7 +230,7 @@ Trois méthodes de chargement : **statique** (tout en une fois, SFLSIZ > SFLPAG 
 
 ### 7. Maintenance du code existant
 
-Méthode appuyée sur ce qui précède : (1) lire le source dans l'ordre des spécifications (H, F, E, I, C, O) ; repérer le fichier primaire (`P` col. 16) et donc la présence du cycle ; (2) retrouver les fichiers et formats dans [architecture/](../../architecture) et [INDEX-SOURCES](../INDEX-SOURCES.md) ; (3) compiler avec `CRTRPGPGM` et **lire le listing** (spoule au nom du programme, `WRKSPLF` option 5) : le résumé en fin de listing donne les messages, la marque `* 4143` dans le source montre la ligne fautive ; (4) déboguer avec `STRISDB PGM(...) UPDPROD(*YES) PARM(...)` : `F6` point d'arrêt, `F17` exécuter, `F5` pas à pas, `F11` voir une zone, `F23` la modifier pour forcer un cas ; `UPDPROD(*NO)` (défaut) bloque l'ouverture d'un fichier en mise à jour d'une bibliothèque de production (CPF4203) : déboguer plutôt sur une **copie des données** ; (5) pour ne pas régresser : écrire les cas de test **avant** (job-i : 3/3 cas de test) et changer un point à la fois.
+Méthode appuyée sur ce qui précède : (1) lire le source dans l'ordre des spécifications (H, F, E, I, C, O) ; repérer le fichier primaire (`P` col. 16) et donc la présence du cycle ; (2) retrouver les fichiers et formats dans [architecture/](../../architecture) et [INDEX-SOURCES](../exemples/INDEX-SOURCES.md) ; (3) compiler avec `CRTRPGPGM` et **lire le listing** (spoule au nom du programme, `WRKSPLF` option 5) : le résumé en fin de listing donne les messages, la marque `* 4143` dans le source montre la ligne fautive ; (4) déboguer avec `STRISDB PGM(...) UPDPROD(*YES) PARM(...)` : `F6` point d'arrêt, `F17` exécuter, `F5` pas à pas, `F11` voir une zone, `F23` la modifier pour forcer un cas ; `UPDPROD(*NO)` (défaut) bloque l'ouverture d'un fichier en mise à jour d'une bibliothèque de production (CPF4203) : déboguer plutôt sur une **copie des données** ; (5) pour ne pas régresser : écrire les cas de test **avant** (job-i : 3/3 cas de test) et changer un point à la fois.
 
 | Élément | Statut | Source |
 |---|---|---|
@@ -263,45 +263,45 @@ Pages job-i d'opérations non relues (arithmétique, chaînes, tableaux, sous-ro
 
 ### Les spécifications
 
-- **Dans le wiki** : [Cycle RPG III, partie 1 (spécifications F, I, O)](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
+- **Dans le wiki** : [Cycle RPG III, partie 1 (spécifications F, I, O)](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
 
 #### Les spécifications de contrôle et de fichiers, H et F
 
-- **Dans le wiki** : [Cycle RPG III : spécification F (§4)](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
+- **Dans le wiki** : [Cycle RPG III : spécification F (§4)](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
 - **job-i** : [Coder en RPG III](https://job-i.fr/coder-rpg-iii)
 
 #### Les spécifications d'extension et d'entrée, E et I
 
-- **Dans le wiki** : [Cycle RPG III : spécification I, zones de contrôle (§5)](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
+- **Dans le wiki** : [Cycle RPG III : spécification I, zones de contrôle (§5)](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
 - **job-i** : [Coder en RPG III](https://job-i.fr/coder-rpg-iii)
 
 #### Les spécifications de calcul et de sortie, C et O
 
-- **Dans le wiki** : [Cycle RPG III : spécification O (§7)](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
+- **Dans le wiki** : [Cycle RPG III : spécification O (§7)](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
 - **job-i** : [Coder en RPG III](https://job-i.fr/coder-rpg-iii) · [Mot d'édition RPG (spécification O, %EDITW)](https://job-i.fr/mots-edition-rpg)
 
 #### Fichiers décrits en externe et décrits en programme
 
-- **Dans le wiki** : [Cycle RPG III : fichiers primaire / secondaire (§4)](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
+- **Dans le wiki** : [Cycle RPG III : fichiers primaire / secondaire (§4)](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
 - **job-i** : [Coder en RPG III](https://job-i.fr/coder-rpg-iii)
 
 ### Le cycle RPG
 
-- **Dans le wiki** : [Cycle RPG III](../CYCLE-RPG.md) · [Fiche 06](../cheatsheets/06-cycle-rpg-et-sous-routines.md) · [Programmes progressifs CYC01 à CYC14](../CYCLE-RPG.md#partie-3--série-de-14-programmes-progressifs-corrigé-pesées-de-collecte)
+- **Dans le wiki** : [Cycle RPG III](../guides/CYCLE-RPG.md) · [Fiche 06](../cheatsheets/06-cycle-rpg-et-sous-routines.md) · [Programmes progressifs CYC01 à CYC14](../guides/CYCLE-RPG.md#partie-3--série-de-14-programmes-progressifs-corrigé-pesées-de-collecte)
 
 #### Le déroulement automatique du cycle
 
-- **Dans le wiki** : [Cycle RPG III : un tour de cycle (§2)](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
+- **Dans le wiki** : [Cycle RPG III : un tour de cycle (§2)](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
 - **job-i** : [cycle-gap-rpg](https://job-i.fr/cycle-gap-rpg)
 
 #### Les indicateurs, LR, MR, indicateurs de niveau et de conditionnement
 
-- **Dans le wiki** : [Cycle RPG III : indicateurs (§3), rapprochement (§9)](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
+- **Dans le wiki** : [Cycle RPG III : indicateurs (§3), rapprochement (§9)](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
 - **job-i** : [cycle-gap-rpg](https://job-i.fr/cycle-gap-rpg)
 
 #### Les ruptures de contrôle
 
-- **Dans le wiki** : [Cycle RPG III : ruptures et cascade des totaux (§6)](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
+- **Dans le wiki** : [Cycle RPG III : ruptures et cascade des totaux (§6)](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
 - **job-i** : [cycle-gap-rpg](https://job-i.fr/cycle-gap-rpg)
 
 ### Les codes opérations historiques
@@ -342,12 +342,12 @@ Pages job-i d'opérations non relues (arithmétique, chaînes, tableaux, sous-ro
 
 #### Les fichiers d'impression
 
-- **Dans le wiki** : [Impression en RPG](../IMPRESSION-RPG.md)
+- **Dans le wiki** : [Impression en RPG](../guides/IMPRESSION-RPG.md)
 - **job-i** : [EXCPT](https://job-i.fr/rpg-iii/excpt) · [Mot d'édition RPG (spécification O, %EDITW)](https://job-i.fr/mots-edition-rpg) · [OUTQ IBM i](https://job-i.fr/outq-ibm-i)
 
 ### Les sous-fichiers
 
-- **Dans le wiki** : [Fiche 03 (sous-fichiers)](../cheatsheets/03-rpg-par-version.md) · [Exemples de sous-fichiers dans le dépôt](../INDEX-SOURCES.md)
+- **Dans le wiki** : [Fiche 03 (sous-fichiers)](../cheatsheets/03-rpg-par-version.md) · [Exemples de sous-fichiers dans le dépôt](../exemples/INDEX-SOURCES.md)
 
 #### Le DDS d'un sous-fichier, SFL et SFLCTL
 
@@ -375,7 +375,7 @@ Pages job-i d'opérations non relues (arithmétique, chaînes, tableaux, sous-ro
 
 ### Maintenance du code existant
 
-- **Dans le wiki** : [Index des sources RPG III](../INDEX-SOURCES.md) · [Comparaison des bibliothèques](../COMPARAISON-BIBLIOTHEQUES.md)
+- **Dans le wiki** : [Index des sources RPG III](../exemples/INDEX-SOURCES.md) · [Comparaison des bibliothèques](../exemples/COMPARAISON-BIBLIOTHEQUES.md)
 
 #### Lecture et analyse d'un programme ancien
 

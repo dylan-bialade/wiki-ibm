@@ -241,7 +241,7 @@ Le **prototype (PR)** décrit un appel (chez l'appelant, et par `/COPY` chez l'a
 | CRTBNDRPG : rôle, GENLVL 10, DBGVIEW, SRCSTMF, liste de paramètres | vérifié (début de page + aide partielle) | [job-i : CRTBNDRPG](https://job-i.fr/commandes-ibm-i/crtbndrpg) |
 | CRTRPGMOD : liste de paramètres | vérifié (liste seulement) | [job-i : CRTRPGMOD](https://job-i.fr/commandes-ibm-i/crtrpgmod) |
 | STRDBG : rôle et paramètres, séquence F6/F12/CALL/ENDDBG, STRISDB refusé sur ILE | vérifié (début de l'aide + page) | [job-i : STRDBG](https://job-i.fr/commandes-ibm-i/strdbg) · [coder en RPG IV](https://job-i.fr/coder-rpg-iv) |
-| Mémo des commandes ILE | vérifié dans le wiki | [ILE-ET-SERVICES-WEB.md](../ILE-ET-SERVICES-WEB.md#partie-4--mémo-des-commandes-système-ile-iws-exploitation) |
+| Mémo des commandes ILE | vérifié dans le wiki | [ILE-ET-SERVICES-WEB.md](../guides/ILE-ET-SERVICES-WEB.md#partie-4--mémo-des-commandes-système-ile-iws-exploitation) |
 
 ### Ce qui reste à vérifier pour cette partie
 
@@ -363,7 +363,7 @@ Référence IBM *ILE RPG* (versions 7.5/7.6) : aucune page lue ; limites de `CVT
 
 ### Compilation et mise au point
 
-- **Dans le wiki** : [Mémo des commandes système (ILE)](../ILE-ET-SERVICES-WEB.md#partie-4--mémo-des-commandes-système-ile-iws-exploitation)
+- **Dans le wiki** : [Mémo des commandes système (ILE)](../guides/ILE-ET-SERVICES-WEB.md#partie-4--mémo-des-commandes-système-ile-iws-exploitation)
 
 #### CRTBNDRPG et CRTRPGMOD
 

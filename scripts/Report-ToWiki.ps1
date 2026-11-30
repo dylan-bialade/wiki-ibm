@@ -58,7 +58,7 @@ try {
     & git checkout -q -b $br; & git add -- $rel; & git commit -q -m $msg
     & git push -q -u origin $br
     Write-Output ("GIT : branche " + $br + " poussee")
-    if (Get-Command gh -ErrorAction SilentlyContinue) { & gh pr create --base main --head $br --title ("Apport : " + $Titre) --body ("Remontee automatique (statut : " + $Statut + "). Evaluation : docs/EVALUATION-APPORTS.md.") | ForEach-Object { Write-Output ("PR : " + $_) } } else { Write-Output 'PR : gh absent, ouvrir la Pull Request depuis GitHub' }
+    if (Get-Command gh -ErrorAction SilentlyContinue) { & gh pr create --base main --head $br --title ("Apport : " + $Titre) --body ("Remontee automatique (statut : " + $Statut + "). Evaluation : docs/rapports/EVALUATION-APPORTS.md.") | ForEach-Object { Write-Output ("PR : " + $_) } } else { Write-Output 'PR : gh absent, ouvrir la Pull Request depuis GitHub' }
     & git checkout -q $cur
   }
 } catch { Write-Output ("GIT : echec (" + $_.Exception.Message + ") ; le fichier est cree, a commiter a la main") } finally { Pop-Location }

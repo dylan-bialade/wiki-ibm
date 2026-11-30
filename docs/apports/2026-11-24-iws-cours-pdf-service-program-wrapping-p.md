@@ -3,7 +3,7 @@ fiche: 03-rpg-par-version
 titre: IWS : cours PDF (service program, wrapping, pieges PCML)
 type: manque
 statut: non verifie
-source: docs/ILE-ET-SERVICES-WEB.md
+source: docs/guides/ILE-ET-SERVICES-WEB.md
 origine: remontee automatique par l assistant
 date: 2026-11-24
 ---

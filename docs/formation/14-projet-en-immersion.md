@@ -24,7 +24,7 @@
 ## Où trouver quoi dans le wiki
 
 - [Énoncés de TP et analyse](../enonces/README.md)
-- [Exemples réels (BONBON REST, état à cycle, pesées)](../ILE-ET-SERVICES-WEB.md)
+- [Exemples réels (BONBON REST, état à cycle, pesées)](../guides/ILE-ET-SERVICES-WEB.md)
 - [Sommaire de la formation](README.md)
 - [Cours détaillé de cette partie (synthèses sourcées)](#cours-détaillé)
 
@@ -100,12 +100,12 @@ Chaque ligne renvoie à une partie dont le contenu est **sourcé et marqué vér
 
 | Élément | Statut | Source |
 |---|---|---|
-| Règles d'usage de l'assistant dans ce dépôt | vérifié (règles du dépôt) | [CLAUDE.md](../../CLAUDE.md) · [ASSISTANT-ET-AUTOMATISATION](../ASSISTANT-ET-AUTOMATISATION.md) |
+| Règles d'usage de l'assistant dans ce dépôt | vérifié (règles du dépôt) | [CLAUDE.md](../../CLAUDE.md) · [ASSISTANT-ET-AUTOMATISATION](../assistant/ASSISTANT-ET-AUTOMATISATION.md) |
 | Règles d'usage de l'IA pour le projet noté | **inconnues** | à demander au formateur |
 
 ### 5. Check-list avant livraison (hypothèse, à compléter avec l'énoncé)
 
-- [ ] Tous les objets se recréent depuis les sources, **dans un ordre documenté** (PF, LF, écrans, modules, programmes de service, programmes) ; exemple de référence : BONBON ([ILE-ET-SERVICES-WEB](../ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)).
+- [ ] Tous les objets se recréent depuis les sources, **dans un ordre documenté** (PF, LF, écrans, modules, programmes de service, programmes) ; exemple de référence : BONBON ([ILE-ET-SERVICES-WEB](../guides/ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)).
 - [ ] Les tests passent sur un **jeu d'essai rejouable** ; l'état final est connu.
 - [ ] Les erreurs sont gérées (`MONITOR`, `SQLCODE`/`GET DIAGNOSTICS`, messages) et les transactions « tout ou rien » là où l'énoncé le demande.
 - [ ] Les droits et la liste de bibliothèques sont documentés ; aucun secret dans les sources.

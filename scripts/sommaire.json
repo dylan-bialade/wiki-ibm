@@ -2,8 +2,8 @@
   { "titre": "Démarrer", "intro": "Installer le wiki, le donner à un assistant, vérifier qu'il applique les règles.",
     "entrees": [
       { "fichier": "README.md", "titre": "README : installation, utilisation, carte rapide", "description": "Point d'entrée : prérequis, installation, variables, dépannage, carte « je cherche → je vais là ».", "sections": true },
-      { "fichier": "docs/ASSISTANT-ET-AUTOMATISATION.md", "titre": "Assistant, tests et automatisation", "description": "Texte à coller dans claude.ai, prompts de test avec grille, automatisation GitHub Actions et routine cloud.", "sections": true },
-      { "fichier": "docs/PROMPT-SYSTEME.md", "titre": "Prompt système du projet", "description": "Règles de lecture, de vérification et de mise à jour appliquées par l'assistant.", "sections": true },
+      { "fichier": "docs/assistant/ASSISTANT-ET-AUTOMATISATION.md", "titre": "Assistant, tests et automatisation", "description": "Texte à coller dans claude.ai, prompts de test avec grille, automatisation GitHub Actions et routine cloud.", "sections": true },
+      { "fichier": "docs/assistant/PROMPT-SYSTEME.md", "titre": "Prompt système du projet", "description": "Règles de lecture, de vérification et de mise à jour appliquées par l'assistant.", "sections": true },
       { "fichier": "CLAUDE.md", "titre": "CLAUDE.md : instructions chargées par Claude Code", "description": "Workflow obligatoire, rigueur de lecture, sources (wiki, job-i.fr, ibm.com), remontée automatique.", "sections": true }
     ] },
   { "titre": "Formation (plan en 14 parties)", "intro": "Le dépôt suit le plan de la formation : un fichier Markdown par grande partie.",
@@ -39,15 +39,15 @@
     ] },
   { "titre": "RPG : cycle et impression", "intro": "Cours du cycle, passage au full free, impression et PRTCTL (sujets regroupés).",
     "entrees": [
-      { "fichier": "docs/CYCLE-RPG.md", "titre": "Cycle RPG III : cours, exemples, passage au full free", "description": "7 étapes, indicateurs, ruptures, spécification O, rapprochement, table de correspondance vers le full free, série de 14 programmes progressifs.", "sections": true },
-      { "fichier": "docs/IMPRESSION-RPG.md", "titre": "Impression en RPG : état à cycle et PRTCTL", "description": "Retour d'expérience (spools mesurés), version validée, dispositions PRTCTL officielles.", "sections": true },
-      { "fichier": "docs/CYCLE-GAP-EXEMPLES.md", "titre": "Exemples de cycle dans le code des bibliothèques", "description": "Sources avec fichier primaire, L1-L9, 1P, OF (généré).", "sections": false },
-      { "fichier": "docs/exemples-cycle/", "titre": "Dossier des exemples (RPG, DDS)", "description": "CYCLEQSYS (validé), CYCLEIMP + CYCLEPRT, CYCLEPRTCTL, CYCLETOTO, SQLIMPRIME (SQL embarqué), RUPT0 à RUPT2, et pesees/ (série CYC01 à CYC14 sur le cycle).", "sections": false }
+      { "fichier": "docs/guides/CYCLE-RPG.md", "titre": "Cycle RPG III : cours, exemples, passage au full free", "description": "7 étapes, indicateurs, ruptures, spécification O, rapprochement, table de correspondance vers le full free, série de 14 programmes progressifs.", "sections": true },
+      { "fichier": "docs/guides/IMPRESSION-RPG.md", "titre": "Impression en RPG : état à cycle et PRTCTL", "description": "Retour d'expérience (spools mesurés), version validée, dispositions PRTCTL officielles.", "sections": true },
+      { "fichier": "docs/exemples/CYCLE-GAP-EXEMPLES.md", "titre": "Exemples de cycle dans le code des bibliothèques", "description": "Sources avec fichier primaire, L1-L9, 1P, OF (généré).", "sections": false },
+      { "fichier": "docs/guides/exemples-cycle/", "titre": "Dossier des exemples (RPG, DDS)", "description": "CYCLEQSYS (validé), CYCLEIMP + CYCLEPRT, CYCLEPRTCTL, CYCLETOTO, SQLIMPRIME (SQL embarqué), RUPT0 à RUPT2, et pesees/ (série CYC01 à CYC14 sur le cycle).", "sections": false }
     ] },
   { "titre": "SQL avancé et services web", "intro": "JSON, écriture IFS, FETCH multi-lignes, architecture ILE (modules, programme de service) et services REST IWS.",
     "entrees": [
-      { "fichier": "docs/SQL-AVANCE.md", "titre": "SQL avancé : JSON, IFS, SQL embarqué", "description": "JSON_OBJECT, JSON_ARRAYAGG, QSYS2.IFS_WRITE_UTF8, FETCH multi-lignes (vérifié sur ibm.com 7.5).", "sections": true },
-      { "fichier": "docs/ILE-ET-SERVICES-WEB.md", "titre": "Architecture ILE et services REST (IWS)", "description": "Modules NOMAIN, programme de service, source de liage, IWS REST (tutoriels 2015), droits.", "sections": true }
+      { "fichier": "docs/guides/SQL-AVANCE.md", "titre": "SQL avancé : JSON, IFS, SQL embarqué", "description": "JSON_OBJECT, JSON_ARRAYAGG, QSYS2.IFS_WRITE_UTF8, FETCH multi-lignes (vérifié sur ibm.com 7.5).", "sections": true },
+      { "fichier": "docs/guides/ILE-ET-SERVICES-WEB.md", "titre": "Architecture ILE et services REST (IWS)", "description": "Modules NOMAIN, programme de service, source de liage, IWS REST (tutoriels 2015), droits.", "sections": true }
     ] },
   { "titre": "Énoncés de TP", "intro": "Résumés anonymisés d'énoncés et d'examens.",
     "entrees": [
@@ -56,18 +56,18 @@
     ] },
   { "titre": "Exemples de code réels", "intro": "Code converti, comparaisons entre bibliothèques et contributions.",
     "entrees": [
-      { "fichier": "docs/INDEX-SOURCES.md", "titre": "Index de toutes les sources", "description": "Un tableau par type de source (généré).", "sections": true },
-      { "fichier": "docs/COMPARAISON-BIBLIOTHEQUES.md", "titre": "Comparaison des bibliothèques", "description": "Membres communs, différents ou identiques (généré).", "sections": false },
-      { "fichier": "docs/VARIANTES.md", "titre": "Variantes des collaborateurs", "description": "Plusieurs solutions pour un même exercice (généré).", "sections": false },
+      { "fichier": "docs/exemples/INDEX-SOURCES.md", "titre": "Index de toutes les sources", "description": "Un tableau par type de source (généré).", "sections": true },
+      { "fichier": "docs/exemples/COMPARAISON-BIBLIOTHEQUES.md", "titre": "Comparaison des bibliothèques", "description": "Membres communs, différents ou identiques (généré).", "sections": false },
+      { "fichier": "docs/exemples/VARIANTES.md", "titre": "Variantes des collaborateurs", "description": "Plusieurs solutions pour un même exercice (généré).", "sections": false },
       { "fichier": "contributions/README.md", "titre": "Contribuer avec sa bibliothèque", "description": "Fork, Pull Request, contribution.json.", "sections": true }
     ] },
   { "titre": "Contrôles, manques et évaluations", "intro": "Ce que le wiki vérifie automatiquement et ce qui lui manque.",
     "entrees": [
-      { "fichier": "docs/MANQUES.md", "titre": "Manques des fiches", "description": "Termes utilisés dans le code et absents des fiches (généré).", "sections": true },
-      { "fichier": "docs/VERIFICATION-JOB-I.md", "titre": "Vérification du code contre job-i.fr", "description": "Commandes et instructions reconnues ou à contrôler (généré).", "sections": true },
-      { "fichier": "docs/VERIFICATION-CONTRIBUTIONS.md", "titre": "Vérification des contributions", "description": "Erreurs et avertissements par contribution (généré).", "sections": false },
-      { "fichier": "docs/EVALUATION-APPORTS.md", "titre": "Évaluation des apports", "description": "Score de pertinence des documents ajoutés (généré).", "sections": false },
-      { "fichier": "docs/JOBI-CHANGES.md", "titre": "Changements sur job-i.fr", "description": "Pages modifiées depuis la dernière vérification (présent seulement s'il y en a).", "sections": false }
+      { "fichier": "docs/rapports/MANQUES.md", "titre": "Manques des fiches", "description": "Termes utilisés dans le code et absents des fiches (généré).", "sections": true },
+      { "fichier": "docs/rapports/VERIFICATION-JOB-I.md", "titre": "Vérification du code contre job-i.fr", "description": "Commandes et instructions reconnues ou à contrôler (généré).", "sections": true },
+      { "fichier": "docs/rapports/VERIFICATION-CONTRIBUTIONS.md", "titre": "Vérification des contributions", "description": "Erreurs et avertissements par contribution (généré).", "sections": false },
+      { "fichier": "docs/rapports/EVALUATION-APPORTS.md", "titre": "Évaluation des apports", "description": "Score de pertinence des documents ajoutés (généré).", "sections": false },
+      { "fichier": "docs/rapports/JOBI-CHANGES.md", "titre": "Changements sur job-i.fr", "description": "Pages modifiées depuis la dernière vérification (présent seulement s'il y en a).", "sections": false }
     ] },
   { "titre": "Apports", "intro": "Ajouter ses notes et exemples.",
     "entrees": [

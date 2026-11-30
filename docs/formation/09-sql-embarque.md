@@ -29,15 +29,15 @@
 ## Où trouver quoi dans le wiki
 
 - [Fiche 07 : SQL embarqué en RPG](../cheatsheets/07-sql-embarque-en-rpg.md)
-- [SQL avancé : FETCH multi-lignes, JSON](../SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options)
-- [Exemple SQL + impression (SQLIMPRIME)](../IMPRESSION-RPG.md)
+- [SQL avancé : FETCH multi-lignes, JSON](../guides/SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options)
+- [Exemple SQL + impression (SQLIMPRIME)](../guides/IMPRESSION-RPG.md)
 - [Cours détaillé de cette partie (synthèses sourcées)](#cours-détaillé)
 
 ## L'essentiel (vérifié dans le wiki)
 
-- **FETCH multi-lignes** : `FETCH … FOR n ROWS INTO tableau_de_structures` ; `SQLERRD(3)` = lignes lues ; interdit avec des LOB ou une connexion distante ; le nombre de lignes ≤ dimension du tableau (vérifié sur ibm.com 7.5, [SQL avancé](../SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options)).
+- **FETCH multi-lignes** : `FETCH … FOR n ROWS INTO tableau_de_structures` ; `SQLERRD(3)` = lignes lues ; interdit avec des LOB ou une connexion distante ; le nombre de lignes ≤ dimension du tableau (vérifié sur ibm.com 7.5, [SQL avancé](../guides/SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options)).
 - **FETCH INTO d'une structure** (une ligne) : valide, la structure équivaut à la liste de ses variables.
-- **Exemples compilés** : liste JSON `bonbon_list_json` ([ILE-ET-SERVICES-WEB](../ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)) ; non compilé : [SQLIMPRIME](../IMPRESSION-RPG.md).
+- **Exemples compilés** : liste JSON `bonbon_list_json` ([ILE-ET-SERVICES-WEB](../guides/ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)) ; non compilé : [SQLIMPRIME](../guides/IMPRESSION-RPG.md).
 
 ## Pistes IBM
 
@@ -51,7 +51,7 @@ Issues de recherches ibm.com du 2026-11-23 : les pages sans mention « lu » **n
 
 ## Cours détaillé
 
-> Synthèses personnelles à partir d'IBM Documentation **IBM i 7.5** (instructions SQL : pages lues en partie, début de la section Description), de la fiche 07 du wiki (aides `CRTSQLRPGI`, `RUNSQL`, `RUNSQLSTM` reproduites par job-i) et de [SQL avancé](../SQL-AVANCE.md). **job-i n'a aucune page sur `EXEC SQL`, les curseurs ni `SQLCODE`/`SQLSTATE`** (constat de la fiche 07). L'assistant ne compile rien : les exemples ci-dessous sont des *hypothèses non compilées* sauf mention contraire.
+> Synthèses personnelles à partir d'IBM Documentation **IBM i 7.5** (instructions SQL : pages lues en partie, début de la section Description), de la fiche 07 du wiki (aides `CRTSQLRPGI`, `RUNSQL`, `RUNSQLSTM` reproduites par job-i) et de [SQL avancé](../guides/SQL-AVANCE.md). **job-i n'a aucune page sur `EXEC SQL`, les curseurs ni `SQLCODE`/`SQLSTATE`** (constat de la fiche 07). L'assistant ne compile rien : les exemples ci-dessous sont des *hypothèses non compilées* sauf mention contraire.
 
 ### 1. EXEC SQL et compilation
 
@@ -78,7 +78,7 @@ Une instruction SQL est écrite dans un source RPG entre `EXEC SQL` et `;` (en l
 
 ### 2. Variables hôtes et structures d'accueil
 
-Une **variable hôte** est une variable RPG utilisée dans l'instruction SQL, précédée de `:` (`:v1`). Elle est déclarée avec un type compatible avec la colonne (`zoned`, `packed`, `char`…, constat de la fiche 07). Règles vérifiées sur IBM 7.5 (page FETCH, voir [SQL avancé](../SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options)) :
+Une **variable hôte** est une variable RPG utilisée dans l'instruction SQL, précédée de `:` (`:v1`). Elle est déclarée avec un type compatible avec la colonne (`zoned`, `packed`, `char`…, constat de la fiche 07). Règles vérifiées sur IBM 7.5 (page FETCH, voir [SQL avancé](../guides/SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options)) :
 
 - une **structure hôte** équivaut à la liste de ses variables (`FETCH c1 INTO :uneStructure`) ; l'ordre et les types suivent ceux des colonnes du `SELECT` ;
 - une colonne qui peut être `NULL` exige une **variable indicateur** ; erreur de calcul ou de conversion = valeur nulle, indicateur à −2 ;
@@ -87,7 +87,7 @@ Une **variable hôte** est une variable RPG utilisée dans l'instruction SQL, pr
 
 | Élément | Statut | Source |
 |---|---|---|
-| Structure hôte = liste de variables, indicateurs, avertissement 01004 | vérifié | [SQL avancé, partie 3](../SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options) |
+| Structure hôte = liste de variables, indicateurs, avertissement 01004 | vérifié | [SQL avancé, partie 3](../guides/SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options) |
 | Compatibilité de types RPG/SQL (table complète) | **non vérifié** (non lue) | [Embedded SQL programming 7.5 (PDF)](https://www.ibm.com/docs/en/ssw_ibm_i_75/pdf/rzajppdf.pdf) à lire |
 | `:` devant la variable hôte ; types `zoned`/`char` | constat dans les sources du dépôt (fiche 07) | [fiche 07](../cheatsheets/07-sql-embarque-en-rpg.md) |
 
@@ -128,8 +128,8 @@ Points vérifiés sur IBM 7.5 :
 - **`DECLARE CURSOR`** : le nom est unique dans le source ; `ASENSITIVE` (défaut), `SENSITIVE`, `INSENSITIVE` (lecture seule, résultat temporaire) ; `NO SCROLL` (défaut) ou `SCROLL` ; `WITHOUT HOLD` (défaut) ou **`WITH HOLD`** (le `COMMIT` ne ferme pas le curseur ; un `FETCH` est requis avant une mise à jour ou suppression positionnée) ; `WITH RETURN` (jeu de résultats d'une procédure) ; un `ROLLBACK` ou un `CONNECT` (type 1) ferme **tous** les curseurs.
 - **`OPEN`** : le curseur doit être fermé ; le résultat est évalué avec les valeurs courantes des registres spéciaux et variables ; curseur positionné **avant la première ligne** ; `USING` fournit les valeurs des marqueurs de paramètres `?` d'une instruction préparée (obligatoire si l'instruction en contient).
 - **`CLOSE`** : le curseur doit être ouvert ; **fermeture implicite** selon `CLOSQLCSR` (`*ENDPGM`, `*ENDSQL`, `*ENDJOB`, `*ENDMOD`, `*ENDACTGRP`) ; un `COMMIT` sans `HOLD` ferme aussi les curseurs ; IBM recommande de fermer **dès que possible** pour la performance.
-- **`FETCH`** : lu en entier ([SQL avancé](../SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options)) ; **multi-lignes** `FETCH … FOR n ROWS INTO tableau_de_structures`, `n` ≤ dimension, `SQLERRD(3)` = lignes lues, interdit avec LOB ou connexion distante.
-- Exemples du dépôt : [SQLIMPRIME](../IMPRESSION-RPG.md#9-variante-sql-embarqué--liste-par-univers-avec-rupture) (curseur + impression avec rupture, **non compilé**), `bonbon_list_json` (compilé, [ILE-ET-SERVICES-WEB](../ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)).
+- **`FETCH`** : lu en entier ([SQL avancé](../guides/SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options)) ; **multi-lignes** `FETCH … FOR n ROWS INTO tableau_de_structures`, `n` ≤ dimension, `SQLERRD(3)` = lignes lues, interdit avec LOB ou connexion distante.
+- Exemples du dépôt : [SQLIMPRIME](../guides/IMPRESSION-RPG.md#9-variante-sql-embarqué--liste-par-univers-avec-rupture) (curseur + impression avec rupture, **non compilé**), `bonbon_list_json` (compilé, [ILE-ET-SERVICES-WEB](../guides/ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)).
 
 | Élément | Statut | Source |
 |---|---|---|
@@ -208,7 +208,7 @@ Embedded SQL programming 7.5 (PDF, non ouvert) : types hôtes, déclaration de l
 
 #### Les curseurs, DECLARE, OPEN, FETCH, CLOSE
 
-- **Dans le wiki** : [SQL avancé : FETCH multi-lignes](../SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options) · [Exemple SQLIMPRIME (curseur + impression)](../IMPRESSION-RPG.md)
+- **Dans le wiki** : [SQL avancé : FETCH multi-lignes](../guides/SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options) · [Exemple SQLIMPRIME (curseur + impression)](../guides/IMPRESSION-RPG.md)
 - **job-i** : pas de page dédiée trouvée (source à chercher sur ibm.com, voir les pistes IBM).
 
 #### Les mises à jour positionnées et ensemblistes

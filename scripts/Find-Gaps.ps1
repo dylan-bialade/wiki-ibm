@@ -1,5 +1,5 @@
 # Find-Gaps.ps1 - Ce qui est UTILISE dans le code des bibliotheques mais ABSENT des fiches (docs/cheatsheets/0*.md).
-# Sortie : docs/MANQUES.md (genere) + resume console. Lecture seule sur sources/ et fiches. ASCII uniquement.
+# Sortie : docs/rapports/MANQUES.md (genere) + resume console. Lecture seule sur sources/ et fiches. ASCII uniquement.
 param([string]$Root)
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 . (Join-Path $PSScriptRoot 'Wiki-Common.ps1')
@@ -39,6 +39,6 @@ foreach ($c in 'cl','rpg','msg','svc','dds') {
 [void]$md.Add('| Type | Sources |'); [void]$md.Add('|---|---|')
 foreach ($g in (Sort-By @($items | Group-Object Type) { (999999 - $_.Count).ToString('D6') + '|' + $_.Name })) { [void]$md.Add("| $($g.Name) | $($g.Count) |") }
 [void]$md.Add('')
-[IO.File]::WriteAllText((Join-Path $Root 'docs/MANQUES.md'), (($md -join "`n").TrimEnd() + "`n"), (New-Object Text.UTF8Encoding($false)))
+[IO.File]::WriteAllText((Join-Path $Root 'docs/rapports/MANQUES.md'), (($md -join "`n").TrimEnd() + "`n"), (New-Object Text.UTF8Encoding($false)))
 $summary | ForEach-Object { Write-Output $_ }
-Write-Output "Detail : docs/MANQUES.md"
+Write-Output "Detail : docs/rapports/MANQUES.md"

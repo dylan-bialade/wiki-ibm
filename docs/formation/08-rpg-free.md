@@ -29,15 +29,15 @@
 ## Où trouver quoi dans le wiki
 
 - [Fiche 03 : RPG par version](../cheatsheets/03-rpg-par-version.md)
-- [Exemples full free : impression](../IMPRESSION-RPG.md)
-- [SQL avancé et exemples ILE](../ILE-ET-SERVICES-WEB.md)
+- [Exemples full free : impression](../guides/IMPRESSION-RPG.md)
+- [SQL avancé et exemples ILE](../guides/ILE-ET-SERVICES-WEB.md)
 - [Cours détaillé de cette partie (synthèses sourcées)](#cours-détaillé)
 
 ## L'essentiel (vérifié dans le wiki)
 
-- **Impression en full free (validé)** : `QSYSPRT PRINTER(132)` + une DS de 132 caractères par type de ligne (`POS`), espacements par lignes blanches ; spool identique à la référence RPG III ([partie 1](../IMPRESSION-RPG.md)).
-- **PRTCTL** : structure `*COMPAT` de 9 octets (1+1+2+2+3) ou « longueur étendue » de 15 octets ([partie 2](../IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression)).
-- **Table de correspondance** cycle RPG III vers full free ([CYCLE-RPG, partie 2](../CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance)).
+- **Impression en full free (validé)** : `QSYSPRT PRINTER(132)` + une DS de 132 caractères par type de ligne (`POS`), espacements par lignes blanches ; spool identique à la référence RPG III ([partie 1](../guides/IMPRESSION-RPG.md)).
+- **PRTCTL** : structure `*COMPAT` de 9 octets (1+1+2+2+3) ou « longueur étendue » de 15 octets ([partie 2](../guides/IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression)).
+- **Table de correspondance** cycle RPG III vers full free ([CYCLE-RPG, partie 2](../guides/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance)).
 
 ## Pages job-i de référence (titres de sections, lus le 2026-11-23)
 
@@ -130,14 +130,14 @@ Mêmes structures qu'en RPG IV colonné, sans colonnes : `if / elseif / else / e
 
 ### 5. Conversion vers le full free
 
-- **Hors `**FREE`, il reste des opérations historiques** : `MOVE`, `MOVEL`, `Z-ADD`, `CAB`, `GOTO`, `TAG`… qui n'existent pas en libre (*connaissance générale, liste exacte non vérifiée*) ; leurs remplaçants : affectation `=`, `+=`/`-=`, `eval`, `%subst`, `monitor`, structures `if`/`select`/`dow` ; table `MOVE`/`CABxx` → full free : [partie 06, § 4](06-rpg-iii.md#cours-détaillé) pour les anciennes opérations, [CYCLE-RPG.md, partie 2](../CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance) pour le cycle (fichiers, `L1`-`L9`, lignes de sortie, page/date/overflow, pièges, fichier vide).
-- **Indicateurs** : remplacés par `%found`, `%eof`, `%error` ; ceux d'écran peuvent rester par affectation (`*in41 = …`). **Impression** : `QSYSPRT PRINTER(132)` + une DS de 132 caractères par ligne ([IMPRESSION-RPG.md](../IMPRESSION-RPG.md), exemple CYCLEQSYS **validé par toi** : spool identique).
+- **Hors `**FREE`, il reste des opérations historiques** : `MOVE`, `MOVEL`, `Z-ADD`, `CAB`, `GOTO`, `TAG`… qui n'existent pas en libre (*connaissance générale, liste exacte non vérifiée*) ; leurs remplaçants : affectation `=`, `+=`/`-=`, `eval`, `%subst`, `monitor`, structures `if`/`select`/`dow` ; table `MOVE`/`CABxx` → full free : [partie 06, § 4](06-rpg-iii.md#cours-détaillé) pour les anciennes opérations, [CYCLE-RPG.md, partie 2](../guides/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance) pour le cycle (fichiers, `L1`-`L9`, lignes de sortie, page/date/overflow, pièges, fichier vide).
+- **Indicateurs** : remplacés par `%found`, `%eof`, `%error` ; ceux d'écran peuvent rester par affectation (`*in41 = …`). **Impression** : `QSYSPRT PRINTER(132)` + une DS de 132 caractères par ligne ([IMPRESSION-RPG.md](../guides/IMPRESSION-RPG.md), exemple CYCLEQSYS **validé par toi** : spool identique).
 - **GOTO** : l'opération RPG `GOTO` est documentée dans [job-i : RPG III GOTO](https://job-i.fr/rpg-iii/goto) ; **le lien du plan ci-dessous (`/commandes-ibm-i/goto`) pointe vers la commande CL, pas vers l'opération RPG** : à ne pas confondre.
 - **`CVTRPGFREE`** : **non vérifié**. Aucune page job-i (`/commandes-ibm-i/cvtrpgfree` : 404, recherche job-i sans résultat dédié) et la recherche IBM Documentation (`cvtrpgfree`, IBM i 7.5) ne trouve aucune correspondance. La commande **documentée et vérifiée** pour convertir RPG III en RPG IV colonné est `CVTRPGSRC` ([partie 07, § 1](07-rpg-iv.md#cours-détaillé)). Pour passer du RPG IV colonné au libre, un outil de conversion existe peut-être dans RDi ; **non lu**, à chercher sur ibm.com.
 
 | Élément | Statut | Source |
 |---|---|---|
-| Équivalence cycle → full free ; impression `QSYSPRT` + DS 132 | vérifié dans le wiki (CYCLEQSYS validé par l'utilisateur) | [CYCLE-RPG.md](../CYCLE-RPG.md) · [IMPRESSION-RPG.md](../IMPRESSION-RPG.md) |
+| Équivalence cycle → full free ; impression `QSYSPRT` + DS 132 | vérifié dans le wiki (CYCLEQSYS validé par l'utilisateur) | [CYCLE-RPG.md](../guides/CYCLE-RPG.md) · [IMPRESSION-RPG.md](../guides/IMPRESSION-RPG.md) |
 | MOVE, MOVEL, COMP, CABxx : comportement | vérifié (partie 06) | [job-i](https://job-i.fr/rpg-iii) |
 | Liste exacte des opérations non permises en libre | **non vérifié** (non lue) | [ILE RPG Reference (7.5)](https://www.ibm.com/docs/en/i/7.5.0) |
 | `CVTRPGFREE` | **non vérifié** (404 job-i, aucun résultat IBM 7.5 dans la recherche faite) | à chercher ; remonté comme manque |
@@ -185,7 +185,7 @@ ILE RPG Reference 7.5/7.6 : liste des opérations interdites en libre, nouveaut�
 
 ### La conversion vers le full free
 
-- **Dans le wiki** : [Cycle vers full free](../CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance)
+- **Dans le wiki** : [Cycle vers full free](../guides/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance)
 
 #### CVTRPGFREE et ses limites
 

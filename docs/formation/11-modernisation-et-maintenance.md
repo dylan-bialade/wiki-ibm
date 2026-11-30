@@ -28,9 +28,9 @@
 
 ## Où trouver quoi dans le wiki
 
-- [Cycle RPG III et conversion full free](../CYCLE-RPG.md)
-- [Impression : réécrire un état à cycle](../IMPRESSION-RPG.md)
-- [Exemples comparés (COMPARAISON)](../COMPARAISON-BIBLIOTHEQUES.md)
+- [Cycle RPG III et conversion full free](../guides/CYCLE-RPG.md)
+- [Impression : réécrire un état à cycle](../guides/IMPRESSION-RPG.md)
+- [Exemples comparés (COMPARAISON)](../exemples/COMPARAISON-BIBLIOTHEQUES.md)
 - [Énoncés de TP](../enonces/README.md)
 - [Cours détaillé de cette partie (synthèses sourcées)](#cours-détaillé)
 
@@ -58,13 +58,13 @@ Ces pages couvrent une partie du plan ; seules leurs rubriques sont listées ici
 |---|---|---|
 | RPG III → RPG IV | `CVTRPGSRC` (vérifié) ; tableau « ce qui a changé » (job-i) | [partie 07, § 1](07-rpg-iv.md#cours-détaillé) |
 | RPG IV → full free | `**FREE` (job-i), équivalences colonné/libre ; outil de conversion **non identifié** (`CVTRPGFREE` introuvable) | [partie 08, § 5](08-rpg-free.md#cours-détaillé) |
-| Cycle → libre | table de correspondance, impression `QSYSPRT` + DS (**validée**) | [CYCLE-RPG.md, partie 2](../CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance) · [IMPRESSION-RPG.md](../IMPRESSION-RPG.md) |
+| Cycle → libre | table de correspondance, impression `QSYSPRT` + DS (**validée**) | [CYCLE-RPG.md, partie 2](../guides/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance) · [IMPRESSION-RPG.md](../guides/IMPRESSION-RPG.md) |
 | Fichiers DDS → SQL | une table SQL vérifie les données à l'écriture, applique les `CHECK`, réutilise la place des supprimés ; SQL accède aussi aux PF DDS | [partie 02, § 2](02-db2-for-i.md#cours-détaillé) |
 | Monolithe → modules/programmes de service | chaîne module → srvpgm → bnddir, source de liage, signature ; exemple BONBON (compilé) | [partie 10](10-ile.md#cours-détaillé) |
 | Appels sûrs | `PR`/`PI`, `CONST`, `OPTIONS` | [partie 07, § 7](07-rpg-iv.md#cours-détaillé) · [partie 10, § 2](10-ile.md#cours-détaillé) |
 | Erreurs | `MONITOR`/`ON-ERROR`, `%STATUS` | [partie 07, § 6](07-rpg-iv.md#cours-détaillé) |
 | Outils | Code for IBM i, RDi | [partie 03, § 5](03-outils-de-developpement.md#cours-détaillé) |
-| Web services | JSON SQL, IWS | [SQL avancé](../SQL-AVANCE.md) · [ILE-ET-SERVICES-WEB.md](../ILE-ET-SERVICES-WEB.md) · [partie 13](13-web-services-et-api.md) |
+| Web services | JSON SQL, IWS | [SQL avancé](../guides/SQL-AVANCE.md) · [ILE-ET-SERVICES-WEB.md](../guides/ILE-ET-SERVICES-WEB.md) · [partie 13](13-web-services-et-api.md) |
 
 **Décomposition d'un monolithe** (hypothèse de méthode, appuyée sur les bonnes pratiques de job-i) : repérer les blocs réutilisables (sous-routines, accès à un fichier, contrôles), en faire des procédures dans des modules `NOMAIN` regroupés en **programmes de service par domaine**, un répertoire de liage et un groupe d'activation nommé par application, sans jamais réordonner les exports ([partie 10, § 3 et 4](10-ile.md#cours-détaillé)). `CRTSRVPGM` : [job-i](https://job-i.fr/commandes-ibm-i/crtsrvpgm).
 
@@ -74,7 +74,7 @@ Ces pages couvrent une partie du plan ; seules leurs rubriques sont listées ici
 - **Code for IBM i** (doc du projet, communautaire) : prérequis lus : IBM i **7.4** (7.3 « may work but is not supported »), démon **SSH** démarré (`STRTCPSVR *SSHD`, produit 5733-SC1, utilisateur `QSSHD` activé), Java 8 minimum pour **Mapepire**, serveurs `*SIGNON` et `*DATABASE` actifs (ports 8471/8476, 9471/9476 en SSL). **Développement local + déploiement** : on édite dans un dossier local, un bouton *Deploy* envoie vers un répertoire IFS ; méthodes de déploiement : *Working Changes* (fichiers modifiés selon `git status`, non indexés et indexés), *Staged Changes*, *All*, *Changes* (modifiés depuis le dernier déploiement), *Compare* (sommes MD5, seule méthode qui supprime côté serveur) ; `.gitignore` respecté, `.deployignore` le supplante.
 - **Git** : cette documentation décrit l'usage avec un dossier local versionné (côté poste de travail). **Sur l'IBM i**, la page job-i Node.js indique que, après le produit 5733-OPS, les logiciels open source s'installent par **paquets RPM avec `yum`**, « comme Python, **Git** ou Mapepire » (exemple de la page : `yum -y install nodejs24 nodever`) ; la commande exacte d'installation de Git (nom du paquet) n'est **pas** relevée : à vérifier avec `yum list available 'git*'`.
 - **JSON_TABLE** (IBM i 7.5) : fonction de table qui renvoie un résultat à partir d'**expressions de chemin SQL/JSON** : `JSON_TABLE(json-expression [FORMAT JSON | BSON], chemin AS nom COLUMNS (colonnes) [EMPTY ON ERROR | ERROR ON ERROR])` ; types de colonnes : régulières (`type PATH '…'` avec `NULL | ERROR | DEFAULT … ON EMPTY / ON ERROR`), formatées (`FORMAT JSON`, `WITH/WITHOUT ARRAY WRAPPER`, `KEEP/OMIT QUOTES`), ordinalité (`FOR ORDINALITY`) et imbriquées (`NESTED PATH`).
-- **REST** : voir [partie 13](13-web-services-et-api.md) et [ILE-ET-SERVICES-WEB](../ILE-ET-SERVICES-WEB.md) (IWS).
+- **REST** : voir [partie 13](13-web-services-et-api.md) et [ILE-ET-SERVICES-WEB](../guides/ILE-ET-SERVICES-WEB.md) (IWS).
 
 | Élément | Statut | Source |
 |---|---|---|
@@ -98,7 +98,7 @@ Ces pages couvrent une partie du plan ; seules leurs rubriques sont listées ici
 | Accès SQL | SQL embarqué, curseurs, `GET DIAGNOSTICS` | [partie 09](09-sql-embarque.md#cours-détaillé) |
 | Services | JSON, REST (IWS) | [partie 13](13-web-services-et-api.md) |
 
-**Séparer le métier du visuel** : le programme d'écran (dialogue : `EXFMT`, indicateurs de touche et de message) n'appelle que des procédures du programme de service (accès aux données, calculs, contrôles) ; ainsi la même logique sert aussi un service web (hypothèse de conception ; l'exemple BONBON du wiki illustre cette séparation côté service : [ILE-ET-SERVICES-WEB](../ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)).
+**Séparer le métier du visuel** : le programme d'écran (dialogue : `EXFMT`, indicateurs de touche et de message) n'appelle que des procédures du programme de service (accès aux données, calculs, contrôles) ; ainsi la même logique sert aussi un service web (hypothèse de conception ; l'exemple BONBON du wiki illustre cette séparation côté service : [ILE-ET-SERVICES-WEB](../guides/ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)).
 
 **Mettre en pratique** : énoncés de TP du wiki ([enonces/README](../enonces/README.md)) : `tp-logistock` (sous-fichier : créer F6, modifier option 2, supprimer option 4, afficher option 5 en fenêtre, confirmations par F23), `tp-livres`, `tp-le-chai` (SQLRPGLE full free, curseurs, transaction « tout ou rien »). **Rappel** : les épreuves interdisent l'IA pendant l'épreuve ; ces résumés servent à la révision.
 
@@ -106,21 +106,21 @@ Ces pages couvrent une partie du plan ; seules leurs rubriques sont listées ici
 |---|---|---|
 | Énoncés et compétences visées | vérifié dans le wiki (résumés anonymisés) | [enonces/README](../enonces/README.md) |
 | Architecture en couches | **hypothèse** (assemblage des parties sourcées) | — |
-| Aucun exemple d'application complète compilée dans le wiki (hors BONBON, côté service) | constat | [INDEX-SOURCES](../INDEX-SOURCES.md) |
+| Aucun exemple d'application complète compilée dans le wiki (hors BONBON, côté service) | constat | [INDEX-SOURCES](../exemples/INDEX-SOURCES.md) |
 
 ### 3. Les écrans standards
 
 - **`EXFMT format`** (RPG III, job-i) : envoie un format d'un fichier écran au poste, **attend** Entrée ou une touche de fonction, charge la saisie ; équivaut à un `WRITE` suivi d'un `READ` du même format ; ne s'emploie qu'avec un fichier écran décrit en externe ; les indicateurs des touches (`CAxx`/`CFxx` du DSPF ou `*INKA` à `*INKY`) disent la touche utilisée ; indicateur d'erreur en 56-57, sans lui une erreur arrête le programme. job-i précise que son exemple **n'a pas été exécuté** (compilé seulement, pas d'écran en traitement par lots) ; l'exemple exécuté est ARTCON ([partie 03, § 4](03-outils-de-developpement.md#cours-détaillé)).
 - **Menu, saisie, consultation, erreur** : les écrans suivent le gabarit des exemples job-i (ligne 1 nom/titre/date, ligne 2 heure, ligne 23 touches, ligne 24 messages) ; les messages d'erreur ne s'affichent que si le programme allume les indicateurs de condition du DSPF (41/42 dans ARTCON) ; `CHECK(LC)` accepte les minuscules.
 - **Validation des données** : côté écran, le DDS ne vérifie que ce qu'il sait (`VALUES`, `RANGE` ne jouent que sur écran, ce n'est **pas** une contrainte de la base : [partie 02, § 2](02-db2-for-i.md#cours-détaillé)) ; la contrainte durable est `CHECK`/`PRIMARY KEY` côté table.
-- **Fenêtre (`WINDOW`), `OVERLAY`, `CHGINPDFT`** : mots-clés DDS non documentés dans le wiki ([MANQUES](../MANQUES.md)).
+- **Fenêtre (`WINDOW`), `OVERLAY`, `CHGINPDFT`** : mots-clés DDS non documentés dans le wiki ([MANQUES](../rapports/MANQUES.md)).
 
 | Élément | Statut | Source |
 |---|---|---|
 | EXFMT : rôle, équivalence WRITE+READ, touches, indicateur d'erreur | vérifié (début de page) | [job-i : EXFMT](https://job-i.fr/rpg-iii/exfmt) |
 | Gabarit d'écran et indicateurs 41/42 | vérifié (page job-i) | [job-i : coder en RPG III](https://job-i.fr/coder-rpg-iii) |
 | VALUES/RANGE = saisie écran seulement | vérifié (job-i, IBM cité) | [job-i : PF](https://job-i.fr/fichier-physique-pf-ibm-i) |
-| WINDOW, OVERLAY, CHGINPDFT | **non vérifié** (manque connu) | [MANQUES](../MANQUES.md) |
+| WINDOW, OVERLAY, CHGINPDFT | **non vérifié** (manque connu) | [MANQUES](../rapports/MANQUES.md) |
 
 ### 4. Les sous-fichiers et le CRUD
 
@@ -143,7 +143,7 @@ Le scénario type de l'énoncé *The Big One* (RPG III hérité, deux équipes, 
 5. **Moderniser en sortie** : critères de l'énoncé (plus de `GOTO`/`TAG`/`CABxx`/`COMP`, plus d'indicateur numérique hors touches de fonction, zones en spécification D, `DOW`, `SELECT`/`WHEN`, `DCL-PR`/`DCL-PI`) puis **revue croisée** par recherche (`FNDSTRPDM`).
 6. **Dette technique et correctifs documentés** : consigner chaque point (code mort, indicateur réutilisé, troncature sans arrondi `H`) avec le correctif et le cas de test ; **aucune source** sur un modèle de fiche de correctif : hypothèse.
 
-**Lecture d'un programme ancien** : [partie 06, § 7](06-rpg-iii.md#cours-détaillé) ; exemples réels : [INDEX-SOURCES](../INDEX-SOURCES.md), [COMPARAISON-BIBLIOTHEQUES](../COMPARAISON-BIBLIOTHEQUES.md) (97 membres présents dans plusieurs bibliothèques, 58 en versions différentes : utile pour voir plusieurs façons d'écrire le même exercice).
+**Lecture d'un programme ancien** : [partie 06, § 7](06-rpg-iii.md#cours-détaillé) ; exemples réels : [INDEX-SOURCES](../exemples/INDEX-SOURCES.md), [COMPARAISON-BIBLIOTHEQUES](../exemples/COMPARAISON-BIBLIOTHEQUES.md) (97 membres présents dans plusieurs bibliothèques, 58 en versions différentes : utile pour voir plusieurs façons d'écrire le même exercice).
 
 | Élément | Statut | Source |
 |---|---|---|
@@ -152,7 +152,7 @@ Le scénario type de l'énoncé *The Big One* (RPG III hérité, deux équipes, 
 | UPDPROD(*NO) par défaut et CPF4203 ; debug sur copie | vérifié (job-i) | [job-i : coder en RPG III](https://job-i.fr/coder-rpg-iii) |
 | Étapes 3 et 4 de la démarche dans une équipe réelle (gestion de versions, procédure de livraison) | **hypothèse** | à sourcer |
 | Modèle de fiche de correctif, indicateurs de dette technique | **hypothèse** | à sourcer |
-| Comparaison de code existant | vérifié (document généré du dépôt) | [COMPARAISON-BIBLIOTHEQUES](../COMPARAISON-BIBLIOTHEQUES.md) |
+| Comparaison de code existant | vérifié (document généré du dépôt) | [COMPARAISON-BIBLIOTHEQUES](../exemples/COMPARAISON-BIBLIOTHEQUES.md) |
 
 ### Ce qui reste à vérifier pour cette partie
 
@@ -162,7 +162,7 @@ Aucune source de méthode : modernisation, dette technique, standards d'équipe 
 
 ### Les principes de la modernisation d'application
 
-- **Dans le wiki** : [Cycle vers full free](../CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance)
+- **Dans le wiki** : [Cycle vers full free](../guides/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance)
 
 #### Les limites du code historique et les enjeux de la modernisation
 
@@ -226,7 +226,7 @@ Aucune source de méthode : modernisation, dette technique, standards d'équipe 
 
 ### Mises en situation réelles de maintenance de code
 
-- **Dans le wiki** : [Index des sources](../INDEX-SOURCES.md)
+- **Dans le wiki** : [Index des sources](../exemples/INDEX-SOURCES.md)
 
 #### Lecture et analyse d'un programme RPG ancienne génération
 

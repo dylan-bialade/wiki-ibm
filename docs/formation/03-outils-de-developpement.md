@@ -88,7 +88,7 @@ Le source se range dans un **fichier source** : PF de type `*SRC`, trois zones (
 ### 4. Écrans et états : DSPF et PRTF
 
 - **`CRTDSPF`** crée un **fichier écran** : il contient la description d'unité et les formats d'enregistrement décrits par les DDS, **aucune donnée** ; il sert à envoyer des enregistrements à des écrans et à en recevoir. Les informations viennent de deux endroits : le source DDS (formats et zones) et la commande. `CHGDSPF` / `OVRDSPF` modifient ou substituent des paramètres, la substitution devant précéder l'ouverture. Paramètres notables : `SRCFILE`, `SRCMBR`, `MAXDEV`, `DFRWRT` (écriture différée), `LVLCHK`, `REPLACE`.
-- **`CRTPRTF`** crée un **fichier imprimante** à partir de ses paramètres et, au besoin, de DDS. Paramètres notables : `PAGESIZE`, `LPI`, `CPI`, `OVRFLW` (numéro de ligne de fin de page), `SPOOL`, `OUTQ`, `COPIES`, `FORMTYPE`, `HOLD`, `SAVE`, `FILESEP`, `MAXRCDS`. Impression RPG, `OFLIND`, `PRTCTL` : [Impression RPG](../IMPRESSION-RPG.md) et [fiche 08](../cheatsheets/08-impression-et-printer-ibm-i.md).
+- **`CRTPRTF`** crée un **fichier imprimante** à partir de ses paramètres et, au besoin, de DDS. Paramètres notables : `PAGESIZE`, `LPI`, `CPI`, `OVRFLW` (numéro de ligne de fin de page), `SPOOL`, `OUTQ`, `COPIES`, `FORMTYPE`, `HOLD`, `SAVE`, `FILESEP`, `MAXRCDS`. Impression RPG, `OFLIND`, `PRTCTL` : [Impression RPG](../guides/IMPRESSION-RPG.md) et [fiche 08](../cheatsheets/08-impression-et-printer-ibm-i.md).
 - **DDS d'écran** (exemple job-i, annoncé exécuté) : `DSPSIZ(24 80 *DS3)`, `CA03(03 'Fin')` (F3 allume l'indicateur 03), un format `R ECRAN`, zones en `B` (entrée-sortie) ou `O` (sortie), `CHECK(LC)` (minuscules acceptées), `DATE EDTCDE(Y)`, indicateurs en colonnes 7-8/9-10 pour afficher un message d'erreur ; côté RPG : fichier `CF E WORKSTN` et `EXFMT format` ([job-i : coder en RPG III](https://job-i.fr/coder-rpg-iii)). Mots-clés de sous-fichier : [partie 06, § 6](06-rpg-iii.md#cours-détaillé).
 - **Mots d'édition** (job-i) : gabarit entre apostrophes qui décrit l'impression d'un nombre ; en DDS d'écran ou d'état, le mot-clé **`EDTWRD('mot')`** sur une zone numérique (à la place d'un code d'édition `EDTCDE`) ; RPG III spécification O : mot en colonnes 45-70 (24 caractères max), colonne 38 vide ; RPG IV colonné : 53-80 ; full free : `%EDITW(zone : mot)`. Trois parties : corps (blancs = positions de chiffres, `0` ou `*` = arrêt de suppression des zéros, `$` symbole flottant, `.` et `,` effacés à gauche du premier chiffre), signe (`CR` ou `-`, imprimé seulement si négatif), extension (toujours imprimée) ; `&` imprime un blanc.
 
@@ -124,7 +124,7 @@ Options 2/5/6 de SEU ; syntaxe des variables QMQRY et formats de rapport ; langa
 
 ### Les outils traditionnels
 
-- **Dans le wiki** : [Exemples DDS d'écrans (DSPF) dans le dépôt](../INDEX-SOURCES.md)
+- **Dans le wiki** : [Exemples DDS d'écrans (DSPF) dans le dépôt](../exemples/INDEX-SOURCES.md)
 
 #### QRY, QMQRY, SEU, PDM
 

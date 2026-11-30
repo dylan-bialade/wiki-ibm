@@ -1,6 +1,6 @@
 # Check-JobIUpdates.ps1 - Detecte les mises a jour de https://job-i.fr/ (sitemaps + contenu des pages sources des fiches).
 # Code de sortie : 0 = rien de nouveau (ou premiere execution : base creee) ; 10 = changements detectes.
-# Ecrit : docs\.jobi-state.json (etat) et docs\JOBI-CHANGES.md (rapport, ecrase a chaque changement).
+# Ecrit : docs\.jobi-state.json (etat) et docs\rapports\JOBI-CHANGES.md (rapport, ecrase a chaque changement).
 param([string]$Wiki = (Split-Path -Parent $PSScriptRoot))
 $ErrorActionPreference = "Stop"
 $base = "https://job-i.fr"
@@ -65,11 +65,11 @@ foreach ($k in (Sort-Ord $new.pages.Keys)) { $canon.pages[$k] = $new.pages[$k] }
 $json = ($canon | ConvertTo-Json -Depth 5 -Compress)
 $prev = if (Test-Path $stateFile) { [IO.File]::ReadAllText($stateFile).TrimStart([char]0xFEFF).Trim() } else { '' }
 if ($prev -ne $json) { [IO.File]::WriteAllText($stateFile, $json + "`n", (New-Object Text.UTF8Encoding($false))) }
-$report = Join-Path $Wiki "docs/JOBI-CHANGES.md"
+$report = Join-Path $Wiki "docs/rapports/JOBI-CHANGES.md"
 if ($changes.Count -gt 0) {
   $lines = @("# Changements detectes sur job-i.fr", "", "Verifie le $($new.date).", "")
   $lines += ($changes | % { "- $_" })
-  $lines += @("", "Fiches a mettre a jour : voir la table de correspondance dans docs/PROMPT-SYSTEME.md.")
+  $lines += @("", "Fiches a mettre a jour : voir la table de correspondance dans docs/assistant/PROMPT-SYSTEME.md.")
   [IO.File]::WriteAllText($report, (($lines -join "`n") + "`n"), (New-Object Text.UTF8Encoding($false)))
   Write-Output "CHANGEMENTS ($($changes.Count)) :"; $changes | % { Write-Output "- $_" }
   exit 10

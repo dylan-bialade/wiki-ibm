@@ -134,11 +134,11 @@ $idx = New-Object System.Text.StringBuilder
 [void]$idx.AppendLine("Genere le $(Get-Date -Format 'yyyy-MM-dd HH:mm') - $($rows.Count) sources, $($data.Count) membres de donnees (non convertis).`n")
 foreach ($g in $groups) {
   [void]$idx.AppendLine("## $($g.Name) ($($g.Count))`n"); [void]$idx.AppendLine("| Bibliotheque | Membre | Lignes | Document |"); [void]$idx.AppendLine("|---|---|---|---|")
-  foreach ($r in ($g.Group | Sort-Object Lib,Member)) { [void]$idx.AppendLine("| $($r.Lib) | $($r.Member) | $($r.Lines) | [$($r.Member)](../$($r.Path)) |") }
+  foreach ($r in ($g.Group | Sort-Object Lib,Member)) { [void]$idx.AppendLine("| $($r.Lib) | $($r.Member) | $($r.Lines) | [$($r.Member)](../../$($r.Path.Replace('#','%23'))) |") }
   [void]$idx.AppendLine("")
 }
-New-Item -ItemType Directory -Force (Join-Path $Wiki "docs") | Out-Null
-$idx.ToString() | Set-Content (Join-Path $Wiki "docs/INDEX-SOURCES.md") -Encoding utf8
+New-Item -ItemType Directory -Force (Join-Path $Wiki "docs/exemples") | Out-Null
+$idx.ToString() | Set-Content (Join-Path $Wiki "docs/exemples/INDEX-SOURCES.md") -Encoding utf8
 
 # --- architecture : une page par bibliotheque
 $arch = Join-Path $Wiki "architecture"; New-Item -ItemType Directory -Force $arch | Out-Null
@@ -153,5 +153,5 @@ foreach ($lib in $libs) {
   if ($dat) { $dat | Group-Object File | ForEach-Object { [void]$sb.AppendLine("- **$($_.Name)** : $((($_.Group | Select -Expand Member) -join ', '))") } } else { [void]$sb.AppendLine("_aucun_") }
   (Mask $sb.ToString()) | Set-Content (Join-Path $arch "$n.md") -Encoding utf8
 }
-$rows | Export-Csv (Join-Path $Wiki "docs/sources.csv") -NoTypeInformation -Encoding utf8
+$rows | Export-Csv (Join-Path $Wiki "docs/exemples/sources.csv") -NoTypeInformation -Encoding utf8
 "OK : $($rows.Count) sources converties, $($data.Count) membres non-source, $(@($libs).Count) bibliotheques."

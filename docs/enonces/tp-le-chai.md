@@ -8,4 +8,4 @@
 - **Contraintes techniques** : `SQLRPGLE` en **full free**, SQL embarqué (curseurs, `SQLCODE` / `SQLSTATE`), contrôle de validation.
 - **Compétences** : `EXEC SQL` (curseur `DECLARE`/`OPEN`/`FETCH`/`CLOSE`, `INSERT`, `UPDATE`), `SET OPTION COMMIT`, `COMMIT`/`ROLLBACK`, `GET DIAGNOSTICS`, tests de conditions métier.
 - **Dans le dépôt** : seulement des débuts liés à `VX100` : [VINVX100](../../sources/RPG/RPG-ILE/BIB12/VINVX100.md), [TEXTVX100](../../sources/RPG/RPG-ILE/BIB17/TEXTVX100.md). **Pas de programme `CHAI`.**
-- **Notion manquante dans les fiches** : le SQL embarqué (≈ 290 `EXEC SQL` dans le code) n'est expliqué nulle part ([MANQUES](../MANQUES.md)).
+- **Notion manquante dans les fiches** : le SQL embarqué (≈ 290 `EXEC SQL` dans le code) n'est expliqué nulle part ([MANQUES](../rapports/MANQUES.md)).

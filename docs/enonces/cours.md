@@ -10,4 +10,4 @@ Les supports eux-mêmes restent hors dépôt. Ce tableau indique ce que chacun c
 | **RPG full free** (≈ 110 pages) et **sous-fichier SFL** (≈ 50 pages) | cours en images : le texte n'est pas extractible | **non lus** |
 | Diaporama d'équipe pour [tp-the-big-one](tp-the-big-one.md) | répartition des rôles, atelier commun, bugs, modernisation | lu (résumé dans la page du TP) |
 
-Constats : le cours RPG III couvre `CASxx`, `KLIST`, `READP` qui sont **utilisés dans le code mais absents des fiches** ; les fiches 03 et 06 n'en parlent pas ([MANQUES](../MANQUES.md)).
+Constats : le cours RPG III couvre `CASxx`, `KLIST`, `READP` qui sont **utilisés dans le code mais absents des fiches** ; les fiches 03 et 06 n'en parlent pas ([MANQUES](../rapports/MANQUES.md)).
