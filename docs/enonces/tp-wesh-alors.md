@@ -9,5 +9,5 @@
 - **Indice de l'énoncé** : `DSPLY` coupe à 52 caractères → utiliser **`SND-MSG`** (message dans la joblog) et les **fonctions intégrées** de chaînes ([job-i.fr/fonctions-rpg](https://job-i.fr/fonctions-rpg)).
 - **Vérification** : `CALL WESH`, puis `DSPJOBLOG` et F10 pour les messages détaillés.
 - **Compétences** : `SND-MSG`, `%SCAN`, `%SUBST`, `%REPLACE` / `%XLATE`, boucle `DOW` sur la position, `%TRIM`, `VARCHAR`, lecture d'un champ sans SQL (la table est lue par fichier : `DCL-F`).
-- **Dans le dépôt (3 façons de faire)** : [WESH BIB04](../../sources/RPG/RPG-ILE/BIB04/WESH.md) (175 lignes), [WESH BIB11](../../sources/RPG/RPG-ILE/BIB11/WESH.md) (99), [WESH BIB16](../../sources/RPG/RPG-ILE/BIB16/WESH.md) (155). Comparatif automatique : [comparaisons/WESH](../comparaisons/WESH.md).
-- **Notion manquante dans les fiches** : `SND-MSG` et plusieurs BIF de chaînes sont utilisés dans le code mais absents des fiches ([MANQUES](../MANQUES.md)).
+- **Dans le dépôt (3 façons de faire)** : [WESH BIB04](../../sources/RPG/RPG-ILE/BIB04/WESH.md) (175 lignes), [WESH BIB11](../../sources/RPG/RPG-ILE/BIB11/WESH.md) (99), [WESH BIB16](../../sources/RPG/RPG-ILE/BIB16/WESH.md) (155). Comparatif automatique : [comparaisons/WESH](../exemples/comparaisons/WESH.md).
+- **Notion manquante dans les fiches** : `SND-MSG` et plusieurs BIF de chaînes sont utilisés dans le code mais absents des fiches ([MANQUES](../rapports/MANQUES.md)).

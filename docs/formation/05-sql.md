@@ -35,13 +35,13 @@
 
 - [Fiche 04 : Db2 for i et SQL](../cheatsheets/04-db2-for-i-et-sql.md)
 - [Fiche 07 : SQL embarqué](../cheatsheets/07-sql-embarque-en-rpg.md)
-- [SQL avancé (JSON, IFS)](../SQL-AVANCE.md)
+- [SQL avancé (JSON, IFS)](../guides/SQL-AVANCE.md)
 - [Cours détaillé de cette partie (synthèses sourcées)](#cours-détaillé)
 
 ## L'essentiel (vérifié dans le wiki)
 
-- **JSON** : `JSON_OBJECT` (défaut `NULL ON NULL`) et `JSON_ARRAYAGG` (défaut `ABSENT ON NULL`, `NULL` si l'ensemble est vide) ; `FORMAT JSON` évite l'échappement d'un texte déjà JSON ([SQL avancé, partie 1](../SQL-AVANCE.md#partie-1--sql-json-db2-for-i-75)).
-- **IFS** : `QSYS2.IFS_WRITE_UTF8` écrit en UTF-8 (CCSID 1208), `OVERWRITE` vaut `APPEND` par défaut et la fin de ligne `CRLF` ([partie 2](../SQL-AVANCE.md#partie-2--écrire-dans-lifs-depuis-sql-qsys2ifs_write_utf8)).
+- **JSON** : `JSON_OBJECT` (défaut `NULL ON NULL`) et `JSON_ARRAYAGG` (défaut `ABSENT ON NULL`, `NULL` si l'ensemble est vide) ; `FORMAT JSON` évite l'échappement d'un texte déjà JSON ([SQL avancé, partie 1](../guides/SQL-AVANCE.md#partie-1--sql-json-db2-for-i-75)).
+- **IFS** : `QSYS2.IFS_WRITE_UTF8` écrit en UTF-8 (CCSID 1208), `OVERWRITE` vaut `APPEND` par défaut et la fin de ligne `CRLF` ([partie 2](../guides/SQL-AVANCE.md#partie-2--écrire-dans-lifs-depuis-sql-qsys2ifs_write_utf8)).
 - **Services SQL et recettes** : catalogue sur job-i (voir tableau) et recettes de la [fiche 04](../cheatsheets/04-db2-for-i-et-sql.md).
 
 ## Pages job-i de référence (titres de sections, lus le 2026-11-23)

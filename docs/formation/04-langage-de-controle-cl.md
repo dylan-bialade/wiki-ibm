@@ -25,7 +25,7 @@
 ## Où trouver quoi dans le wiki
 
 - [Fiche 02 : commandes CL](../cheatsheets/02-reference-systeme.md)
-- [Sources CL dans le dépôt](../INDEX-SOURCES.md)
+- [Sources CL dans le dépôt](../exemples/INDEX-SOURCES.md)
 - [Cours détaillé de cette partie (synthèses sourcées)](#cours-détaillé)
 
 ## Pages job-i de référence (titres de sections, lus le 2026-11-23)
@@ -62,7 +62,7 @@ Ces pages couvrent une partie du plan ; seules leurs rubriques sont listées ici
 | `OPTIMIZE`, `ACTGRP`, `INCDIR` | non | oui |
 | `DOWHILE`, `SELECT`, `%TRIM`, `%CHAR` (sur 7.5) | oui | oui |
 
-  (job-i : les trois programmes de la page compilent sans changement en CLP.) Les sources du dépôt sont rangés en `CL-procedural` (CLP) et `CL-ILE` (CLLE) dans l'[index des sources](../INDEX-SOURCES.md).
+  (job-i : les trois programmes de la page compilent sans changement en CLP.) Les sources du dépôt sont rangés en `CL-procedural` (CLP) et `CL-ILE` (CLLE) dans l'[index des sources](../exemples/INDEX-SOURCES.md).
 - **Compiler** : [`CRTBNDCL`](https://job-i.fr/commandes-ibm-i/crtbndcl) (`PGM`, `SRCFILE`, `SRCMBR`, `SRCSTMF`, `DFTACTGRP`, `ACTGRP`, `OPTIMIZE`, `DBGVIEW`, `REPLACE`, `TGTRLS`, `INCDIR`…), [`CRTCLPGM`](https://job-i.fr/commandes-ibm-i/crtclpgm), [`CRTCLMOD`](https://job-i.fr/commandes-ibm-i/crtclmod). Atelier job-i : bibliothèque, fichier source `QCLSRC` (membres `CLLE`), `CRTSRCPF FILE(BIB01/QCLSRC) RCDLEN(92)`.
 - **Déboguer** : `STRDBG PGM(BIB01/MONPGM)` puis `BREAK 22 WHEN &ARTCOD = 'A0005'` (point d'arrêt conditionnel), `EVAL &NB` ; `DMPCLPGM` clichera vers le spool `QPPGMDMP` les variables et les messages de la file du programme ([fiche](https://job-i.fr/commandes-ibm-i/dmpclpgm)).
 
@@ -176,7 +176,7 @@ Exemples dans le dépôt : `RTVJOBA` dans `sources/CL/CL-procedural/BIB17/EXPSRC
 
 ### Les fondements du langage de contrôle
 
-- **Dans le wiki** : [Index des sources CL](../INDEX-SOURCES.md)
+- **Dans le wiki** : [Index des sources CL](../exemples/INDEX-SOURCES.md)
 
 #### Le langage et le DCLPROPT
 

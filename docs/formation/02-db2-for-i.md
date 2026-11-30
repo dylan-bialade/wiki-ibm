@@ -31,7 +31,7 @@
 ## Où trouver quoi dans le wiki
 
 - [Fiche 04 : Db2 for i et SQL](../cheatsheets/04-db2-for-i-et-sql.md)
-- [SQL avancé](../SQL-AVANCE.md)
+- [SQL avancé](../guides/SQL-AVANCE.md)
 - [Cours détaillé de cette partie (synthèses sourcées)](#cours-détaillé)
 
 ## Pages job-i de référence (titres de sections, lus le 2026-11-23)
@@ -269,7 +269,7 @@ Fin des pages job-i PF (sources), multi-membre/multi-format (OVRDBF), ADDPFCST ;
 
 ### Les objets de données
 
-- **Dans le wiki** : [Fiche 04](../cheatsheets/04-db2-for-i-et-sql.md) · [Exemples DDS dans le dépôt](../INDEX-SOURCES.md)
+- **Dans le wiki** : [Fiche 04](../cheatsheets/04-db2-for-i-et-sql.md) · [Exemples DDS dans le dépôt](../exemples/INDEX-SOURCES.md)
 
 #### Les PF (tables)
 

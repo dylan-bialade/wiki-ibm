@@ -164,7 +164,7 @@ Exemples d'identifiants rencontrés dans les pages lues : CPF1023 (objet existe 
 - **Droits par défaut d'une file de sortie** : public `*USE`, `DSPDTA(*NO)` (on ne lit pas les spools des autres), `AUTCHK(*OWNER)`, `OPRCTL(*YES)` (le droit spécial `*JOBCTL` permet de suspendre, libérer, supprimer).
 - **Imprimantes et éditeurs** : un **éditeur** (writer, type `WTR`) tourne dans `QSPL`, lit une file et envoie chaque spool `RDY` à l'imprimante ; `STRPRTWTR`, `STRRMTWTR` (vers un autre système), `WRKWTR`, `ENDWTR` ; `AUTOEND` : attendre ou s'arrêter quand la file est vide. Sans éditeur, les spools restent en file.
 - **En SQL** : service `QSYS2.OUTPUT_QUEUE_ENTRIES_BASIC` (colonnes `SPOOLED_FILE_NAME`, `JOB_NAME`, `STATUS`, `TOTAL_PAGES`…).
-- Créer et surcharger un fichier imprimante : `CRTPRTF`, `OVRPRTF` ([fiche 08](../cheatsheets/08-impression-et-printer-ibm-i.md)), état à cycle : [Impression en RPG](../IMPRESSION-RPG.md).
+- Créer et surcharger un fichier imprimante : `CRTPRTF`, `OVRPRTF` ([fiche 08](../cheatsheets/08-impression-et-printer-ibm-i.md)), état à cycle : [Impression en RPG](../guides/IMPRESSION-RPG.md).
 
 ### Les profils utilisateurs, la sécurité et les droits
 
@@ -304,7 +304,7 @@ Pour un travail qui ne démarre pas ou reste bloqué : états `MSGW`, `LCKW`, ca
 
 ### La gestion des impressions
 
-- **Dans le wiki** : [Fiche 08](../cheatsheets/08-impression-et-printer-ibm-i.md) · [Impression RPG](../IMPRESSION-RPG.md)
+- **Dans le wiki** : [Fiche 08](../cheatsheets/08-impression-et-printer-ibm-i.md) · [Impression RPG](../guides/IMPRESSION-RPG.md)
 
 #### Les files d'attente de sortie
 

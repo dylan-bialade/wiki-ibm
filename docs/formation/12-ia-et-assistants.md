@@ -28,8 +28,8 @@
 
 ## Où trouver quoi dans le wiki
 
-- [Assistant, tests et automatisation du wiki](../ASSISTANT-ET-AUTOMATISATION.md)
-- [Prompt système du projet](../PROMPT-SYSTEME.md)
+- [Assistant, tests et automatisation du wiki](../assistant/ASSISTANT-ET-AUTOMATISATION.md)
+- [Prompt système du projet](../assistant/PROMPT-SYSTEME.md)
 - [Règles du dépôt (CLAUDE.md)](../../CLAUDE.md)
 - [Cours détaillé de cette partie (synthèses sourcées)](#cours-détaillé)
 
@@ -47,7 +47,7 @@
 - **Assistant BOB** : non documenté dans ce dépôt (aucune source lue).
 ## Cours détaillé
 
-> Cette partie ne relève pas de la documentation IBM i. Sources lues pour la compléter : le **glossaire**, la page **context windows** et la page **prompt engineering** de la documentation Claude (pages lues en partie, **éditeur d'un modèle précis : à ne pas généraliser à tous les modèles**), la page produit **IBM Bob** (bob.ibm.com, début de page), la page « Intelligence artificielle » de la **CNIL** (page d'accueil thématique), et le wiki ([ASSISTANT-ET-AUTOMATISATION](../ASSISTANT-ET-AUTOMATISATION.md), [CLAUDE.md](../../CLAUDE.md)). Les anciennes définitions « non sourcées » de cette page sont remplacées ci-dessous par des définitions sourcées quand c'est possible ; le reste reste **non vérifié**. Aucun prompt n'a été testé par l'assistant sur d'autres outils.
+> Cette partie ne relève pas de la documentation IBM i. Sources lues pour la compléter : le **glossaire**, la page **context windows** et la page **prompt engineering** de la documentation Claude (pages lues en partie, **éditeur d'un modèle précis : à ne pas généraliser à tous les modèles**), la page produit **IBM Bob** (bob.ibm.com, début de page), la page « Intelligence artificielle » de la **CNIL** (page d'accueil thématique), et le wiki ([ASSISTANT-ET-AUTOMATISATION](../assistant/ASSISTANT-ET-AUTOMATISATION.md), [CLAUDE.md](../../CLAUDE.md)). Les anciennes définitions « non sourcées » de cette page sont remplacées ci-dessous par des définitions sourcées quand c'est possible ; le reste reste **non vérifié**. Aucun prompt n'a été testé par l'assistant sur d'autres outils.
 
 ### 1. Les concepts fondamentaux
 
@@ -79,24 +79,24 @@
 
 Ce que la documentation citée établit : avant de retoucher un prompt, il faut (1) une **définition claire des critères de réussite**, (2) des **moyens de tester** empiriquement ces critères, (3) un **premier brouillon**. Le prompt engineering ne résout pas tout : certains critères (latence, coût) se règlent plus simplement en changeant de modèle. Les techniques (clarté, exemples, structuration par balises XML, rôle, réflexion, enchaînement de prompts) sont dans une page « Prompting best practices » (**non lue** ici).
 
-**Application aux prompts du dépôt** (constats du wiki) : les 7 prompts de test de [ASSISTANT-ET-AUTOMATISATION, partie 2](../ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles) correspondent exactement à cette méthode : un critère par prompt (lecture complète + PRTCTL, information absente de job-i → ibm.com, prémisse fausse → contredire, cas non documenté → « non vérifié », anonymisation, remontée automatique, refus de remontée) et un **barème** pour juger. Un prompt complet de programmation IBM i, tel que le demande [CLAUDE.md, section 0](../../CLAUDE.md), contient : version cible (RPG III / IV / libre, IBM i 7.5 ou 7.6), type d'objet et bibliothèque, le besoin, le format de livraison (code + hypothèses + tableau `Élément | Statut | Source` + compilation/test).
+**Application aux prompts du dépôt** (constats du wiki) : les 7 prompts de test de [ASSISTANT-ET-AUTOMATISATION, partie 2](../assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles) correspondent exactement à cette méthode : un critère par prompt (lecture complète + PRTCTL, information absente de job-i → ibm.com, prémisse fausse → contredire, cas non documenté → « non vérifié », anonymisation, remontée automatique, refus de remontée) et un **barème** pour juger. Un prompt complet de programmation IBM i, tel que le demande [CLAUDE.md, section 0](../../CLAUDE.md), contient : version cible (RPG III / IV / libre, IBM i 7.5 ou 7.6), type d'objet et bibliothèque, le besoin, le format de livraison (code + hypothèses + tableau `Élément | Statut | Source` + compilation/test).
 
 | Élément | Statut | Source |
 |---|---|---|
 | Critères de réussite avant optimisation, tests empiriques, premier brouillon | vérifié (page lue) | [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) |
 | Techniques détaillées (balises, rôle, exemples, chaînage) | **non lu** | [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) (lien depuis la page) |
-| Prompts de test du dépôt et barème | vérifié (wiki) | [ASSISTANT-ET-AUTOMATISATION](../ASSISTANT-ET-AUTOMATISATION.md) |
+| Prompts de test du dépôt et barème | vérifié (wiki) | [ASSISTANT-ET-AUTOMATISATION](../assistant/ASSISTANT-ET-AUTOMATISATION.md) |
 | Format d'un prompt complet IBM i | vérifié (règle du dépôt) | [CLAUDE.md](../../CLAUDE.md) |
 
 ### 3. Les modes d'utilisation
 
-- **Discussion** : un chat où l'on colle le contexte ; le wiki propose un **texte à coller une fois** (claude.ai, valable pour tous les chats), un **projet** claude.ai et **Claude Code** ([partie 1 de ASSISTANT-ET-AUTOMATISATION](../ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude)). Dans ce dépôt, Claude Code lit `CLAUDE.md` et applique les règles (rigueur de lecture, tableau de statuts, remontée automatique).
-- **Agents et workflows** : un agent agit sur son environnement (outils, fichiers, commandes) ; le wiki en a deux exemples vérifiés : l'**exécution quotidienne** (GitHub Actions) et la **remontée automatique** (`Report-ToWiki.ps1`) ([partie 3](../ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil)). Définition générale d'« agent » et de « workflow » : non lue.
+- **Discussion** : un chat où l'on colle le contexte ; le wiki propose un **texte à coller une fois** (claude.ai, valable pour tous les chats), un **projet** claude.ai et **Claude Code** ([partie 1 de ASSISTANT-ET-AUTOMATISATION](../assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude)). Dans ce dépôt, Claude Code lit `CLAUDE.md` et applique les règles (rigueur de lecture, tableau de statuts, remontée automatique).
+- **Agents et workflows** : un agent agit sur son environnement (outils, fichiers, commandes) ; le wiki en a deux exemples vérifiés : l'**exécution quotidienne** (GitHub Actions) et la **remontée automatique** (`Report-ToWiki.ps1`) ([partie 3](../assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil)). Définition générale d'« agent » et de « workflow » : non lue.
 - **IBM Bob** (page produit IBM lue en partie) : « partenaire de développement » assisté par IA, **intégré à l'IDE** et utilisable en ligne de commande (*Bob Shell*, pour scripter et s'intégrer à une chaîne CI/CD) ; décrit : **agents et sous-agents** (chacun avec son contexte, ses outils et ses compétences, travaillant en parallèle), **« Literate Coding »** (expliquer en langage naturel, l'implémentation est générée en contexte), **suivi de l'impact** (« Bobalytics »), **packages premium** pour la modernisation d'entreprise, dont **mainframe et IBM i**, connexions à l'écosystème IBM (Red Hat, Instana). Un témoignage cité sur la page évoque l'aide à l'interprétation de **code RPG ancien** et à la documentation. **Prix, prérequis, versions IBM i et fonctionnement de ces packages : non lus.** Le plan de formation parle d'« assistant BOB » : l'**identification avec IBM Bob est probable mais non confirmée** par le formateur.
 
 | Élément | Statut | Source |
 |---|---|---|
-| Modes d'usage du wiki (chat, projet, Claude Code) | vérifié (wiki) | [ASSISTANT-ET-AUTOMATISATION](../ASSISTANT-ET-AUTOMATISATION.md) |
+| Modes d'usage du wiki (chat, projet, Claude Code) | vérifié (wiki) | [ASSISTANT-ET-AUTOMATISATION](../assistant/ASSISTANT-ET-AUTOMATISATION.md) |
 | IBM Bob : description, agents, Bob Shell, Literate Coding, packages mainframe/IBM i | vérifié (début de la page produit, **texte marketing**) | [IBM Bob](https://bob.ibm.com/) |
 | Bob = « l'assistant BOB » du plan | **hypothèse** | à confirmer avec le formateur |
 | Documentation technique de Bob (installation, droits, sécurité des données) | **non lue** | à chercher |
@@ -121,16 +121,16 @@ Ce que la documentation citée établit : avant de retoucher un prompt, il faut 
 
 Cas du dépôt, montrant la méthode « IA + sources + vérification » (**résultats confirmés par toi**, sauf mention) :
 
-1. **Impression en full free** (spool comparé à la référence RPG III) : l'assistant a d'abord produit un programme dont le spool était faux (structure `PRTCTL` mal construite : mélange du format `*COMPAT` de 9 octets et du format étendu de 15 octets) ; l'analyse des spools a abouti à **CYCLEQSYS : spool identique, validé** ([IMPRESSION-RPG](../IMPRESSION-RPG.md)).
-2. **Service web ILE** : l'exemple BONBON (4 membres, ordre de création) a été **compilé par toi** ; son comportement à l'exécution (JSON brut ou échappé) reste à confirmer ([ILE-ET-SERVICES-WEB](../ILE-ET-SERVICES-WEB.md)).
+1. **Impression en full free** (spool comparé à la référence RPG III) : l'assistant a d'abord produit un programme dont le spool était faux (structure `PRTCTL` mal construite : mélange du format `*COMPAT` de 9 octets et du format étendu de 15 octets) ; l'analyse des spools a abouti à **CYCLEQSYS : spool identique, validé** ([IMPRESSION-RPG](../guides/IMPRESSION-RPG.md)).
+2. **Service web ILE** : l'exemple BONBON (4 membres, ordre de création) a été **compilé par toi** ; son comportement à l'exécution (JSON brut ou échappé) reste à confirmer ([ILE-ET-SERVICES-WEB](../guides/ILE-ET-SERVICES-WEB.md)).
 3. **Programmes non testés** : `CYCLEPRTCTL`, `SQLIMPRIME`, `CYCLEIMP` : statut « non compilé » jusqu'à ta confirmation.
 
 **Méthode** appliquée (règles du dépôt) : (a) cadrer version et objets ; (b) chercher dans le wiki puis sur job-i, puis sur ibm.com (version citée) ; (c) livrer code + hypothèses + tableau `Élément | Statut | Source` ; (d) l'utilisateur compile et teste ; (e) ce qui est confirmé est **remonté** au wiki ([CLAUDE.md, section 8](../../CLAUDE.md)).
 
 | Élément | Statut | Source |
 |---|---|---|
-| CYCLEQSYS : spool identique, validé par l'utilisateur ; cause de l'échec PRTCTL | vérifié (wiki) | [IMPRESSION-RPG](../IMPRESSION-RPG.md) |
-| BONBON compilé ; exécution non confirmée | vérifié (wiki) | [ILE-ET-SERVICES-WEB](../ILE-ET-SERVICES-WEB.md) |
+| CYCLEQSYS : spool identique, validé par l'utilisateur ; cause de l'échec PRTCTL | vérifié (wiki) | [IMPRESSION-RPG](../guides/IMPRESSION-RPG.md) |
+| BONBON compilé ; exécution non confirmée | vérifié (wiki) | [ILE-ET-SERVICES-WEB](../guides/ILE-ET-SERVICES-WEB.md) |
 | CYCLEPRTCTL, SQLIMPRIME, CYCLEIMP | **non compilé / non testé** | wiki |
 | Efficacité de l'IA sur la maintenance (ex. interprétation de RPG ancien par IBM Bob) | **non vérifié** (témoignage marketing seulement) | [IBM Bob](https://bob.ibm.com/) |
 
@@ -158,7 +158,7 @@ Définitions formelles (hallucination, trois ères de l'IA, agent, workflow) ; p
 
 ### Le prompting
 
-- **Dans le wiki** : [Prompts de test de l'assistant (grille)](../ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles)
+- **Dans le wiki** : [Prompts de test de l'assistant (grille)](../assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles)
 
 #### Les règles du prompting efficace
 
@@ -170,7 +170,7 @@ Définitions formelles (hallucination, trois ères de l'IA, agent, workflow) ; p
 
 ### Les modes d'utilisation
 
-- **Dans le wiki** : [Donner le wiki à un assistant](../ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude)
+- **Dans le wiki** : [Donner le wiki à un assistant](../assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude)
 
 #### Discussions, Projets, Agents, Workflows
 
@@ -194,7 +194,7 @@ Définitions formelles (hallucination, trois ères de l'IA, agent, workflow) ; p
 
 ### Mise en situation
 
-- **Dans le wiki** : [Exemples réels dans le dépôt (PRTCTL, cycle, IWS)](../IMPRESSION-RPG.md)
+- **Dans le wiki** : [Exemples réels dans le dépôt (PRTCTL, cycle, IWS)](../guides/IMPRESSION-RPG.md)
 
 #### Mise en situation sur un cas IBM i
 

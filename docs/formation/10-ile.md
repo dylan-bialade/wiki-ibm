@@ -32,16 +32,16 @@
 
 ## Où trouver quoi dans le wiki
 
-- [Architecture ILE et services REST : concepts, exemple complet, mémo des commandes](../ILE-ET-SERVICES-WEB.md)
+- [Architecture ILE et services REST : concepts, exemple complet, mémo des commandes](../guides/ILE-ET-SERVICES-WEB.md)
 - [Cours détaillé de cette partie (synthèses sourcées)](#cours-détaillé)
 
 ## L'essentiel (vérifié dans le wiki)
 
-- **Objets ILE** : `*MODULE` (sortie du compilateur), `*PGM` (modules liés + `ENTMOD`), `*SRVPGM` (sans entrée, partagé), `*BNDDIR` (liste où le binder cherche) ([concepts](../ILE-ET-SERVICES-WEB.md#concepts-ile-job-i-et-ibm)).
+- **Objets ILE** : `*MODULE` (sortie du compilateur), `*PGM` (modules liés + `ENTMOD`), `*SRVPGM` (sans entrée, partagé), `*BNDDIR` (liste où le binder cherche) ([concepts](../guides/ILE-ET-SERVICES-WEB.md#concepts-ile-job-i-et-ibm)).
 - **Par copie ou par référence** : `UPDPGM` pour un programme lié par copie, `UPDSRVPGM` une fois pour tous les programmes liés par référence.
 - **Source de liage** : ne jamais retirer ni réordonner les exports, ajouter à la fin ; sans signature explicite, ajouter un bloc `PGMLVL(*CURRENT)` et passer l'ancien en `*PRV`.
 - **Groupes d'activation** : `*CALLER` (partage fichiers, validation, pas de frontière de contrôle) ou groupe nommé (isolation) ; `DFTACTGRP(*NO)` obligatoire pour `ACTGRP` et `BNDDIR`.
-- **Mémo des commandes** : CRTRPGMOD, CRTSRVPGM, UPDSRVPGM, DSPSRVPGM `DETAIL(*PROCEXP)`, etc. ([partie 4](../ILE-ET-SERVICES-WEB.md#partie-4--mémo-des-commandes-système-ile-iws-exploitation)).
+- **Mémo des commandes** : CRTRPGMOD, CRTSRVPGM, UPDSRVPGM, DSPSRVPGM `DETAIL(*PROCEXP)`, etc. ([partie 4](../guides/ILE-ET-SERVICES-WEB.md#partie-4--mémo-des-commandes-système-ile-iws-exploitation)).
 
 ## Pages job-i de référence (titres de sections, lus le 2026-11-23)
 
@@ -63,7 +63,7 @@ Issues de recherches ibm.com du 2026-11-23 : les pages sans mention « lu » **n
 
 ## Cours détaillé
 
-> Cette partie s'appuie d'abord sur ce que le wiki contient déjà et a vérifié : [ILE-ET-SERVICES-WEB.md](../ILE-ET-SERVICES-WEB.md) (concepts ILE lus sur job-i **en entier** et sur IBM 7.2 à 7.4, exemple BONBON compilé, mémo des commandes). S'y ajoutent des synthèses des pages job-i **lues en partie** (début de page) : CRTPGM, CRTBNDDIR, ADDBNDDIRE, RCLRSC, RCLACTGRP, STRISDB, DMPJOB, SNDPGMMSG, RCVJRNE, DUMP, OPTIONS, CONST. L'assistant ne compile rien. Les pages IBM citées par le wiki sont d'éditions 7.2 à 7.4 : à revalider pour la 7.5.
+> Cette partie s'appuie d'abord sur ce que le wiki contient déjà et a vérifié : [ILE-ET-SERVICES-WEB.md](../guides/ILE-ET-SERVICES-WEB.md) (concepts ILE lus sur job-i **en entier** et sur IBM 7.2 à 7.4, exemple BONBON compilé, mémo des commandes). S'y ajoutent des synthèses des pages job-i **lues en partie** (début de page) : CRTPGM, CRTBNDDIR, ADDBNDDIRE, RCLRSC, RCLACTGRP, STRISDB, DMPJOB, SNDPGMMSG, RCVJRNE, DUMP, OPTIONS, CONST. L'assistant ne compile rien. Les pages IBM citées par le wiki sont d'éditions 7.2 à 7.4 : à revalider pour la 7.5.
 
 ### 1. Les principes de l'ILE
 
@@ -80,7 +80,7 @@ Issues de recherches ibm.com du 2026-11-23 : les pages sans mention « lu » **n
 
 | Élément | Statut | Source |
 |---|---|---|
-| Concepts ILE (objets, OPM→ILE, 1993, avantages, groupes) | vérifié (job-i lue en entier ; IBM 7.2) | [ILE-ET-SERVICES-WEB, concepts](../ILE-ET-SERVICES-WEB.md#concepts-ile-job-i-et-ibm) · [job-i : ILE](https://job-i.fr/ile-ibm-i) |
+| Concepts ILE (objets, OPM→ILE, 1993, avantages, groupes) | vérifié (job-i lue en entier ; IBM 7.2) | [ILE-ET-SERVICES-WEB, concepts](../guides/ILE-ET-SERVICES-WEB.md#concepts-ile-job-i-et-ibm) · [job-i : ILE](https://job-i.fr/ile-ibm-i) |
 | Groupes d'activation (`*CALLER`, nommé, `*ENTMOD` → `QILE`, `DFTACTGRP`) | vérifié | idem |
 | RCLACTGRP : conditions, groupe par défaut, programme de contrôle | vérifié (début de l'aide) | [job-i : RCLACTGRP](https://job-i.fr/commandes-ibm-i/rclactgrp) |
 | RCLRSC : groupe par défaut seulement, ne traite pas les autres groupes | vérifié (début de l'aide) ; détail ILE de `LVL`/`OPTION` **non lu** | [job-i : RCLRSC](https://job-i.fr/commandes-ibm-i/rclrsc) |
@@ -113,7 +113,7 @@ Programmes : paramètres toujours par référence, `CONST` interdit leur modific
 
 ### 3. Modules, programmes de service, liage
 
-La chaîne et ses règles sont déjà vérifiées dans [ILE-ET-SERVICES-WEB.md, partie 1](../ILE-ET-SERVICES-WEB.md#partie-1--modules-programme-de-service-source-de-liage) (tableaux `CRTSRVPGM`, `RTVBNDSRC`, `DSPSRVPGM DETAIL(*PROCEXP)`, source de liage). Rappel condensé, avec l'exemple job-i (programme RPG + module C + module CL, annoncé exécuté sur IBM i 7.5) :
+La chaîne et ses règles sont déjà vérifiées dans [ILE-ET-SERVICES-WEB.md, partie 1](../guides/ILE-ET-SERVICES-WEB.md#partie-1--modules-programme-de-service-source-de-liage) (tableaux `CRTSRVPGM`, `RTVBNDSRC`, `DSPSRVPGM DETAIL(*PROCEXP)`, source de liage). Rappel condensé, avec l'exemple job-i (programme RPG + module C + module CL, annoncé exécuté sur IBM i 7.5) :
 
 ```
 CRTRPGMOD MODULE(JOBIILE/STKCLE) SRCFILE(JOBIILE/QRPGLESRC) DBGVIEW(*SOURCE)
@@ -146,7 +146,7 @@ Mettre à jour : `UPDSRVPGM SRVPGM(…) MODULE(…)` une fois pour tous les prog
 
 | Élément | Statut | Source |
 |---|---|---|
-| Chaîne module → srvpgm → bnddir, source de liage, signature, UPDSRVPGM/UPDPGM, exemple BONBON | vérifié (wiki) | [ILE-ET-SERVICES-WEB.md](../ILE-ET-SERVICES-WEB.md) |
+| Chaîne module → srvpgm → bnddir, source de liage, signature, UPDSRVPGM/UPDPGM, exemple BONBON | vérifié (wiki) | [ILE-ET-SERVICES-WEB.md](../guides/ILE-ET-SERVICES-WEB.md) |
 | Exemple STKCLE / STKCLE2 / OUTILS (RPG + C + CL) et preuve copie/référence | vérifié (page lue en entier, annoncé exécuté) | [job-i : ILE](https://job-i.fr/ile-ibm-i) |
 | CRTPGM : rôle, paramètres, droits | vérifié (début de l'aide) | [job-i : CRTPGM](https://job-i.fr/commandes-ibm-i/crtpgm) |
 | CRTBNDDIR, ADDBNDDIRE : paramètres, droits, 50 postes | vérifié (début des aides) | [CRTBNDDIR](https://job-i.fr/commandes-ibm-i/crtbnddir) · [ADDBNDDIRE](https://job-i.fr/commandes-ibm-i/addbnddire) |
@@ -155,13 +155,13 @@ Mettre à jour : `UPDSRVPGM SRVPGM(…) MODULE(…)` une fois pour tous les prog
 
 ### 4. Conception modulaire
 
-L'exemple BONBON du wiki (4 membres, ordre de création : `BONBON_H` prototypes, `BONBONDAO` accès aux données en `NOMAIN`, `GETBON_H`, `GET_BONBON` module d'entrée, `WSBONBON` programme de service ; **compilé par toi**) illustre un découpage fonctionnel : une responsabilité par module, prototypes partagés par `/COPY`, un programme de service par domaine ([ILE-ET-SERVICES-WEB.md](../ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)). Conseils de job-i : un répertoire de liage et un groupe d'activation nommé par application, noms exacts, procédures partagées en programmes de service **par domaine** (dates, contrôles, accès à un fichier), source de liage dont on ne change jamais l'ordre.
+L'exemple BONBON du wiki (4 membres, ordre de création : `BONBON_H` prototypes, `BONBONDAO` accès aux données en `NOMAIN`, `GETBON_H`, `GET_BONBON` module d'entrée, `WSBONBON` programme de service ; **compilé par toi**) illustre un découpage fonctionnel : une responsabilité par module, prototypes partagés par `/COPY`, un programme de service par domaine ([ILE-ET-SERVICES-WEB.md](../guides/ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)). Conseils de job-i : un répertoire de liage et un groupe d'activation nommé par application, noms exacts, procédures partagées en programmes de service **par domaine** (dates, contrôles, accès à un fichier), source de liage dont on ne change jamais l'ordre.
 
 **Centraliser les erreurs et les messages** : `SNDPGMMSG` envoie un message à une file de messages ou au poste de liste d'appels (paramètres `MSG`/`MSGID`+`MSGF`+`MSGDTA`, `TOPGMQ`, `TOMSGQ`, `TOUSR`, `MSGTYPE`, `RPYMSGQ`…) ; utilisable seulement dans un **programme CL compilé** ou REXX (aide) : en RPG on utilise `snd-msg` (vu dans les exemples job-i) ou l'API ; **centraliser** = une procédure unique qui formate et envoie le message (hypothèse de conception, sans source).
 
 | Élément | Statut | Source |
 |---|---|---|
-| Exemple BONBON (modules, copybook, srvpgm, source de liage) | vérifié, compilé par l'utilisateur | [ILE-ET-SERVICES-WEB.md](../ILE-ET-SERVICES-WEB.md) |
+| Exemple BONBON (modules, copybook, srvpgm, source de liage) | vérifié, compilé par l'utilisateur | [ILE-ET-SERVICES-WEB.md](../guides/ILE-ET-SERVICES-WEB.md) |
 | Bonnes pratiques ILE (job-i) | vérifié | [job-i : ILE](https://job-i.fr/ile-ibm-i) |
 | SNDPGMMSG : paramètres, restriction d'environnement (CL compilé) | vérifié (début de l'aide) | [job-i : SNDPGMMSG](https://job-i.fr/commandes-ibm-i/sndpgmmsg) |
 | Procédure de journalisation/log centralisée | **hypothèse** (conception) | à sourcer |
@@ -201,7 +201,7 @@ Pages IBM *ILE Concepts*, *Binder Language* et *Signature* en **7.5** (le wiki l
 
 ### Les principes de l'ILE
 
-- **Dans le wiki** : [ILE : concepts (job-i et IBM)](../ILE-ET-SERVICES-WEB.md#concepts-ile-job-i-et-ibm)
+- **Dans le wiki** : [ILE : concepts (job-i et IBM)](../guides/ILE-ET-SERVICES-WEB.md#concepts-ile-job-i-et-ibm)
 
 #### OPM et ILE, ce qui change
 
@@ -241,7 +241,7 @@ Pages IBM *ILE Concepts*, *Binder Language* et *Signature* en **7.5** (le wiki l
 
 ### Modules et programmes de service
 
-- **Dans le wiki** : [Architecture ILE : modules, srvpgm, source de liage](../ILE-ET-SERVICES-WEB.md#partie-1--modules-programme-de-service-source-de-liage)
+- **Dans le wiki** : [Architecture ILE : modules, srvpgm, source de liage](../guides/ILE-ET-SERVICES-WEB.md#partie-1--modules-programme-de-service-source-de-liage)
 
 #### La compilation en module, CRTRPGMOD
 
@@ -269,11 +269,11 @@ Pages IBM *ILE Concepts*, *Binder Language* et *Signature* en **7.5** (le wiki l
 
 ### Conception modulaire
 
-- **Dans le wiki** : [Exemple complet BONBON](../ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)
+- **Dans le wiki** : [Exemple complet BONBON](../guides/ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)
 
 #### Découpage fonctionnel d'une application
 
-- **Dans le wiki** : [Exemple BONBON : 4 membres, ordre de création](../ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)
+- **Dans le wiki** : [Exemple BONBON : 4 membres, ordre de création](../guides/ILE-ET-SERVICES-WEB.md#exemple-complet--liste-de-bonbons-en-json-exposée-en-service-rest)
 - **job-i** : [ILE sur IBM i](https://job-i.fr/ile-ibm-i)
 
 #### Réutilisation et bibliothèques de procédures

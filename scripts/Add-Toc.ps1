@@ -29,7 +29,7 @@ function Get-Headings([string[]]$lines) {
 }
 $targets = New-Object System.Collections.ArrayList
 [void]$targets.Add((Join-Path $Root 'README.md'))
-foreach ($d in 'docs', 'docs/cheatsheets', 'docs/enonces', 'docs/apports', 'docs/formation', 'contributions') {
+foreach ($d in 'docs', 'docs/guides', 'docs/exemples', 'docs/rapports', 'docs/assistant', 'docs/cheatsheets', 'docs/enonces', 'docs/apports', 'docs/formation', 'contributions') {
   $p = Join-Path $Root $d
   if (Test-Path $p) { foreach ($f in (Get-ChildItem $p -Filter '*.md' -File)) { if ($f.Name -ne 'SOMMAIRE.md') { [void]$targets.Add($f.FullName) } } }
 }

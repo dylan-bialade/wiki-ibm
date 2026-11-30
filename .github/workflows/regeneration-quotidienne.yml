@@ -65,7 +65,7 @@ jobs:
           echo "::notice title=PR::Branche $BR poussee."
           if gh pr create --base main --head "$BR" \
             --title "Regeneration automatique $(date -u +%F)" \
-            --body "Regeneration quotidienne : documents derives, detection des changements de job-i.fr (voir docs/JOBI-CHANGES.md), evaluations et manques. A relire, puis fusionner (le proprietaire peut le faire depuis n'importe quel appareil)."; then
+            --body "Regeneration quotidienne : documents derives, detection des changements de job-i.fr (voir docs/rapports/JOBI-CHANGES.md), evaluations et manques. A relire, puis fusionner (le proprietaire peut le faire depuis n'importe quel appareil)."; then
             echo "::notice title=PR::Pull Request creee."
           else
             echo "::warning title=PR::Pull Request non creee : activer Settings > Actions > General > Allow GitHub Actions to create and approve pull requests. La branche $BR est poussee."

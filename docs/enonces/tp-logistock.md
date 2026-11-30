@@ -8,5 +8,5 @@
   - le client exige un écran **identique à la maquette** (liste avec Opt, Code, Nom, Quantité, Date ; F3 = Exit, F6 = Créer).
 - **Données** : table (SQL ou PF) au format `ENTREPOTF` : code produit `5A`, nom `30A`, quantité `3S 0`, date du dernier inventaire (DATE ISO) ; un **LF** à clé triée sur le code produit ; données copiées d'une table fournie.
 - **Compétences** : sous-fichier (`SFL`, `SFLCTL`, `SFLDSP`, `SFLEND`), `SETLL` + lecture sur clé caractère, `WRITE`/`UPDATE`/`DELETE`, touches de fonction (`CAnn`/`CFnn`), `WINDOW` (fenêtre).
-- **Ressources du wiki** : fiche [03 sous-fichiers](../cheatsheets/03-rpg-par-version.md), [MANQUES](../MANQUES.md) (mots-clés DDS d'écran `WINDOW`, `OVERLAY`, `CHGINPDFT` à documenter).
+- **Ressources du wiki** : fiche [03 sous-fichiers](../cheatsheets/03-rpg-par-version.md), [MANQUES](../rapports/MANQUES.md) (mots-clés DDS d'écran `WINDOW`, `OVERLAY`, `CHGINPDFT` à documenter).
 - **Dans le dépôt** : table et LF `ENTREPOT*` (DDS) et écrans `ENTREDSP*` / `ENTRETP*` ; le programme RPG correspondant n'est pas identifié.

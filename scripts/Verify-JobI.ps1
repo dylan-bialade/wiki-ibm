@@ -44,5 +44,5 @@ foreach ($k in (Sort-Ord $usedCmd.Keys)) {
 if ($unk) { [void]$sb.AppendLine(($unk -join ", ")) } else { [void]$sb.AppendLine("_aucune_") }
 [void]$sb.AppendLine("`n## Instructions / fonctions RPG reconnues`n"); [void]$sb.AppendLine("| Terme | Occurrences |"); [void]$sb.AppendLine("|---|---|")
 foreach ($k in (Sort-Ord $usedRpg.Keys)) { [void]$sb.AppendLine("| $k | $($usedRpg[$k]) |") }
-$sb.ToString() | Set-Content (Join-Path $Wiki "docs/VERIFICATION-JOB-I.md") -Encoding utf8
+$sb.ToString() | Set-Content (Join-Path $Wiki "docs/rapports/VERIFICATION-JOB-I.md") -Encoding utf8
 "OK : $(@($usedCmd.Keys).Count) tokens CL analyses, $($unk.Count) a controler ; $(@($usedRpg.Keys).Count) termes RPG reconnus."

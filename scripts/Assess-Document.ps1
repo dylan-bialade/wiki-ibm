@@ -1,7 +1,7 @@
 # Assess-Document.ps1 - Evalue automatiquement chaque document ajoute (docs/apports/, contributions/) et juge s'il est
 # PERTINENT pour le wiki : securite/format, lien avec IBM i (termes reconnus par job-i), nouveaute (doublon ?),
 # apport (comble un manque des fiches), qualite. Verdict : PERTINENT / A REVOIR / NON PERTINENT / DEJA PRESENT / REJETE.
-# Usage : Assess-Document.ps1                 -> tout ce qui est dans docs/apports et contributions, ecrit docs/EVALUATION-APPORTS.md
+# Usage : Assess-Document.ps1                 -> tout ce qui est dans docs/apports et contributions, ecrit docs/rapports/EVALUATION-APPORTS.md
 #         Assess-Document.ps1 -Path fichier   -> evalue un fichier ou un dossier (affichage seul)
 #         -Summary                            -> ajoute le rapport au resume GitHub Actions
 # Code de sortie 1 si au moins un document est REJETE (secret, binaire, format interdit). ASCII uniquement.
@@ -113,7 +113,7 @@ if ($res.Count -eq 0) { [void]$md.Add('_Aucun document a evaluer pour le moment 
   foreach ($o in (Sort-By @($res) { $_.Verdict + '|' + (999 - [int]$_.Score).ToString('D3') + '|' + $_.Doc })) { [void]$md.Add("| $($o.Doc) | $($o.Kind) | **$($o.Verdict)** | $($o.Score) | $((($o.Reasons -join ' ; ') -replace '\|','/')) | $($o.Dest) |") }
 }
 $report = (($md -join "`n").TrimEnd() + "`n")
-if (-not $Path) { [IO.File]::WriteAllText((Join-Path $Root 'docs/EVALUATION-APPORTS.md'), $report, (New-Object Text.UTF8Encoding($false))) }
+if (-not $Path) { [IO.File]::WriteAllText((Join-Path $Root 'docs/rapports/EVALUATION-APPORTS.md'), $report, (New-Object Text.UTF8Encoding($false))) }
 if ($Summary -and $env:GITHUB_STEP_SUMMARY) { Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value $report }
 foreach ($o in $res) { Write-Output ("{0,-14} {1,3}  {2}  ({3})" -f $o.Verdict, $o.Score, $o.Doc, ($o.Reasons -join ' ; ')) }
 Write-Output "Documents evalues : $($res.Count)"

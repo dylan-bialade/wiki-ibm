@@ -1,7 +1,7 @@
 # Verify-Contributions.ps1 - Verifie que tout ce qu'une contribution declare existe REELLEMENT dans sa bibliotheque.
 # Usage : powershell -File Verify-Contributions.ps1 [-Only pseudo] [-Jobi]
 #   -Jobi : verifie en plus commandes CL / instructions RPG avec Verify-Code.ps1 (necessite internet)
-# Sortie : docs/VERIFICATION-CONTRIBUTIONS.md ; code de sortie 1 si au moins une ERREUR (avertissements = code 0).
+# Sortie : docs/rapports/VERIFICATION-CONTRIBUTIONS.md ; code de sortie 1 si au moins une ERREUR (avertissements = code 0).
 param([string]$Root, [string]$Only, [switch]$Jobi)
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 . (Join-Path $PSScriptRoot 'Contrib-Common.ps1')
@@ -9,7 +9,7 @@ $list = Read-Contributions -Root $Root -Only $Only
 
 # Objets connus du wiki (membres convertis) : une reference vers eux est consideree comme existante
 $known = New-Set
-$csv = Join-Path $Root 'docs/sources.csv'
+$csv = Join-Path $Root 'docs/exemples/sources.csv'
 if (Test-Path $csv) { foreach ($r in (Import-Csv $csv)) { [void]$known.Add($r.Member); [void]$known.Add($r.File) } }
 
 $md = New-Object System.Collections.ArrayList
@@ -67,7 +67,7 @@ else {
   [void]$md.Add('')
   if ($detail.Count) { [void]$md.Add('## Details'); [void]$md.Add(''); foreach ($x in $detail) { [void]$md.Add($x) } }
 }
-$out = Join-Path $Root 'docs/VERIFICATION-CONTRIBUTIONS.md'
+$out = Join-Path $Root 'docs/rapports/VERIFICATION-CONTRIBUTIONS.md'
 if (-not $Only) { [IO.File]::WriteAllText($out, (($md -join "`n").TrimEnd() + "`n"), (New-Object Text.UTF8Encoding($false))) }
 Write-Output "Contributions : $($list.Count) | exercices : $exTotal | erreurs : $errTotal | avertissements : $warnTotal"
 foreach ($c in $list) {

@@ -1,10 +1,10 @@
 # Build-Variantes.ps1 - Regroupe les contributions par exercice (meme id) et genere un comparatif des variantes.
-# Sortie : docs/VARIANTES.md (index) + docs/variantes/<id>.md (une page par exercice : consigne, resultat, tableau, differences, codes).
+# Sortie : docs/exemples/VARIANTES.md (index) + docs/exemples/variantes/<id>.md (une page par exercice : consigne, resultat, tableau, differences, codes).
 param([string]$Root)
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 . (Join-Path $PSScriptRoot 'Contrib-Common.ps1')
 $list = Read-Contributions -Root $Root
-$vdir = Join-Path $Root 'docs/variantes'
+$vdir = Join-Path $Root 'docs/exemples/variantes'
 New-Item -ItemType Directory -Force $vdir | Out-Null
 $analyse = @{}   # conserve la section "## Analyse" ajoutee a la main sous chaque page
 foreach ($old in (Get-ChildItem $vdir -Filter *.md -ErrorAction SilentlyContinue)) {
@@ -33,7 +33,7 @@ foreach ($g in (Sort-By @($vars | Group-Object Id) { $_.Name })) {
   $p = New-Object System.Collections.ArrayList
   [void]$p.Add("# $($first.Titre)"); [void]$p.Add('')
   [void]$p.Add("- Identifiant : ``$($g.Name)`` - $($g.Count) variante(s)")
-  [void]$p.Add('- Navigation : [index des variantes](../VARIANTES.md) | [contributions](../../contributions/README.md)'); [void]$p.Add('')
+  [void]$p.Add('- Navigation : [index des variantes](../VARIANTES.md) | [contributions](../../../contributions/README.md)'); [void]$p.Add('')
   [void]$p.Add('## Consigne'); [void]$p.Add(''); [void]$p.Add($first.Consigne.Trim()); [void]$p.Add('')
   [void]$p.Add('## Resultat final attendu'); [void]$p.Add('')
   $results = @($g.Group | Group-Object { Norm $_.Ex.Resultat })
@@ -68,7 +68,7 @@ foreach ($g in (Sort-By @($vars | Group-Object Id) { $_.Name })) {
   foreach ($v in $g.Group) {
     [void]$p.Add("### $($v.Auteur) - $($v.Ex.Langage) ($($v.Bib))"); [void]$p.Add('')
     foreach ($f in $v.Ex.Files) {
-      $rel = "../../contributions/$($v.Auteur)/$($v.Bib)/$($f.Rel -replace '\\','/')"
+      $rel = "../../../contributions/$($v.Auteur)/$($v.Bib)/$($f.Rel -replace '\\','/')"
       [void]$p.Add("Fichier : [$($f.Rel)]($rel) ($($f.Lines) lignes)"); [void]$p.Add('')
       if ($f.Lines -le 250) { [void]$p.Add('```' + (Fence $v.Ex.Langage)); [void]$p.Add($f.Text.TrimEnd()); [void]$p.Add('```'); [void]$p.Add('') }
       else { [void]$p.Add('_Fichier long : voir le lien ci-dessus._'); [void]$p.Add('') }
@@ -81,9 +81,9 @@ foreach ($g in (Sort-By @($vars | Group-Object Id) { $_.Name })) {
 
 $m = New-Object System.Collections.ArrayList
 [void]$m.Add('# Variantes : memes exercices, solutions differentes'); [void]$m.Add('')
-[void]$m.Add("Genere le $(Get-Date -Format 'yyyy-MM-dd HH:mm'). Source : dossier [contributions](../contributions/README.md), verifie par [VERIFICATION-CONTRIBUTIONS](VERIFICATION-CONTRIBUTIONS.md). Un exercice = un identifiant ; chaque contributeur apporte sa propre structure et son code pour le meme resultat final.")
+[void]$m.Add("Genere le $(Get-Date -Format 'yyyy-MM-dd HH:mm'). Source : dossier [contributions](../../contributions/README.md), verifie par [VERIFICATION-CONTRIBUTIONS](../rapports/VERIFICATION-CONTRIBUTIONS.md). Un exercice = un identifiant ; chaque contributeur apporte sa propre structure et son code pour le meme resultat final.")
 [void]$m.Add('')
 if ($idx.Count -eq 0) { [void]$m.Add('_Aucune variante pour le moment._') }
 else { [void]$m.Add('| Exercice | Titre | Variantes | Langages | Auteurs |'); [void]$m.Add('|---|---|---|---|---|'); foreach ($r in $idx) { [void]$m.Add($r) } }
-[IO.File]::WriteAllText((Join-Path $Root 'docs/VARIANTES.md'), (($m -join "`n").TrimEnd() + "`n"), $utf8)
+[IO.File]::WriteAllText((Join-Path $Root 'docs/exemples/VARIANTES.md'), (($m -join "`n").TrimEnd() + "`n"), $utf8)
 Write-Output "OK : $($vars.Count) variante(s) sur $($idx.Count) exercice(s)."

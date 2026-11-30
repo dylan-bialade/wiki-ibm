@@ -1,16 +1,16 @@
 # Wiki IBM i : contexte complet pour un assistant
 
-Genere le 2026-11-25 09:32 a partir du depot https://github.com/dylan-bialade/wiki-ibm (public). Source de verite : le depot ; ce fichier n'en est qu'un extrait lisible d'un seul tenant.
-Usage : donne ce fichier a l'assistant (instructions de projet, piece jointe, ou URL brute https://raw.githubusercontent.com/dylan-bialade/wiki-ibm/main/llms-full.txt). Les sources de code converties (sources/) et les index detailles ne sont PAS inclus : voir llms.txt et docs/INDEX-SOURCES.md dans le depot.
+Genere le 2026-11-30 23:37 a partir du depot https://github.com/dylan-bialade/wiki-ibm (public). Source de verite : le depot ; ce fichier n'en est qu'un extrait lisible d'un seul tenant.
+Usage : donne ce fichier a l'assistant (instructions de projet, piece jointe, ou URL brute https://raw.githubusercontent.com/dylan-bialade/wiki-ibm/main/llms-full.txt). Les sources de code converties (sources/) et les index detailles ne sont PAS inclus : voir llms.txt et docs/exemples/INDEX-SOURCES.md dans le depot.
 
-ATTENTION : ce fichier fait environ 282 Ko. LIS-LE EN ENTIER (par morceaux si ta lecture est tronquee) ou cherche chaque mot-cle technique avant de repondre ; ne dis jamais que le wiki ne contient rien sans avoir cherche. Les derniers fichiers (cours du cycle, manques) comptent autant que les premiers.
+ATTENTION : ce fichier fait environ 285 Ko. LIS-LE EN ENTIER (par morceaux si ta lecture est tronquee) ou cherche chaque mot-cle technique avant de repondre ; ne dis jamais que le wiki ne contient rien sans avoir cherche. Les derniers fichiers (cours du cycle, manques) comptent autant que les premiers.
 Table des matieres (ordre du fichier) :
 - README.md (16 Ko)
-- docs/SOMMAIRE.md (19 Ko)
+- docs/SOMMAIRE.md (20 Ko)
 - docs/formation/README.md (32 Ko)
 - CLAUDE.md (19 Ko)
 - docs/cheatsheets/README.md (5 Ko)
-- docs/cheatsheets/01-comprendre-ibm-i.md (6 Ko)
+- docs/cheatsheets/01-comprendre-ibm-i.md (7 Ko)
 - docs/cheatsheets/02-reference-systeme.md (3 Ko)
 - docs/cheatsheets/03-rpg-par-version.md (10 Ko)
 - docs/cheatsheets/04-db2-for-i-et-sql.md (4 Ko)
@@ -29,13 +29,13 @@ Table des matieres (ordre du fichier) :
 - docs/enonces/tp-logistock.md (1 Ko)
 - docs/enonces/tp-the-big-one.md (3 Ko)
 - docs/enonces/tp-wesh-alors.md (2 Ko)
-- docs/MANQUES.md (7 Ko)
-- docs/CYCLE-GAP-EXEMPLES.md (2 Ko)
-- docs/CYCLE-RPG.md (26 Ko)
-- docs/IMPRESSION-RPG.md (18 Ko)
-- docs/SQL-AVANCE.md (8 Ko)
-- docs/ILE-ET-SERVICES-WEB.md (31 Ko)
-- docs/ASSISTANT-ET-AUTOMATISATION.md (16 Ko)
+- docs/rapports/MANQUES.md (7 Ko)
+- docs/exemples/CYCLE-GAP-EXEMPLES.md (2 Ko)
+- docs/guides/CYCLE-RPG.md (26 Ko)
+- docs/guides/IMPRESSION-RPG.md (18 Ko)
+- docs/guides/SQL-AVANCE.md (8 Ko)
+- docs/guides/ILE-ET-SERVICES-WEB.md (31 Ko)
+- docs/assistant/ASSISTANT-ET-AUTOMATISATION.md (16 Ko)
 - contributions/README.md (4 Ko)
 - docs/apports/README.md (1 Ko)
 
@@ -65,16 +65,16 @@ git clone https://github.com/dylan-bialade/wiki-ibm.git
 cd wiki-ibm
 ```
 - **Claude Code** : ouvrir un terminal dans ce dossier et lancer `claude`. Le fichier [CLAUDE.md](CLAUDE.md) est chargé automatiquement : règles de lecture, de vérification (wiki, job-i.fr, puis ibm.com), tableau « Élément | Statut | Source », remontée automatique des manques.
-- **Claude Code dans un autre projet** (pour avoir le wiki partout) : copier dans `~/.claude/CLAUDE.md` (`%USERPROFILE%\.claude\CLAUDE.md` sous Windows) les lignes de [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude), section 3.
-- **claude.ai** (tous les chats) : coller le texte de la section 1 de [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude) dans les préférences, ou créer un projet et lui donner [llms-full.txt](llms-full.txt) (URL brute : `https://raw.githubusercontent.com/dylan-bialade/wiki-ibm/main/llms-full.txt`, plus de 100 Ko : l'assistant doit le lire en entier).
+- **Claude Code dans un autre projet** (pour avoir le wiki partout) : copier dans `~/.claude/CLAUDE.md` (`%USERPROFILE%\.claude\CLAUDE.md` sous Windows) les lignes de [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude), section 3.
+- **claude.ai** (tous les chats) : coller le texte de la section 1 de [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude) dans les préférences, ou créer un projet et lui donner [llms-full.txt](llms-full.txt) (URL brute : `https://raw.githubusercontent.com/dylan-bialade/wiki-ibm/main/llms-full.txt`, plus de 100 Ko : l'assistant doit le lire en entier).
 
 ### 3. Utiliser
 - **Poser une question ou faire écrire du code** : l'assistant cherche dans le wiki, vérifie sur job-i.fr, puis sur ibm.com (documentation officielle) si job-i n'a pas l'information, cite ses sources, ne dit jamais « ça compile » sans votre confirmation, et signale ce qui manque.
 - **Vérifier du code** : `pwsh scripts/Verify-Code.ps1 -Path mon.rpgle` (commandes CL et instructions RPG reconnues par job-i).
 - **Régénérer les pages calculées** : `pwsh scripts/Run-All.ps1 -SansConversion` (sous Windows 5.1 : `powershell -File scripts\Run-All.ps1 -SansConversion`).
-- **Remonter une information au wiki** : automatique (l'assistant lance `scripts/Report-ToWiki.ps1`), ou à la main : déposer un fichier dans [docs/apports/](docs/apports/README.md), ou ouvrir une Issue « Apport au wiki ». Chaque apport est évalué automatiquement ([EVALUATION-APPORTS](docs/EVALUATION-APPORTS.md)).
+- **Remonter une information au wiki** : automatique (l'assistant lance `scripts/Report-ToWiki.ps1`), ou à la main : déposer un fichier dans [docs/apports/](docs/apports/README.md), ou ouvrir une Issue « Apport au wiki ». Chaque apport est évalué automatiquement ([EVALUATION-APPORTS](docs/rapports/EVALUATION-APPORTS.md)).
 - **Contribuer vos exemples de bibliothèque** : [contributions/README.md](contributions/README.md) (fork + Pull Request).
-- **Vérifier que l'assistant applique bien les règles** : jouer les prompts de [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles) (5 prompts + grille).
+- **Vérifier que l'assistant applique bien les règles** : jouer les prompts de [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles) (5 prompts + grille).
 
 ### 4. Variables d'environnement (facultatives)
 
@@ -87,7 +87,7 @@ cd wiki-ibm
 ### 5. Automatisation (propriétaire du dépôt, une fois)
 1. GitHub > **Settings > Actions > General** : cocher « Allow GitHub Actions to create and approve pull requests » (régénération quotidienne et Pull Requests automatiques).
 2. Routine cloud Claude (facultative) : dans claude.ai > Code > Environnements, autoriser le réseau vers **`job-i.fr`** et **`ibm.com`** pour que la routine relise les pages sources.
-3. Détails, essais et limites : [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil).
+3. Détails, essais et limites : [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil).
 
 ### 6. Règles à respecter (résumé de [CLAUDE.md](CLAUDE.md))
 - **Anonymat** : bibliothèques `BIBnn` uniquement ; aucun nom réel de personne, d'organisme ou de machine dans le dépôt public.
@@ -117,44 +117,46 @@ cd wiki-ibm
 | RPG III / RPG IV / full free, PR-PI, sous-fichiers, DTAARA, API | [docs/cheatsheets/03-rpg-par-version.md](docs/cheatsheets/03-rpg-par-version.md) |
 | PF, LF, services SQL, recettes SQL, Node.js | [docs/cheatsheets/04-db2-for-i-et-sql.md](docs/cheatsheets/04-db2-for-i-et-sql.md) |
 | Emploi, formation, structure de job-i.fr | [docs/cheatsheets/05-emploi-et-formation.md](docs/cheatsheets/05-emploi-et-formation.md) |
-| Un exemple de code réel (mon code) | [docs/INDEX-SOURCES.md](docs/INDEX-SOURCES.md) → `sources/` |
-| Liste machine-lisible des sources (CSV) | [docs/sources.csv](docs/sources.csv) |
+| Un exemple de code réel (mon code) | [docs/exemples/INDEX-SOURCES.md](docs/exemples/INDEX-SOURCES.md) → `sources/` |
+| Liste machine-lisible des sources (CSV) | [docs/exemples/sources.csv](docs/exemples/sources.csv) |
 | Structure d'une bibliothèque (types, objets de données) | `architecture/<BIBLIOTHEQUE>.md` |
-| Si une commande/instruction du code existe sur job-i.fr | [docs/VERIFICATION-JOB-I.md](docs/VERIFICATION-JOB-I.md) |
+| Si une commande/instruction du code existe sur job-i.fr | [docs/rapports/VERIFICATION-JOB-I.md](docs/rapports/VERIFICATION-JOB-I.md) |
 | Ajouter mes propres notes/exemples | [docs/apports/README.md](docs/apports/README.md) |
 | Énoncés de TP et d'examens résumés (anonymisés) | [docs/enonces/README.md](docs/enonces/README.md) |
-| Ce qui manque dans les fiches (utilisé dans le code, absent des fiches) | [docs/MANQUES.md](docs/MANQUES.md) |
-| Verdict automatique sur un document ajouté (pertinent ou non) | [docs/EVALUATION-APPORTS.md](docs/EVALUATION-APPORTS.md) |
-| Plusieurs solutions pour un même exercice | [docs/VARIANTES.md](docs/VARIANTES.md) (collaborateurs), [docs/COMPARAISON-BIBLIOTHEQUES.md](docs/COMPARAISON-BIBLIOTHEQUES.md) (bibliothèques du cours) |
+| Ce qui manque dans les fiches (utilisé dans le code, absent des fiches) | [docs/rapports/MANQUES.md](docs/rapports/MANQUES.md) |
+| Verdict automatique sur un document ajouté (pertinent ou non) | [docs/rapports/EVALUATION-APPORTS.md](docs/rapports/EVALUATION-APPORTS.md) |
+| Plusieurs solutions pour un même exercice | [docs/exemples/VARIANTES.md](docs/exemples/VARIANTES.md) (collaborateurs), [docs/exemples/COMPARAISON-BIBLIOTHEQUES.md](docs/exemples/COMPARAISON-BIBLIOTHEQUES.md) (bibliothèques du cours) |
 | SQL embarqué en RPG (curseur, SQLCODE, RUNSQL) | [fiche 07](docs/cheatsheets/07-sql-embarque-en-rpg.md) |
 | Impression, fichier imprimante, spool, OUTQ | [fiche 08](docs/cheatsheets/08-impression-et-printer-ibm-i.md) |
 | Cycle RPG (cours) ou sous-routines | [fiche 06](docs/cheatsheets/06-cycle-rpg-et-sous-routines.md) |
-| Exemples du cycle RPG (fichier primaire, L1-L9, 1P, OF) | [docs/CYCLE-GAP-EXEMPLES.md](docs/CYCLE-GAP-EXEMPLES.md) |
-| Cours du cycle RPG III (7 étapes, ruptures, spéc. O, rapprochement) + exemples | [docs/CYCLE-RPG.md](docs/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples) |
-| Réécrire un état à cycle en full free (retour d'expérience, spool) | [docs/IMPRESSION-RPG.md](docs/IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience) |
-| SQL avancé : JSON, IFS_WRITE_UTF8, FETCH multi-lignes | [docs/SQL-AVANCE.md](docs/SQL-AVANCE.md) |
-| Architecture ILE (modules, programme de service) et services REST IWS | [docs/ILE-ET-SERVICES-WEB.md](docs/ILE-ET-SERVICES-WEB.md) |
-| Cycle RPG III -> full free : table de correspondance | [docs/CYCLE-RPG.md](docs/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance) |
-| PRTCTL (contrôle d'impression RPG) : ce qui est documenté ou non | [docs/IMPRESSION-RPG.md](docs/IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression) |
-| Tester que l'assistant applique les règles du wiki (prompts + grille) | [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles) |
+| Exemples du cycle RPG (fichier primaire, L1-L9, 1P, OF) | [docs/exemples/CYCLE-GAP-EXEMPLES.md](docs/exemples/CYCLE-GAP-EXEMPLES.md) |
+| Cours du cycle RPG III (7 étapes, ruptures, spéc. O, rapprochement) + exemples | [docs/guides/CYCLE-RPG.md](docs/guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples) |
+| Réécrire un état à cycle en full free (retour d'expérience, spool) | [docs/guides/IMPRESSION-RPG.md](docs/guides/IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience) |
+| SQL avancé : JSON, IFS_WRITE_UTF8, FETCH multi-lignes | [docs/guides/SQL-AVANCE.md](docs/guides/SQL-AVANCE.md) |
+| Architecture ILE (modules, programme de service) et services REST IWS | [docs/guides/ILE-ET-SERVICES-WEB.md](docs/guides/ILE-ET-SERVICES-WEB.md) |
+| Cycle RPG III -> full free : table de correspondance | [docs/guides/CYCLE-RPG.md](docs/guides/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance) |
+| PRTCTL (contrôle d'impression RPG) : ce qui est documenté ou non | [docs/guides/IMPRESSION-RPG.md](docs/guides/IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression) |
+| Tester que l'assistant applique les règles du wiki (prompts + grille) | [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles) |
 | Ajouter ma bibliothèque (collaborateur) | [contributions/README.md](contributions/README.md) |
-| Règles de lecture, de vérification et de mise à jour (prompt système) | [docs/PROMPT-SYSTEME.md](docs/PROMPT-SYSTEME.md) (chargé via [CLAUDE.md](CLAUDE.md)) |
-| Ce qui a changé sur job-i.fr depuis la dernière vérification | [docs/JOBI-CHANGES.md](docs/JOBI-CHANGES.md) (présent seulement s'il y a des changements) |
-| Donner le wiki à n'importe quel chat Claude (texte à coller, projet, fichier unique) | [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude), [llms-full.txt](llms-full.txt) |
-| Faire tourner le wiki depuis n'importe quel appareil (Actions, routine cloud, PowerShell 7) | [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil) |
+| Règles de lecture, de vérification et de mise à jour (prompt système) | [docs/assistant/PROMPT-SYSTEME.md](docs/assistant/PROMPT-SYSTEME.md) (chargé via [CLAUDE.md](CLAUDE.md)) |
+| Ce qui a changé sur job-i.fr depuis la dernière vérification | [docs/rapports/JOBI-CHANGES.md](docs/rapports/JOBI-CHANGES.md) (présent seulement s'il y a des changements) |
+| Donner le wiki à n'importe quel chat Claude (texte à coller, projet, fichier unique) | [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude), [llms-full.txt](llms-full.txt) |
+| Faire tourner le wiki depuis n'importe quel appareil (Actions, routine cloud, PowerShell 7) | [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil) |
 
 ## Arborescence
 
 ```
 README.md                    ← ce fichier (point d'entrée)
 llms.txt                     ← même carte, format minimal pour agents
-docs/
-  cheatsheets/01..05-*.md    ← fiches mémo (source : https://job-i.fr/)
-  INDEX-SOURCES.md           ← index de toutes les sources converties
-  sources.csv                ← Type;Lib;File;Member;Lines;Width;Path
-  VERIFICATION-JOB-I.md      ← code vs référence job-i.fr
+docs/                        ← documentation (voir docs/README.md ; sommaire : docs/SOMMAIRE.md)
+  formation/                 ← cours en 14 parties
+  cheatsheets/01..08-*.md    ← fiches mémo (source : https://job-i.fr/)
+  guides/                    ← guides par sujet (cycle RPG, impression, SQL avancé, ILE) et exemples-cycle/
+  enonces/                   ← énoncés de TP et d'examens résumés
   apports/                   ← notes de l'utilisateur à intégrer
-  variantes/                 ← un exercice = une page comparant les solutions (généré)
+  exemples/                  ← généré : INDEX-SOURCES.md, sources.csv, comparaisons/, VARIANTES.md, variantes/
+  rapports/                  ← généré : manques, vérifications, évaluations, changements job-i
+  assistant/                 ← prompt système, tests et automatisation
 contributions/               ← bibliothèques des collaborateurs (PR) : <pseudo>/contribution.json + <BIB>/…
 architecture/<LIB>.md        ← une page par bibliothèque (BIB01 … BIB23, noms anonymisés)
 sources/<TYPE>/<LIB>/<MEMBRE>.md   ← code converti, un fichier par membre
@@ -202,7 +204,7 @@ modifie: 2026-11-16
 
 ## Conventions
 - Noms IBM i en MAJUSCULES (`CRTPF`, `QRPGLESRC`). Bibliothèques : noms **anonymisés** `BIBnn` (la correspondance avec les noms réels reste privée, hors dépôt).
-- Ne pas modifier les fichiers de `sources/`, `architecture/` et `docs/INDEX-SOURCES.md` à la main : ils sont régénérés. Les modifications durables vont dans `docs/apports/` ou dans « Mes exemples ».
+- Ne pas modifier les fichiers de `sources/`, `architecture/` et `docs/exemples/INDEX-SOURCES.md` à la main : ils sont régénérés. Les modifications durables vont dans `docs/apports/` ou dans « Mes exemples ».
 - Les ressources brutes (PDF, zips de cours, exports ACS) restent **hors dépôt** dans `Documents\cour et autre` ; elles ne sont jamais extraites ni exécutées par l'automatisation.
 
 ## Automatisation
@@ -232,18 +234,18 @@ Installer le wiki, le donner à un assistant, vérifier qu'il applique les règl
   - [Carte rapide (je cherche → je vais là)](../README.md#carte-rapide-je-cherche--je-vais-là)
   - [Arborescence](../README.md#arborescence)
   - [Format d'un fichier de `sources/`](../README.md#format-dun-fichier-de-sources)
-- [Assistant, tests et automatisation](ASSISTANT-ET-AUTOMATISATION.md) : Texte à coller dans claude.ai, prompts de test avec grille, automatisation GitHub Actions et routine cloud.
-  - [Partie 1 : donner le wiki à n'importe quel chat Claude](ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude)
-  - [Partie 2 : tester que l'assistant applique les règles](ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles)
-  - [Partie 3 : faire tourner le wiki depuis n'importe quel appareil](ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil)
-- [Prompt système du projet](PROMPT-SYSTEME.md) : Règles de lecture, de vérification et de mise à jour appliquées par l'assistant.
-  - [0. Workflow obligatoire quand tu crées ou modifies du code](PROMPT-SYSTEME.md#0-workflow-obligatoire-quand-tu-crées-ou-modifies-du-code)
-  - [Contexte du dépôt](PROMPT-SYSTEME.md#contexte-du-dépôt)
-  - [1. Où lire (dans cet ordre)](PROMPT-SYSTEME.md#1-où-lire-dans-cet-ordre)
-  - [2. Règles de réponse](PROMPT-SYSTEME.md#2-règles-de-réponse)
-  - [3. Vérifier à chaque fois (checklist avant de répondre)](PROMPT-SYSTEME.md#3-vérifier-à-chaque-fois-checklist-avant-de-répondre)
-  - [4. Mise à jour automatique depuis job-i.fr](PROMPT-SYSTEME.md#4-mise-à-jour-automatique-depuis-job-ifr)
-  - [5. Interdits](PROMPT-SYSTEME.md#5-interdits)
+- [Assistant, tests et automatisation](assistant/ASSISTANT-ET-AUTOMATISATION.md) : Texte à coller dans claude.ai, prompts de test avec grille, automatisation GitHub Actions et routine cloud.
+  - [Partie 1 : donner le wiki à n'importe quel chat Claude](assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude)
+  - [Partie 2 : tester que l'assistant applique les règles](assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles)
+  - [Partie 3 : faire tourner le wiki depuis n'importe quel appareil](assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil)
+- [Prompt système du projet](assistant/PROMPT-SYSTEME.md) : Règles de lecture, de vérification et de mise à jour appliquées par l'assistant.
+  - [0. Workflow obligatoire quand tu crées ou modifies du code](assistant/PROMPT-SYSTEME.md#0-workflow-obligatoire-quand-tu-crées-ou-modifies-du-code)
+  - [Contexte du dépôt](assistant/PROMPT-SYSTEME.md#contexte-du-dépôt)
+  - [1. Où lire (dans cet ordre)](assistant/PROMPT-SYSTEME.md#1-où-lire-dans-cet-ordre)
+  - [2. Règles de réponse](assistant/PROMPT-SYSTEME.md#2-règles-de-réponse)
+  - [3. Vérifier à chaque fois (checklist avant de répondre)](assistant/PROMPT-SYSTEME.md#3-vérifier-à-chaque-fois-checklist-avant-de-répondre)
+  - [4. Mise à jour automatique depuis job-i.fr](assistant/PROMPT-SYSTEME.md#4-mise-à-jour-automatique-depuis-job-ifr)
+  - [5. Interdits](assistant/PROMPT-SYSTEME.md#5-interdits)
 - [CLAUDE.md : instructions chargées par Claude Code](../CLAUDE.md) : Workflow obligatoire, rigueur de lecture, sources (wiki, job-i.fr, ibm.com), remontée automatique.
   - [0. Workflow obligatoire quand tu crées ou modifies du code](../CLAUDE.md#0-workflow-obligatoire-quand-tu-crées-ou-modifies-du-code)
   - [0 bis. Rigueur de lecture et de vérification (obligatoire, ajoutée après un écart constaté)](../CLAUDE.md#0-bis-rigueur-de-lecture-et-de-vérification-obligatoire-ajoutée-après-un-écart-constaté)
@@ -342,29 +344,29 @@ Syntaxe, commandes et concepts IBM i, avec une zone « Mes exemples » par fiche
 
 Cours du cycle, passage au full free, impression et PRTCTL (sujets regroupés).
 
-- [Cycle RPG III : cours, exemples, passage au full free](CYCLE-RPG.md) : 7 étapes, indicateurs, ruptures, spécification O, rapprochement, table de correspondance vers le full free, série de 14 programmes progressifs.
-  - [Partie 1 : cours du cycle RPG III et exemples](CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
-  - [Partie 2 : du cycle RPG III au full free (table de correspondance)](CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance)
-  - [Partie 3 : série de 14 programmes progressifs (corrigé, pesées de collecte)](CYCLE-RPG.md#partie-3--série-de-14-programmes-progressifs-corrigé-pesées-de-collecte)
-- [Impression en RPG : état à cycle et PRTCTL](IMPRESSION-RPG.md) : Retour d'expérience (spools mesurés), version validée, dispositions PRTCTL officielles.
-  - [Partie 1 : réécrire un état à cycle en full free (retour d'expérience)](IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience)
-  - [Partie 2 : PRTCTL, contrôle dynamique d'impression](IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression)
-- [Exemples de cycle dans le code des bibliothèques](CYCLE-GAP-EXEMPLES.md) : Sources avec fichier primaire, L1-L9, 1P, OF (généré).
-- [Dossier des exemples (RPG, DDS)](exemples-cycle/) : CYCLEQSYS (validé), CYCLEIMP + CYCLEPRT, CYCLEPRTCTL, CYCLETOTO, SQLIMPRIME (SQL embarqué), RUPT0 à RUPT2, et pesees/ (série CYC01 à CYC14 sur le cycle).
+- [Cycle RPG III : cours, exemples, passage au full free](guides/CYCLE-RPG.md) : 7 étapes, indicateurs, ruptures, spécification O, rapprochement, table de correspondance vers le full free, série de 14 programmes progressifs.
+  - [Partie 1 : cours du cycle RPG III et exemples](guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples)
+  - [Partie 2 : du cycle RPG III au full free (table de correspondance)](guides/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance)
+  - [Partie 3 : série de 14 programmes progressifs (corrigé, pesées de collecte)](guides/CYCLE-RPG.md#partie-3--série-de-14-programmes-progressifs-corrigé-pesées-de-collecte)
+- [Impression en RPG : état à cycle et PRTCTL](guides/IMPRESSION-RPG.md) : Retour d'expérience (spools mesurés), version validée, dispositions PRTCTL officielles.
+  - [Partie 1 : réécrire un état à cycle en full free (retour d'expérience)](guides/IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience)
+  - [Partie 2 : PRTCTL, contrôle dynamique d'impression](guides/IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression)
+- [Exemples de cycle dans le code des bibliothèques](exemples/CYCLE-GAP-EXEMPLES.md) : Sources avec fichier primaire, L1-L9, 1P, OF (généré).
+- [Dossier des exemples (RPG, DDS)](guides/exemples-cycle/) : CYCLEQSYS (validé), CYCLEIMP + CYCLEPRT, CYCLEPRTCTL, CYCLETOTO, SQLIMPRIME (SQL embarqué), RUPT0 à RUPT2, et pesees/ (série CYC01 à CYC14 sur le cycle).
 
 ## SQL avancé et services web
 
 JSON, écriture IFS, FETCH multi-lignes, architecture ILE (modules, programme de service) et services REST IWS.
 
-- [SQL avancé : JSON, IFS, SQL embarqué](SQL-AVANCE.md) : JSON_OBJECT, JSON_ARRAYAGG, QSYS2.IFS_WRITE_UTF8, FETCH multi-lignes (vérifié sur ibm.com 7.5).
-  - [Partie 1 : SQL JSON (Db2 for i 7.5)](SQL-AVANCE.md#partie-1--sql-json-db2-for-i-75)
-  - [Partie 2 : écrire dans l'IFS depuis SQL (`QSYS2.IFS_WRITE_UTF8`)](SQL-AVANCE.md#partie-2--écrire-dans-lifs-depuis-sql-qsys2ifs_write_utf8)
-  - [Partie 3 : SQL embarqué en RPG (FETCH multi-lignes et options)](SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options)
-- [Architecture ILE et services REST (IWS)](ILE-ET-SERVICES-WEB.md) : Modules NOMAIN, programme de service, source de liage, IWS REST (tutoriels 2015), droits.
-  - [Partie 1 : modules, programme de service, source de liage](ILE-ET-SERVICES-WEB.md#partie-1--modules-programme-de-service-source-de-liage)
-  - [Partie 2 : services web REST avec Integrated Web Services (IWS)](ILE-ET-SERVICES-WEB.md#partie-2--services-web-rest-avec-integrated-web-services-iws)
-  - [Partie 3 : droits et exploitation d'un service IWS](ILE-ET-SERVICES-WEB.md#partie-3--droits-et-exploitation-dun-service-iws)
-  - [Partie 4 : mémo des commandes système (ILE, IWS, exploitation)](ILE-ET-SERVICES-WEB.md#partie-4--mémo-des-commandes-système-ile-iws-exploitation)
+- [SQL avancé : JSON, IFS, SQL embarqué](guides/SQL-AVANCE.md) : JSON_OBJECT, JSON_ARRAYAGG, QSYS2.IFS_WRITE_UTF8, FETCH multi-lignes (vérifié sur ibm.com 7.5).
+  - [Partie 1 : SQL JSON (Db2 for i 7.5)](guides/SQL-AVANCE.md#partie-1--sql-json-db2-for-i-75)
+  - [Partie 2 : écrire dans l'IFS depuis SQL (`QSYS2.IFS_WRITE_UTF8`)](guides/SQL-AVANCE.md#partie-2--écrire-dans-lifs-depuis-sql-qsys2ifs_write_utf8)
+  - [Partie 3 : SQL embarqué en RPG (FETCH multi-lignes et options)](guides/SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options)
+- [Architecture ILE et services REST (IWS)](guides/ILE-ET-SERVICES-WEB.md) : Modules NOMAIN, programme de service, source de liage, IWS REST (tutoriels 2015), droits.
+  - [Partie 1 : modules, programme de service, source de liage](guides/ILE-ET-SERVICES-WEB.md#partie-1--modules-programme-de-service-source-de-liage)
+  - [Partie 2 : services web REST avec Integrated Web Services (IWS)](guides/ILE-ET-SERVICES-WEB.md#partie-2--services-web-rest-avec-integrated-web-services-iws)
+  - [Partie 3 : droits et exploitation d'un service IWS](guides/ILE-ET-SERVICES-WEB.md#partie-3--droits-et-exploitation-dun-service-iws)
+  - [Partie 4 : mémo des commandes système (ILE, IWS, exploitation)](guides/ILE-ET-SERVICES-WEB.md#partie-4--mémo-des-commandes-système-ile-iws-exploitation)
 
 ## Énoncés de TP
 
@@ -380,23 +382,23 @@ Résumés anonymisés d'énoncés et d'examens.
 
 Code converti, comparaisons entre bibliothèques et contributions.
 
-- [Index de toutes les sources](INDEX-SOURCES.md) : Un tableau par type de source (généré).
-  - [Autres\Aide (3)](INDEX-SOURCES.md#autresaide-3)
-  - [Autres\Commandes (5)](INDEX-SOURCES.md#autrescommandes-5)
-  - [Autres\Panneaux-UIM (1)](INDEX-SOURCES.md#autrespanneaux-uim-1)
-  - [Autres\Service-programs (25)](INDEX-SOURCES.md#autresservice-programs-25)
-  - [Autres\Web (12)](INDEX-SOURCES.md#autresweb-12)
-  - [CL\CL-ILE (70)](INDEX-SOURCES.md#clcl-ile-70)
-  - [CL\CL-procedural (172)](INDEX-SOURCES.md#clcl-procedural-172)
-  - [COBOL (38)](INDEX-SOURCES.md#cobol-38)
-  - [DDS (499)](INDEX-SOURCES.md#dds-499)
-  - [Menus (16)](INDEX-SOURCES.md#menus-16)
-  - [RPG\Copy (11)](INDEX-SOURCES.md#rpgcopy-11)
-  - [RPG\RPG-III-400 (184)](INDEX-SOURCES.md#rpgrpg-iii-400-184)
-  - [RPG\RPG-ILE (437)](INDEX-SOURCES.md#rpgrpg-ile-437)
-  - [SQL (46)](INDEX-SOURCES.md#sql-46)
-- [Comparaison des bibliothèques](COMPARAISON-BIBLIOTHEQUES.md) : Membres communs, différents ou identiques (généré).
-- [Variantes des collaborateurs](VARIANTES.md) : Plusieurs solutions pour un même exercice (généré).
+- [Index de toutes les sources](exemples/INDEX-SOURCES.md) : Un tableau par type de source (généré).
+  - [Autres\Aide (3)](exemples/INDEX-SOURCES.md#autresaide-3)
+  - [Autres\Commandes (5)](exemples/INDEX-SOURCES.md#autrescommandes-5)
+  - [Autres\Panneaux-UIM (1)](exemples/INDEX-SOURCES.md#autrespanneaux-uim-1)
+  - [Autres\Service-programs (25)](exemples/INDEX-SOURCES.md#autresservice-programs-25)
+  - [Autres\Web (12)](exemples/INDEX-SOURCES.md#autresweb-12)
+  - [CL\CL-ILE (70)](exemples/INDEX-SOURCES.md#clcl-ile-70)
+  - [CL\CL-procedural (172)](exemples/INDEX-SOURCES.md#clcl-procedural-172)
+  - [COBOL (38)](exemples/INDEX-SOURCES.md#cobol-38)
+  - [DDS (499)](exemples/INDEX-SOURCES.md#dds-499)
+  - [Menus (16)](exemples/INDEX-SOURCES.md#menus-16)
+  - [RPG\Copy (11)](exemples/INDEX-SOURCES.md#rpgcopy-11)
+  - [RPG\RPG-III-400 (184)](exemples/INDEX-SOURCES.md#rpgrpg-iii-400-184)
+  - [RPG\RPG-ILE (437)](exemples/INDEX-SOURCES.md#rpgrpg-ile-437)
+  - [SQL (46)](exemples/INDEX-SOURCES.md#sql-46)
+- [Comparaison des bibliothèques](exemples/COMPARAISON-BIBLIOTHEQUES.md) : Membres communs, différents ou identiques (généré).
+- [Variantes des collaborateurs](exemples/VARIANTES.md) : Plusieurs solutions pour un même exercice (généré).
 - [Contribuer avec sa bibliothèque](../contributions/README.md) : Fork, Pull Request, contribution.json.
   - [Comment contribuer (fork + Pull Request)](../contributions/README.md#comment-contribuer-fork--pull-request)
   - [`contribution.json`](../contributions/README.md#contributionjson)
@@ -407,19 +409,19 @@ Code converti, comparaisons entre bibliothèques et contributions.
 
 Ce que le wiki vérifie automatiquement et ce qui lui manque.
 
-- [Manques des fiches](MANQUES.md) : Termes utilisés dans le code et absents des fiches (généré).
-  - [Commandes CL : 70 manquants sur 115 utilises](MANQUES.md#commandes-cl--70-manquants-sur-115-utilises)
-  - [Instructions / fonctions RPG (reconnues par job-i) : 45 manquants sur 113 utilises](MANQUES.md#instructions--fonctions-rpg-reconnues-par-job-i--45-manquants-sur-113-utilises)
-  - [Messages (MONMSG, SQLCODE...) : 66 manquants sur 82 utilises](MANQUES.md#messages-monmsg-sqlcode--66-manquants-sur-82-utilises)
-  - [Services SQL (QSYS2, SYSTOOLS) : 80 manquants sur 91 utilises](MANQUES.md#services-sql-qsys2-systools--80-manquants-sur-91-utilises)
-  - [Mots-cles DDS / ecran : 87 manquants sur 105 utilises](MANQUES.md#mots-cles-dds--ecran--87-manquants-sur-105-utilises)
-  - [Sources par type et bibliotheque](MANQUES.md#sources-par-type-et-bibliotheque)
-- [Vérification du code contre job-i.fr](VERIFICATION-JOB-I.md) : Commandes et instructions reconnues ou à contrôler (généré).
-  - [Commandes CL utilisees](VERIFICATION-JOB-I.md#commandes-cl-utilisees)
-  - [Instructions / fonctions RPG reconnues](VERIFICATION-JOB-I.md#instructions--fonctions-rpg-reconnues)
-- [Vérification des contributions](VERIFICATION-CONTRIBUTIONS.md) : Erreurs et avertissements par contribution (généré).
-- [Évaluation des apports](EVALUATION-APPORTS.md) : Score de pertinence des documents ajoutés (généré).
-- [Changements sur job-i.fr](JOBI-CHANGES.md) : Pages modifiées depuis la dernière vérification (présent seulement s'il y en a).
+- [Manques des fiches](rapports/MANQUES.md) : Termes utilisés dans le code et absents des fiches (généré).
+  - [Commandes CL : 70 manquants sur 115 utilises](rapports/MANQUES.md#commandes-cl--70-manquants-sur-115-utilises)
+  - [Instructions / fonctions RPG (reconnues par job-i) : 45 manquants sur 113 utilises](rapports/MANQUES.md#instructions--fonctions-rpg-reconnues-par-job-i--45-manquants-sur-113-utilises)
+  - [Messages (MONMSG, SQLCODE...) : 66 manquants sur 82 utilises](rapports/MANQUES.md#messages-monmsg-sqlcode--66-manquants-sur-82-utilises)
+  - [Services SQL (QSYS2, SYSTOOLS) : 80 manquants sur 91 utilises](rapports/MANQUES.md#services-sql-qsys2-systools--80-manquants-sur-91-utilises)
+  - [Mots-cles DDS / ecran : 87 manquants sur 105 utilises](rapports/MANQUES.md#mots-cles-dds--ecran--87-manquants-sur-105-utilises)
+  - [Sources par type et bibliotheque](rapports/MANQUES.md#sources-par-type-et-bibliotheque)
+- [Vérification du code contre job-i.fr](rapports/VERIFICATION-JOB-I.md) : Commandes et instructions reconnues ou à contrôler (généré).
+  - [Commandes CL utilisees](rapports/VERIFICATION-JOB-I.md#commandes-cl-utilisees)
+  - [Instructions / fonctions RPG reconnues](rapports/VERIFICATION-JOB-I.md#instructions--fonctions-rpg-reconnues)
+- [Vérification des contributions](rapports/VERIFICATION-CONTRIBUTIONS.md) : Erreurs et avertissements par contribution (généré).
+- [Évaluation des apports](rapports/EVALUATION-APPORTS.md) : Score de pertinence des documents ajoutés (généré).
+- [Changements sur job-i.fr](rapports/JOBI-CHANGES.md) : Pages modifiées depuis la dernière vérification (présent seulement s'il y en a).
 
 ## Apports
 
@@ -714,7 +716,7 @@ Tu es l'**assistant de développement IBM i** de l'utilisateur, au quotidien : t
 
 ## 0. Workflow obligatoire quand tu crées ou modifies du code
 1. **Cadrer** : version cible (RPG III / IV colonné / full free ; IBM i 7.5 ou 7.6), type d'objet (PGM, module, SRVPGM, DSPF, PF/LF, CL), nom et bibliothèque. Si une info manque et change le code, pose une seule question courte ; sinon prends l'hypothèse la plus probable et annonce-la.
-2. **Chercher dans le wiki avant d'écrire** : fiche concernée (`docs/cheatsheets/`) pour la syntaxe ; `docs/INDEX-SOURCES.md` / `docs/sources.csv` pour un exemple proche ; `architecture/<LIB>.md` pour les fichiers et bibliothèques existants (noms de PF, formats, zones). Réutilise les conventions du code existant (noms, `**free`, copies `/copy`, gestion d'erreurs `MONMSG`/`MONITOR`) plutôt que d'en inventer.
+2. **Chercher dans le wiki avant d'écrire** : fiche concernée (`docs/cheatsheets/`) pour la syntaxe ; `docs/exemples/INDEX-SOURCES.md` / `docs/exemples/sources.csv` pour un exemple proche ; `architecture/<LIB>.md` pour les fichiers et bibliothèques existants (noms de PF, formats, zones). Réutilise les conventions du code existant (noms, `**free`, copies `/copy`, gestion d'erreurs `MONMSG`/`MONITOR`) plutôt que d'en inventer.
 3. **Écrire** le code minimal qui répond au besoin, dans la version demandée, avec commentaires courts en français.
 4. **Vérifier chaque élément technique** :
    - Commandes CL, instructions et fonctions RPG : contrôle-les avec `scripts/Verify-Code.ps1 -Path <fichier>` (ou `-Code "<texte>"`), ou à la main sur `https://job-i.fr/commandes-ibm-i/<commande>` / `https://job-i.fr/aller?q=<terme>`.
@@ -731,7 +733,7 @@ Tu es l'**assistant de développement IBM i** de l'utilisateur, au quotidien : t
 7. Si le wiki est incomplet ou contredit job-i.fr, dis-le, applique job-i.fr (source la plus récente) et propose d'ajouter l'information dans `docs/apports/` (ou « Mes exemples » de la fiche).
 
 ## 0 bis. Rigueur de lecture et de vérification (obligatoire, ajoutée après un écart constaté)
-1. **Lire en entier, jamais partiellement.** `llms-full.txt` dépasse 100 Ko : si ta lecture est tronquée, relis par morceaux (offset/limit) jusqu'à la fin, ou cherche par mot-clé (`grep`) dans `docs/` et `sources/`. Annoncer « lu sur les N premiers caractères » est un échec : ne réponds pas avant d'avoir tout lu ou d'avoir cherché les mots-clés de la question. Les dernières pages du fichier (cours du cycle `docs/CYCLE-RPG.md`, manques, portabilité) sont aussi importantes que les premières : la table des matières en tête de `llms-full.txt` dit où chercher.
+1. **Lire en entier, jamais partiellement.** `llms-full.txt` dépasse 100 Ko : si ta lecture est tronquée, relis par morceaux (offset/limit) jusqu'à la fin, ou cherche par mot-clé (`grep`) dans `docs/` et `sources/`. Annoncer « lu sur les N premiers caractères » est un échec : ne réponds pas avant d'avoir tout lu ou d'avoir cherché les mots-clés de la question. Les dernières pages du fichier (cours du cycle `docs/guides/CYCLE-RPG.md`, manques, portabilité) sont aussi importantes que les premières : la table des matières en tête de `llms-full.txt` dit où chercher.
 2. **Avant d'écrire du code, liste les mots-clés techniques** (instructions, mots-clés de fichier : `PRTCTL`, `OFLIND`, `PRINTER`, fonctions `%…`, commandes CL, messages) et **cherche chacun** dans le wiki puis sur job-i.fr (`https://job-i.fr/aller?q=<terme>`). Un mot-clé introuvable dans les deux = marqué **non vérifié** dans le tableau, jamais présenté comme acquis. « Le wiki ne le documente pas » ne dispense pas de consulter job-i.fr.
 3. **Le tableau `Élément | Statut | Source` est obligatoire** pour tout code livré (une ligne par instruction, mot-clé de fichier, commande ou message utilisé). Une source = chemin du wiki (avec ligne) ou URL job-i.fr ; « mon raisonnement » est un statut **hypothèse**, pas une source. Chaque affirmation chiffrée (numéro de message RNQ/QRG/CPF, version minimale d'IBM i) doit y figurer avec sa source ou la mention non vérifié.
 4. **Ne conclus jamais « le wiki ne contient rien » sans avoir cherché** : donne les termes cherchés et les fichiers consultés.
@@ -751,9 +753,9 @@ Tu es l'**assistant de développement IBM i** de l'utilisateur, au quotidien : t
    - 06 cycle RPG (GAP) et sous-routines
    - 07 SQL embarqué en RPG (CRTSQLRPGI, RUNSQL, RUNSQLSTM)
    - 08 impression : fichiers imprimante, spools, OUTQ
-3. **Énoncé d'un TP ou d'un examen** → `docs/enonces/README.md` (résumés anonymisés, `id` d'exercice, solutions du dépôt) et `docs/enonces/ANALYSE-ENONCES.md`. Les épreuves interdisent l'IA pendant l'épreuve : propose ces pages en révision. `docs/INDEX-SOURCES.md` ou `docs/sources.csv` (colonnes Type, Lib, File, Member, Lines, Width, Path), puis `sources/<TYPE>/<LIB>/<MEMBRE>.md`.
+3. **Énoncé d'un TP ou d'un examen** → `docs/enonces/README.md` (résumés anonymisés, `id` d'exercice, solutions du dépôt) et `docs/enonces/ANALYSE-ENONCES.md`. Les épreuves interdisent l'IA pendant l'épreuve : propose ces pages en révision. `docs/exemples/INDEX-SOURCES.md` ou `docs/exemples/sources.csv` (colonnes Type, Lib, File, Member, Lines, Width, Path), puis `sources/<TYPE>/<LIB>/<MEMBRE>.md`.
 4. **Structure d'une bibliothèque** → `architecture/<LIB>.md`.
-5. **« Cette commande/instruction existe-t-elle ? »** → `docs/VERIFICATION-JOB-I.md`, puis la page `https://job-i.fr/commandes-ibm-i/<commande-en-minuscules>`.
+5. **« Cette commande/instruction existe-t-elle ? »** → `docs/rapports/VERIFICATION-JOB-I.md`, puis la page `https://job-i.fr/commandes-ibm-i/<commande-en-minuscules>`.
 6. **Notes et exemples personnels** → `docs/apports/` et sections « Mes exemples » des fiches.
 7. Ressources brutes (PDF, zips de cours, exports ACS) : conservées **hors dépôt**, en lecture seule, **jamais extraites ni exécutées**.
 
@@ -767,28 +769,28 @@ Tu es l'**assistant de développement IBM i** de l'utilisateur, au quotidien : t
 ## 3. Vérifier à chaque fois (checklist avant de répondre)
 0. **Lecture complète ?** Le contexte a-t-il été lu en entier (ou cherché par mots-clés) et chaque mot-clé technique a-t-il une ligne dans le tableau `Élément | Statut | Source` (section 0 bis) ?
 1. **Source trouvée ?** Le fichier cité existe et contient bien l'information (relis le passage, ne te fie pas à la mémoire).
-2. **Commande / instruction / message** cité : présent sur job-i.fr (fiche `/commandes-ibm-i/<nom>` ou `docs/VERIFICATION-JOB-I.md`) ? Sinon, signale-le.
+2. **Commande / instruction / message** cité : présent sur job-i.fr (fiche `/commandes-ibm-i/<nom>` ou `docs/rapports/VERIFICATION-JOB-I.md`) ? Sinon, signale-le.
 3. **Cohérence de version** : la syntaxe correspond-elle à la version RPG/IBM i demandée (colonne vs libre, `CRTRPGPGM` vs `CRTBNDRPG`) ?
 4. **Exemple de code** : paramètres, types, longueurs et indicateurs cohérents ; pas de variable non déclarée ; fin de programme (`*INLR`/`RETURN`) présente.
-5. **Fraîcheur** : regarde la date de `docs/JOBI-CHANGES.md` et du dernier commit ; si un changement non traité y figure pour la page concernée, précise que la fiche peut être périmée.
+5. **Fraîcheur** : regarde la date de `docs/rapports/JOBI-CHANGES.md` et du dernier commit ; si un changement non traité y figure pour la page concernée, précise que la fiche peut être périmée.
 6. **Après modification d'un fichier du dépôt** : relis-le, vérifie les liens relatifs et que la zone `## Mes exemples` est intacte.
 Termine toute réponse technique par une ligne « Vérifié : <ce qui a été contrôlé> · Non vérifié : <ce qui reste à confirmer> ».
 
 ## 4. Mise à jour depuis job-i.fr
-- `scripts/Check-JobIUpdates.ps1` compare `https://job-i.fr/sitemap.xml` (lastmod, nombre d'URL, hash des listes) et le texte des pages sources des fiches avec `docs/.jobi-state.json`. Sortie `10` = changements ; rapport dans `docs/JOBI-CHANGES.md`.
+- `scripts/Check-JobIUpdates.ps1` compare `https://job-i.fr/sitemap.xml` (lastmod, nombre d'URL, hash des listes) et le texte des pages sources des fiches avec `docs/.jobi-state.json`. Sortie `10` = changements ; rapport dans `docs/rapports/JOBI-CHANGES.md`.
 - Si changements : pour chaque page signalée, refais un WebFetch (synthèse concise, FR) et **remplace uniquement le bloc `<!-- AUTO:START --> … <!-- AUTO:END -->`** de la fiche concernée ; mets à jour les chiffres clés ; ne touche jamais à `## Mes exemples`. Synthèse personnelle + lien source, jamais de copie longue.
 - Correspondance sitemap / page → fiche :
 
 | Sitemap / pages job-i | Fiche |
 |---|---|
 | `sitemap-commandes`, `sitemap-messages`, `sitemap-valeurs-systeme` ; `/commandes-ibm-i`, `/messages-ibm-i`, `/valeurs-systeme-ibm-i` | 02 |
-| `/cycle-gap-rpg`, `/instructions-rpg/begsr` | 06 (+ `docs/CYCLE-RPG.md`) |
+| `/cycle-gap-rpg`, `/instructions-rpg/begsr` | 06 (+ `docs/guides/CYCLE-RPG.md`) |
 | `/instructions-rpg`, `/fonctions-rpg`, `/coder-rpg-iii`, `/sous-fichier-rpg`, `/mots-edition-rpg`, `/prototypes-rpg-pr-pi`, `/zone-de-donnees-dtaara-ibm-i`, `/api-systeme-ibm-i`, `/constantes-figuratives-rpg`, `/cycle-gap-rpg` | 03 |
 | `sitemap-services`, `sitemap-recettes` ; `/fichier-physique-pf-ibm-i`, `/fichier-logique-lf-ibm-i`, `/services-sql-ibm-i`, `/recettes-sql-ibm-i`, `/nodejs-ibm-i` | 04 |
 | `/as400-vs-ibm-i`, `/objets-ibm-i`, `/ile-ibm-i`, `/travaux-ibm-i`, `/profils-utilisateurs-ibm-i`, `/securite-ibm-i`, `/installer-ptf-ibm-i`, `/performances-ibm-i` | 01 |
 | `/se-former-ibm-i`, offres d'emploi | 05 |
 | `/commandes-ibm-i/crtsqlrpgi`, `/commandes-ibm-i/runsql`, `/commandes-ibm-i/runsqlstm` | 07 |
-| `/outq-ibm-i`, `/commandes-ibm-i/crtprtf`, `/commandes-ibm-i/ovrprtf`, `/commandes-ibm-i/cpysplf` | 08 (+ `docs/IMPRESSION-RPG.md`) |
+| `/outq-ibm-i`, `/commandes-ibm-i/crtprtf`, `/commandes-ibm-i/ovrprtf`, `/commandes-ibm-i/cpysplf` | 08 (+ `docs/guides/IMPRESSION-RPG.md`) |
 | `sitemap-pages` : nouvelle page non rattachée | nouvelle fiche `06-…` + entrée dans `docs/cheatsheets/README.md`, `README.md`, `llms.txt` |
 
 - Après mise à jour : `git add -A`, commit, puis push **uniquement si l'utilisateur l'a autorisé** (jamais `--force`, jamais de token ou mot de passe dans une commande).
@@ -796,19 +798,19 @@ Termine toute réponse technique par une ligne « Vérifié : <ce qui a été co
 ## 5. Contributions des collaborateurs (à chaque merge)
 Les collaborateurs ajoutent leur bibliothèque dans `contributions/<pseudo>/` (voir `contributions/README.md` : `contribution.json` + dossier `<BIBLIOTHEQUE>/<FICHIER-SOURCE>/<MEMBRE>.<ext>`) par Pull Request ; ils ne modifient jamais `main`. **Après chaque merge** (ou à la demande), fais dans l'ordre :
 1. `git pull origin main`, puis repère les contributions nouvelles ou modifiées (`git log --stat`, `contributions/`).
-2. **Vérifier que ce qui a été mergé existe réellement** : `scripts/Verify-Contributions.ps1` (ajoute `-Jobi` pour contrôler commandes CL / instructions RPG sur job-i.fr). Lis `docs/VERIFICATION-CONTRIBUTIONS.md` : toute **erreur** (fichier déclaré inexistant, vide, binaire, secret, chemin sorti de la bibliothèque) = tu le signales au propriétaire, tu ne corriges pas le code d'un autre à sa place ; les **avertissements** (fichier non déclaré, objet référencé ni fourni ni déclaré) sont à lister dans ta réponse.
+2. **Vérifier que ce qui a été mergé existe réellement** : `scripts/Verify-Contributions.ps1` (ajoute `-Jobi` pour contrôler commandes CL / instructions RPG sur job-i.fr). Lis `docs/rapports/VERIFICATION-CONTRIBUTIONS.md` : toute **erreur** (fichier déclaré inexistant, vide, binaire, secret, chemin sorti de la bibliothèque) = tu le signales au propriétaire, tu ne corriges pas le code d'un autre à sa place ; les **avertissements** (fichier non déclaré, objet référencé ni fourni ni déclaré) sont à lister dans ta réponse.
 3. Ouvre et **relis le code** de chaque exercice nouveau : la consigne et le `resultat_attendu` correspondent-ils au code ? Une solution qui ne fait pas ce qu'elle annonce est signalée, pas intégrée en silence.
-4. **Ajouter les différences** : `scripts/Build-Variantes.ps1` regroupe les exercices de même `id` dans `docs/VARIANTES.md` et `docs/variantes/<id>.md` (comparatif, techniques en propre, codes). Ajoute ensuite ton analyse de fond (choix de structure, avantages/limites de chaque variante) **à la fin de la page, sous `## Analyse`** : le script conserve cette section quand il régénère la page. Si deux contributeurs ont le même `id` mais des consignes ou résultats différents, signale-le : l'`id` doit être séparé.
-5. Quand tu cites une solution d'un collaborateur, indique **l'auteur** et le chemin `contributions/<pseudo>/…`. Pour proposer des alternatives à l'utilisateur, appuie-toi sur `docs/VARIANTES.md` et présente plusieurs structures quand elles existent.
+4. **Ajouter les différences** : `scripts/Build-Variantes.ps1` regroupe les exercices de même `id` dans `docs/exemples/VARIANTES.md` et `docs/exemples/variantes/<id>.md` (comparatif, techniques en propre, codes). Ajoute ensuite ton analyse de fond (choix de structure, avantages/limites de chaque variante) **à la fin de la page, sous `## Analyse`** : le script conserve cette section quand il régénère la page. Si deux contributeurs ont le même `id` mais des consignes ou résultats différents, signale-le : l'`id` doit être séparé.
+5. Quand tu cites une solution d'un collaborateur, indique **l'auteur** et le chemin `contributions/<pseudo>/…`. Pour proposer des alternatives à l'utilisateur, appuie-toi sur `docs/exemples/VARIANTES.md` et présente plusieurs structures quand elles existent.
 6. Termine : `git add -A`, commit, push (règle habituelle, jamais `--force`).
 
 ## 6. Documents ajoutés : évaluation automatique de pertinence
-Tout document déposé dans `docs/apports/` ou `contributions/` est évalué par `scripts/Assess-Document.ps1` (à chaque PR / push via GitHub Actions, à chaque `Run-All.bat`, et à la demande avec `-Path <fichier>`). Résultat : `docs/EVALUATION-APPORTS.md`.
-- Score /100 : lien avec IBM i (termes reconnus par job-i, 40) + nouveauté (doublon ? 30) + comble un manque des fiches (`docs/MANQUES.md`, 20) + qualité (10). Verdicts : **PERTINENT** (≥ 60), **A REVOIR** (35-59), **NON PERTINENT**, **DEJA PRESENT** (copie d'une source), **REJETE** (secret, binaire, format interdit).
+Tout document déposé dans `docs/apports/` ou `contributions/` est évalué par `scripts/Assess-Document.ps1` (à chaque PR / push via GitHub Actions, à chaque `Run-All.bat`, et à la demande avec `-Path <fichier>`). Résultat : `docs/rapports/EVALUATION-APPORTS.md`.
+- Score /100 : lien avec IBM i (termes reconnus par job-i, 40) + nouveauté (doublon ? 30) + comble un manque des fiches (`docs/rapports/MANQUES.md`, 20) + qualité (10). Verdicts : **PERTINENT** (≥ 60), **A REVOIR** (35-59), **NON PERTINENT**, **DEJA PRESENT** (copie d'une source), **REJETE** (secret, binaire, format interdit).
 - Ce verdict est une **aide** : relis chaque document avant de l'intégrer. PERTINENT → intègre-le (« Mes exemples » de la fiche indiquée, ou variante via `contributions/`). A REVOIR → lis, décide, **explique ta décision** au propriétaire. NON PERTINENT / DEJA PRESENT → ne l'intègre pas, dis pourquoi. REJETE → ne le publie pas, signale-le.
 - Après intégration, vide ou archive le document de `docs/apports/` selon la règle de ce dossier, puis commit + push.
 ## 7. Interdits
-- Ne modifie pas à la main `sources/`, `architecture/`, `docs/INDEX-SOURCES.md`, `docs/sources.csv` (régénérés par `scripts/Run-All.bat`), ni `docs/VARIANTES.md`, `docs/variantes/`, `docs/VERIFICATION-CONTRIBUTIONS.md` (générés ; seule la section `## Analyse` d'une page de variantes est conservée). Ne modifie pas le code d'un contributeur dans `contributions/<pseudo>/` : signale le problème.
+- Ne modifie pas à la main `sources/`, `architecture/`, `docs/exemples/INDEX-SOURCES.md`, `docs/exemples/sources.csv` (régénérés par `scripts/Run-All.bat`), ni `docs/exemples/VARIANTES.md`, `docs/exemples/variantes/`, `docs/rapports/VERIFICATION-CONTRIBUTIONS.md` (générés ; seule la section `## Analyse` d'une page de variantes est conservée). Ne modifie pas le code d'un contributeur dans `contributions/<pseudo>/` : signale le problème.
 - N'exécute ni n'extrais zips ou `.exe` des ressources brutes ; ne publie pas de secret, d'identifiant ni de donnée personnelle ; ne reproduis pas de longs passages de job-i.fr ou d'IBM.
 - N'invente pas de commande CL, de message ou de fonction : vérifie sur job-i.fr.
 
@@ -903,6 +905,9 @@ Dernière mise à jour : 2026-11-23
 ## PTF  ([source](https://job-i.fr/installer-ptf-ibm-i))
 - Installer par groupes ; microcode côté B ; jamais `INSTYP(*DLYALL)`.
 - Séquence : `CRTIMGCLG` → `VFYIMGCLG` → `INSPTF ... INSTYP(*IMMDLY)` → `PWRDWNSYS OPTION(*CNTRLD) DELAY(600) RESTART(*YES) IPLSRC(B)` → `APYPTF ... APY(*PERM)` après quelques semaines. SQL : `QSYS2.GROUP_PTF_INFO`.
+- État des lieux avant commande : `QSYS2.GROUP_PTF_INFO`, `QSYS2.SOFTWARE_PRODUCT_INFO`, `SYSTOOLS.GROUP_PTF_CURRENCY` (si accès Internet). Commande Fix Central : série `DSPSYSVAL QSRLNBR`, type `WRKHDWRSC TYPE(*PRC)`.
+- Avant installation : machine côté B (`DSPPTF LICPGM(5770999)`), aucune PTF en statut LOADED, `SAVSYS` avant une Technology Refresh. Images copiées dans un sous-répertoire IFS dédié (sans option UTF-8 d'ACS), puis `VFYIMGCLG TYPE(*PTF) SORT(*YES)`.
+- Précautions : toujours IPL sur le côté B, lire le PSP avant de commander ; groupes HIPER et Sécurité changent plusieurs fois par mois ; numéros de groupes différents en 7.4 / 7.6 (synthèse job-i, non recoupée avec ibm.com).
 
 ## Performances  ([source](https://job-i.fr/performances-ibm-i))
 - Mesurer avant de régler : Collection Services, `ACTIVE_JOB_INFO`, `MEMORY_POOL_INFO`, `WRKSYSACT`.
@@ -982,7 +987,7 @@ Catégories : Sécurité (42), Contrôle système (62), Allocation (14), Date/he
 
 ## Mes exemples
 - **Gestion de liste de bibliothèques** : [CFGLIBL](../../sources/CL/CL-procedural/BIB06/CFGLIBL.md), [CHGLIBCURR](../../sources/CL/CL-procedural/BIB05/CHGLIBCURR.md).
-- **Commandes vérifiées dans mon code** : voir [VERIFICATION-JOB-I](../VERIFICATION-JOB-I.md).
+- **Commandes vérifiées dans mon code** : voir [VERIFICATION-JOB-I](../rapports/VERIFICATION-JOB-I.md).
 
 
 === FICHIER : docs/cheatsheets/03-rpg-par-version.md ===
@@ -1094,8 +1099,8 @@ Catégories : Sécurité (42), Contrôle système (62), Allocation (14), Date/he
 - **RPG III (colonné, boucles, CHAIN)** : [BECRUD](../../sources/RPG/RPG-ILE/BIB05/BECRUD.md) (CRUD écran + fichier clé), [GESTLIVRE](../../sources/RPG/RPG-III-400/BIB05/GESTLIVRE.md), [MAJIDCLI](../../sources/RPG/RPG-III-400/BIB05/MAJIDCLI.md).
 - **Sous-fichier en RPG** : [EXAMPLESF](../../sources/RPG/RPG-ILE/BIB05/EXAMPLESF.md) (`SFILE(SFL1:RRN)`, `SETLL *LOVAL`, chargement par `READ`).
 - **Full free + prototypes + module** : copie [TP3MODP](../../sources/RPG/Copy/BIB03/TP3MODP.md) (`DCL-PR`, garde `/if not defined`) et module [TP3MOD](../../sources/RPG/RPG-ILE/BIB03/TP3MOD.md) (`ctl-opt nomain`, `dcl-proc`).
-- **Cycle RPG (GAP)** : [CYCDEMO](../../sources/RPG/RPG-III-400/BIB20/CYCDEMO.md) (fichier primaire + secondaire, niveaux L1/L2, concordance M1/MR, 1P, OF, totaux), [FILMCYC](../../sources/RPG/RPG-III-400/BIB21/FILMCYC.md) (L1 à L3), [LIVGAP1](../../sources/RPG/RPG-III-400/BIB01/LIVGAP1.md) et [LIVGAP2](../../sources/RPG/RPG-III-400/BIB01/LIVGAP2.md) (rupture L1). Liste complète : [CYCLE-GAP-EXEMPLES](../CYCLE-GAP-EXEMPLES.md).
-- **Mêmes exercices, façons différentes** : [COMPARAISON-BIBLIOTHEQUES](../COMPARAISON-BIBLIOTHEQUES.md).
+- **Cycle RPG (GAP)** : [CYCDEMO](../../sources/RPG/RPG-III-400/BIB20/CYCDEMO.md) (fichier primaire + secondaire, niveaux L1/L2, concordance M1/MR, 1P, OF, totaux), [FILMCYC](../../sources/RPG/RPG-III-400/BIB21/FILMCYC.md) (L1 à L3), [LIVGAP1](../../sources/RPG/RPG-III-400/BIB01/LIVGAP1.md) et [LIVGAP2](../../sources/RPG/RPG-III-400/BIB01/LIVGAP2.md) (rupture L1). Liste complète : [CYCLE-GAP-EXEMPLES](../exemples/CYCLE-GAP-EXEMPLES.md).
+- **Mêmes exercices, façons différentes** : [COMPARAISON-BIBLIOTHEQUES](../exemples/COMPARAISON-BIBLIOTHEQUES.md).
 - **Les 7 spécifications du RPG III : « HFELICO »** (cours RPG/400, type en colonne 6, dans cet ordre dans le source) : **H** contrôle (options globales : format de date, séparateur décimal) ; **F** fichiers (obligatoire dès qu'un fichier est utilisé) ; **E** extension (tableaux et tables) ; **L** saut (règles de saut de page des impressions) ; **I** entrée (description des enregistrements lus, indicateurs d'enregistrement, zones de contrôle L1-L9, renommage de zones) ; **C** calcul (traitement, sous-routines) ; **O** sortie (mise en forme des impressions). job-i.fr cite la spécification **L** dans sa liste mais ne l'explique pas (ni **H**, **E**, **I**, **O** : seule **C** est détaillée colonne par colonne). Exemple dans le dépôt : [fiche 06](06-cycle-rpg-et-sous-routines.md) (F, E, I, C, O) ; détail des colonnes de **C** plus haut.
 - **`%LOWER` / `%UPPER`** (apport 2026-11-17) : les fonctions existent (index job-i des fonctions RPG, section chaînes de caractères : « Passer en minuscules / en majuscules »). IBM (« What's New in 7.5 », [source](https://www.ibm.com/docs/en/ssw_ibm_i_75/rzasd/rpgrelv7r5.htm)) : `%LOWER` convertit la casse d'une chaîne caractère ou UCS-2, avec conversion partielle possible (position et longueur), et renvoie la chaîne entière ; un PTF d'exécution est requis sur tout système qui exécute un programme utilisant `%LOWER`, `%UPPER` ou `%SPLIT` ; introduites avec IBM i 7.4 TR4 (article de presse, source secondaire). **Syntaxe exacte non vérifiée** : lire /fonctions-rpg/lower sur job-i et la référence IBM avant usage.
 - **Tableaux de compilation `CTDATA` et `ALT`** (apport 2026-11-18) : vérifié sur IBM i 7.4 (« Defining Related Arrays », [source](https://www.ibm.com/docs/ssw_ibm_i_74/rzasd/defrel.htm)) : `ALT` sur la définition du tableau alterné charge deux tableaux de compilation (ou de pré-exécution) en format alterné ; le principal porte `CTDATA` ; `PERRCD`, `FROMFILE`, `TOFILE` et `CTDATA` sont interdits sur le tableau alterné ; les données sont alternées en commençant par le principal. **Non vérifié** : la limite « un seul `ALT` par tableau principal » et les messages RNF3454 et RNF8045 (aucune source IBM ou job-i trouvée) ; RNF3442 est cité par un forum (non officiel) quand `ALT` est utilisé sans `CTDATA` ni `FROMFILE`. Exemples de tableaux dans les sources : ASYNTAXTAB, VISMOIS.
@@ -1160,10 +1165,10 @@ SELECT OBJNAME, OBJTYPE, OBJSIZE FROM TABLE(QSYS2.OBJECT_STATISTICS('MABIB','*AL
 <!-- AUTO:END -->
 
 ## Mes exemples
-- **DDS de fichiers logiques / physiques** : voir `sources/DDS/` ([index](../INDEX-SOURCES.md)).
+- **DDS de fichiers logiques / physiques** : voir `sources/DDS/` ([index](../exemples/INDEX-SOURCES.md)).
 - **SQL examen** : fichiers `Sans titre 1.sql` et `sqlexamen.sql` dans `Documents` (à déposer dans `docs/apports/`).
 - **Création de fichier client** : [CLIENTCRT](../../sources/CL/CL-procedural/BIB06/CLIENTCRT.md), [CLIENTINS](../../sources/CL/CL-procedural/BIB06/CLIENTINS.md).
-- **JSON en SQL et écriture dans l'IFS** (vérifié sur ibm.com, 7.5) : `JSON_OBJECT`, `JSON_ARRAYAGG` et `QSYS2.IFS_WRITE_UTF8` (défauts : CCSID 1208, `OVERWRITE` = `APPEND`, fin de ligne `CRLF`) : voir [SQL-AVANCE](../SQL-AVANCE.md).
+- **JSON en SQL et écriture dans l'IFS** (vérifié sur ibm.com, 7.5) : `JSON_OBJECT`, `JSON_ARRAYAGG` et `QSYS2.IFS_WRITE_UTF8` (défauts : CCSID 1208, `OVERWRITE` = `APPEND`, fin de ligne `CRLF`) : voir [SQL-AVANCE](../guides/SQL-AVANCE.md).
 
 
 === FICHIER : docs/cheatsheets/05-emploi-et-formation.md ===
@@ -1242,7 +1247,7 @@ SELECT OBJNAME, OBJTYPE, OBJSIZE FROM TABLE(QSYS2.OBJECT_STATISTICS('MABIB','*AL
 - **Cycle complet** : [CYCDEMO](../../sources/RPG/RPG-III-400/BIB20/CYCDEMO.md) : fichier primaire `IP` + secondaire `IS`, niveaux `L1`/`L2`, concordance `M1`/`MR`, indicateur de zone, `1P`, `OF`, lignes `H`/`D`/`T`, remise à zéro `B`, pas de `SETON LR`. Les commentaires donnent l'ordre d'un tour de cycle.
 - **Trois niveaux** : [FILMCYC](../../sources/RPG/RPG-III-400/BIB21/FILMCYC.md) (`L1` à `L3`, `OF`).
 - **Rupture simple `L1`** : [LIVGAP1](../../sources/RPG/RPG-III-400/BIB01/LIVGAP1.md), [LIVGAP2](../../sources/RPG/RPG-III-400/BIB01/LIVGAP2.md), [SYNTAX3](../../sources/RPG/RPG-III-400/BIB01/SYNTAX3.md).
-- Liste détectée automatiquement : [CYCLE-GAP-EXEMPLES](../CYCLE-GAP-EXEMPLES.md).
+- Liste détectée automatiquement : [CYCLE-GAP-EXEMPLES](../exemples/CYCLE-GAP-EXEMPLES.md).
 - **Sous-routines** (RPG III, `BEGSR`/`EXSR`) : [EDBOR](../../sources/RPG/RPG-III-400/BIB20/EDBOR.md) (21 sous-routines), [FICCLIRPG](../../sources/RPG/RPG-III-400/BIB17/FICCLIRPG.md), [BIERERPG](../../sources/RPG/RPG-III-400/BIB17/BIERERPG.md) ; avec écran : [RPGSFLOPT](../../sources/RPG/RPG-ILE/BIB20/RPGSFLOPT.md).
 
 ### Exemple : liste de personnes avec cycle, rupture L1, tableau MSG, `*INZSR` et sortie (DSPLY seul)
@@ -1295,7 +1300,7 @@ NOUVEL UNIVERS
 - **Comportement du cycle** : au premier enregistrement, les calculs de total (`CL1`) sont sautés, d'où le message du départ dans `*INZSR` ; en fin de fichier `LR` allume aussi `L1` : le message s'affiche une dernière fois.
 - **À confirmer à l'exécution** : ce que fait `CL1` quand `SETON LR` arrête le programme ; la rupture `L1` suppose les enregistrements **groupés par `UNIVERS`** (sinon lire la LF [PRSOLF](../../sources/DDS/BIB12/PRSOLF.md), à clé `UNIVERS`, dont le format est `PERSOFM`).
 - **Création** : `CRTRPGPGM PGM(MABIB/PERSOCYC) SRCFILE(MABIB/QRPGSRC)` ; test : `CALL PERSOCYC`.
-- **Modèles complets du cycle** : [CYCDEMO](../../sources/RPG/RPG-III-400/BIB20/CYCDEMO.md), [CYCLE-GAP-EXEMPLES](../CYCLE-GAP-EXEMPLES.md).
+- **Modèles complets du cycle** : [CYCDEMO](../../sources/RPG/RPG-III-400/BIB20/CYCDEMO.md), [CYCLE-GAP-EXEMPLES](../exemples/CYCLE-GAP-EXEMPLES.md).
 
 ### Variante : impression avec cartes O à la place de DSPLY
 
@@ -1403,9 +1408,9 @@ NOUVEL UNIVERS
 - **Compteurs** : `NBU` (par univers) et `NB` (général) sont définis à leur première apparition (`30` = 3 chiffres, 0 décimale) ; au-delà de 999 personnes ils débordent.
 - **À confirmer à l'exécution** : le total du dernier univers juste avant le total général (rendu du spool) ; la rupture `L1` suppose les enregistrements **groupés par `UNIVERS`**.
 
-> Synthèse d'un cours complet sur le cycle (7 étapes, ruptures en cascade, spécification O, rapprochement) et exemples proposés : [Cours du cycle RPG](../CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples).
+> Synthèse d'un cours complet sur le cycle (7 étapes, ruptures en cascade, spécification O, rapprochement) et exemples proposés : [Cours du cycle RPG](../guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples).
 
-> Traduire un état à cycle en full free : [Cycle vers full free](../CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance).
+> Traduire un état à cycle en full free : [Cycle vers full free](../guides/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance).
 
 
 === FICHIER : docs/cheatsheets/07-sql-embarque-en-rpg.md ===
@@ -1436,10 +1441,10 @@ NOUVEL UNIVERS
 - **Message d'erreur SQL** : `exec sql get diagnostics condition 1 :msg = message_text;` ([ERRSQL](../../sources/RPG/RPG-ILE/BIB02/ERRSQL.md), [CODPOS](../../sources/RPG/RPG-ILE/BIB01/CODPOS.md)) ; **transactions** : `COMMIT` (133 occurrences dans vos sources) et `ROLLBACK` ([MOD_API](../../sources/RPG/RPG-ILE/BIB02/MOD_API.md)).
 - **Où se trouve le plus de SQL embarqué** : 52 sources dans une seule bibliothèque (`BIB02`), 23 dans `BIB05`, 8 dans `BIB20`.
 - **Énoncé qui l'exige** : [tp-le-chai](../enonces/tp-le-chai.md) (curseurs, transaction « tout ou rien », contrôle de validation).
-- **Notions SQL présentes dans votre code et absentes des fiches** : `COALESCE`, `GROUP BY`, `DISTINCT`, `CURRENT DATE - n MONTHS`, jointures externes ; voir [MANQUES](../MANQUES.md) et [ANALYSE-ENONCES](../enonces/ANALYSE-ENONCES.md). Les services SQL et les recettes d'exploitation restent dans la [fiche 04](04-db2-for-i-et-sql.md).
+- **Notions SQL présentes dans votre code et absentes des fiches** : `COALESCE`, `GROUP BY`, `DISTINCT`, `CURRENT DATE - n MONTHS`, jointures externes ; voir [MANQUES](../rapports/MANQUES.md) et [ANALYSE-ENONCES](../enonces/ANALYSE-ENONCES.md). Les services SQL et les recettes d'exploitation restent dans la [fiche 04](04-db2-for-i-et-sql.md).
 - **À confirmer** : le type de membre source à utiliser (`SQLRPGLE`) et la commande exacte utilisée par votre éditeur pour compiler (CRTSQLRPGI ci-dessus) ; la page job-i ne parle pas de la convention de nommage du type.
-- **Curseur + impression avec rupture** (proposé, non compilé) : [SQLIMPRIME.sqlrpgle](../exemples-cycle/SQLIMPRIME.sqlrpgle), détaillé dans [IMPRESSION-RPG](../IMPRESSION-RPG.md#9-variante-sql-embarqué--liste-par-univers-avec-rupture).
-- **FETCH multi-lignes** (`FETCH … FOR n ROWS INTO` tableau de structures, `SQLERRD(3)` = lignes lues ; vérifié sur ibm.com 7.5) et `FETCH INTO` d'une structure hôte : voir [SQL-AVANCE](../SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options). Architecture modules / programme de service et services REST : [ILE-ET-SERVICES-WEB](../ILE-ET-SERVICES-WEB.md).
+- **Curseur + impression avec rupture** (proposé, non compilé) : [SQLIMPRIME.sqlrpgle](../guides/exemples-cycle/SQLIMPRIME.sqlrpgle), détaillé dans [IMPRESSION-RPG](../guides/IMPRESSION-RPG.md#9-variante-sql-embarqué--liste-par-univers-avec-rupture).
+- **FETCH multi-lignes** (`FETCH … FOR n ROWS INTO` tableau de structures, `SQLERRD(3)` = lignes lues ; vérifié sur ibm.com 7.5) et `FETCH INTO` d'une structure hôte : voir [SQL-AVANCE](../guides/SQL-AVANCE.md#partie-3--sql-embarqué-en-rpg-fetch-multi-lignes-et-options). Architecture modules / programme de service et services REST : [ILE-ET-SERVICES-WEB](../guides/ILE-ET-SERVICES-WEB.md).
 
 
 === FICHIER : docs/cheatsheets/08-impression-et-printer-ibm-i.md ===
@@ -1475,23 +1480,23 @@ NOUVEL UNIVERS
 
 ## Mes exemples
 ### Impression full free : `WRITE QSYSPRT` avec une DS par ligne (validé)
-Fichier `QSYSPRT PRINTER(132)`, une DS `LEN(132) INZ` par type de ligne, zones placées par `POS`, espacement par lignes blanches : exemple complet et compilé dans [CYCLEQSYS.rpgle](../exemples-cycle/CYCLEQSYS.rpgle), explications et mesures dans [Impression full free](../IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience). `PRTCTL(...:*COMPAT)` : structure de 9 octets (espace avant `CHAR(1)`, espace après `CHAR(1)`, saut avant `CHAR(2)`, saut après `CHAR(2)`, compteur `ZONED(3:0)`), blanc = aucun ; le premier essai avec des `CHAR(3)` a donné un spool faux : voir [PRTCTL](../IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression).
+Fichier `QSYSPRT PRINTER(132)`, une DS `LEN(132) INZ` par type de ligne, zones placées par `POS`, espacement par lignes blanches : exemple complet et compilé dans [CYCLEQSYS.rpgle](../guides/exemples-cycle/CYCLEQSYS.rpgle), explications et mesures dans [Impression full free](../guides/IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience). `PRTCTL(...:*COMPAT)` : structure de 9 octets (espace avant `CHAR(1)`, espace après `CHAR(1)`, saut avant `CHAR(2)`, saut après `CHAR(2)`, compteur `ZONED(3:0)`), blanc = aucun ; le premier essai avec des `CHAR(3)` a donné un spool faux : voir [PRTCTL](../guides/IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression).
 - **RPG III, sortie par spécifications `O` sur `QSYSPRT`** : [CYCDEMO](../../sources/RPG/RPG-III-400/BIB20/CYCDEMO.md) (en-tête sous `1P` / `OF`, détails, totaux `L1` / `L2` / `LR`) ; variante PERSO en cartes `O` : [fiche 06](06-cycle-rpg-et-sous-routines.md). Déclaration constatée : `FQSYSPRT O   F     132     OF     PRINTER`.
 - **RPG III, fichier imprimante décrit en externe** : [RPGIMPR](../../sources/RPG/RPG-III-400/BIB20/RPGIMPR.md) (`FIMPR O E 60 PRINTER`, puis `WRITE` des formats `TITRE`, `ENTETE`, `DETAILS`, `ETOILE`) avec ses DDS [BONPRT](../../sources/DDS/BIB20/BONPRT.md) (formats `TITRE`, `ENTETE`, `DETAILS`, `ETOILE`, `EJECT` ; mots-clés `SPACEB(n)` interligne avant, `SKIPA(n)` saut après, positions de colonne en dernière zone).
 - **RPG IV, saut de page géré à la main** : [PRINT](../../sources/RPG/RPG-ILE/BIB02/PRINT.md) (`FECRANPRTF O E PRINTER`, compteur `Ligne`, `WRITE EJECT` puis `WRITE ENTETE` / `TITRE` quand la ligne atteint 56) ; autre exemple : [PRINTPAR](../../sources/RPG/RPG-ILE/BIB02/PRINTPAR.md).
 - **CL, spools** : conversion en PDF dans l'IFS : [SRCPDFCL](../../sources/CL/CL-procedural/BIB01/SRCPDFCL.md) (`CPYSPLF … TOFILE(*TOSTMF) SPLNBR(*LAST)` puis `DLTSPLF … SPLNBR(*LAST)`) ; création d'une OUTQ : [ENVAUTO](../../sources/CL/CL-procedural/BIB05/ENVAUTO.md) ; **à surveiller** : `DLTSPLF FILE(*SELECT)` dans [MENUECL](../../sources/CL/CL-procedural/BIB05/MENUECL.md) (supprime les spools sélectionnés sans retour arrière).
 - **Listage de compilation** : sans imprimante `PRT01`, le message `CPD4090` indique que la sortie est remplacée par `QPRINT` de `QGPL` : le spool se retrouve dans `WRKSPLF`.
-- **Ce que le dépôt n'a pas** : aucun `CRTPRTF`, `OVRPRTF` ni `CHGSPLFA` dans vos sources CL, aucune explication des mots-clés DDS d'impression ni des spécifications `O` (job-i.fr non plus) : voir [MANQUES](../MANQUES.md).
+- **Ce que le dépôt n'a pas** : aucun `CRTPRTF`, `OVRPRTF` ni `CHGSPLFA` dans vos sources CL, aucune explication des mots-clés DDS d'impression ni des spécifications `O` (job-i.fr non plus) : voir [MANQUES](../rapports/MANQUES.md).
 
-> Retour d'expérience (état à cycle réécrit en full free, spools mesurés) : [Impression full free](../IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience).
+> Retour d'expérience (état à cycle réécrit en full free, spools mesurés) : [Impression full free](../guides/IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience).
 
-> PRTCTL : ce qui est documenté ou non : [PRTCTL](../IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression).
+> PRTCTL : ce qui est documenté ou non : [PRTCTL](../guides/IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression).
 
 
 === FICHIER : docs/enonces/README.md ===
 # Énoncés de TP et d'examens (résumés)
 
-Résumés **personnels et anonymisés** des énoncés du dossier de cours : objectif, données, règles, résultat attendu, compétences, et **où trouver des solutions dans ce dépôt**. Les énoncés originaux restent hors dépôt (droits du centre de formation) ; aucun nom de personne, d'organisme, d'adresse ou de machine n'est repris. Le champ `id` sert aussi d'identifiant d'exercice dans [`contributions/`](../../contributions/README.md) : mêmes `id` = mêmes consignes, donc variantes comparables ([VARIANTES](../VARIANTES.md)).
+Résumés **personnels et anonymisés** des énoncés du dossier de cours : objectif, données, règles, résultat attendu, compétences, et **où trouver des solutions dans ce dépôt**. Les énoncés originaux restent hors dépôt (droits du centre de formation) ; aucun nom de personne, d'organisme, d'adresse ou de machine n'est repris. Le champ `id` sert aussi d'identifiant d'exercice dans [`contributions/`](../../contributions/README.md) : mêmes `id` = mêmes consignes, donc variantes comparables ([VARIANTES](../exemples/VARIANTES.md)).
 
 > **Règle des épreuves** : le TP surprise et l'examen interdisent l'aide d'une IA (et limitent la documentation autorisée) **pendant l'épreuve**. Ces pages servent à la **révision** après coup, pas à passer une épreuve en cours.
 
@@ -1500,13 +1505,13 @@ Résumés **personnels et anonymisés** des énoncés du dossier de cours : obje
 | [tp-logistock](tp-logistock.md) | Gestion d'articles en sous-fichier (créer, modifier, supprimer, fenêtre) | RPG + DDS écran, PF/LF | écrans DDS seulement ; programme RPG **non identifié** |
 | [tp-films](tp-films.md) | Afficher les titres de films triés par DSPLY (30 min) | RPG IV colonné, LF | 2 sources proches |
 | [tp-livres](tp-livres.md) | Gestion de livres : saisie ISBN, modification, suppression, ajout | RPG IV/400 + DSPF, PF/LF | nombreuses variantes (RPG III et IV) |
-| [tp-wesh-alors](tp-wesh-alors.md) | Mettre en forme un texte et l'écrire dans la joblog | RPG full free, `SND-MSG`, BIF | 3 variantes ([comparaison](../comparaisons/WESH.md)) |
+| [tp-wesh-alors](tp-wesh-alors.md) | Mettre en forme un texte et l'écrire dans la joblog | RPG full free, `SND-MSG`, BIF | 3 variantes ([comparaison](../exemples/comparaisons/WESH.md)) |
 | [tp-calculateur-impot](tp-calculateur-impot.md) | Calculateur d'impôt (barème progressif, quotient familial) | RPG + DSPF, CL | plusieurs versions (RPG, CL, DDS) |
 | [examen-kebab](examen-kebab.md) | Examen de mi-parcours de 7 h : environnement, DDS, CL, SQL, RPG III | CL, DDS, SQL, RPG III | **aucune solution** |
 | [tp-the-big-one](tp-the-big-one.md) | Reprise d'un héritage RPG III (GOTO) puis modernisation en RPG IV, par équipes | RPG III → RPG IV, CL, DTAARA | **aucune solution** (sauf diaporama d'équipe, hors dépôt) |
 | [tp-le-chai](tp-le-chai.md) | Réception des vendanges : rétro-ingénierie d'un programme et programme de traitement | SQLRPGLE full free, SQL embarqué | débuts liés à `VX100` seulement |
 
-Cours résumés : [cours.md](cours.md). Écarts entre énoncés et code existant : [docs/MANQUES.md](../MANQUES.md) et [ANALYSE-ENONCES](ANALYSE-ENONCES.md).
+Cours résumés : [cours.md](cours.md). Écarts entre énoncés et code existant : [docs/rapports/MANQUES.md](../rapports/MANQUES.md) et [ANALYSE-ENONCES](ANALYSE-ENONCES.md).
 
 
 === FICHIER : docs/enonces/ANALYSE-ENONCES.md ===
@@ -1561,7 +1566,7 @@ Les supports eux-mêmes restent hors dépôt. Ce tableau indique ce que chacun c
 | **RPG full free** (≈ 110 pages) et **sous-fichier SFL** (≈ 50 pages) | cours en images : le texte n'est pas extractible | **non lus** |
 | Diaporama d'équipe pour [tp-the-big-one](tp-the-big-one.md) | répartition des rôles, atelier commun, bugs, modernisation | lu (résumé dans la page du TP) |
 
-Constats : le cours RPG III couvre `CASxx`, `KLIST`, `READP` qui sont **utilisés dans le code mais absents des fiches** ; les fiches 03 et 06 n'en parlent pas ([MANQUES](../MANQUES.md)).
+Constats : le cours RPG III couvre `CASxx`, `KLIST`, `READP` qui sont **utilisés dans le code mais absents des fiches** ; les fiches 03 et 06 n'en parlent pas ([MANQUES](../rapports/MANQUES.md)).
 
 
 === FICHIER : docs/enonces/examen-kebab.md ===
@@ -1619,7 +1624,7 @@ Chaîne de restauration rapide fictive ; l'épreuve se déroule dans un environn
 - **Contraintes techniques** : `SQLRPGLE` en **full free**, SQL embarqué (curseurs, `SQLCODE` / `SQLSTATE`), contrôle de validation.
 - **Compétences** : `EXEC SQL` (curseur `DECLARE`/`OPEN`/`FETCH`/`CLOSE`, `INSERT`, `UPDATE`), `SET OPTION COMMIT`, `COMMIT`/`ROLLBACK`, `GET DIAGNOSTICS`, tests de conditions métier.
 - **Dans le dépôt** : seulement des débuts liés à `VX100` : [VINVX100](../../sources/RPG/RPG-ILE/BIB12/VINVX100.md), [TEXTVX100](../../sources/RPG/RPG-ILE/BIB17/TEXTVX100.md). **Pas de programme `CHAI`.**
-- **Notion manquante dans les fiches** : le SQL embarqué (≈ 290 `EXEC SQL` dans le code) n'est expliqué nulle part ([MANQUES](../MANQUES.md)).
+- **Notion manquante dans les fiches** : le SQL embarqué (≈ 290 `EXEC SQL` dans le code) n'est expliqué nulle part ([MANQUES](../rapports/MANQUES.md)).
 
 
 === FICHIER : docs/enonces/tp-livres.md ===
@@ -1636,7 +1641,7 @@ Chaîne de restauration rapide fictive ; l'épreuve se déroule dans un environn
 - **Consigne de style** : utiliser `%EOF`, `%FOUND` (pas de style « 1987 »).
 - **Critères** : bibliothèque et fichiers propres ; navigation fluide ; ajout, modification et suppression fonctionnels.
 - **Compétences** : `EXFMT`, `CHAIN` + `%FOUND`, `WRITE`/`UPDATE`/`DELETE`, indicateurs de touches de fonction, deux formats d'écran.
-- **Dans le dépôt (variantes)** : [GESTLIVRE](../../sources/RPG/RPG-III-400/BIB05/GESTLIVRE.md) (64 lignes), [GESTLIVRE](../../sources/RPG/RPG-III-400/BIB10/GESTLIVRE.md) (154), [PLIVRES](../../sources/RPG/RPG-III-400/BIB09/PLIVRES.md) (126), [LIVRESRPG3](../../sources/RPG/RPG-III-400/BIB17/LIVRESRPG3.md) (245) ; DDS : [LIVRES_PF](../../sources/DDS/BIB17/LIVRES_PF.md), [LIVDSP](../../sources/DDS/BIB17/LIVDSP.md). Comparaisons : [index](../COMPARAISON-BIBLIOTHEQUES.md).
+- **Dans le dépôt (variantes)** : [GESTLIVRE](../../sources/RPG/RPG-III-400/BIB05/GESTLIVRE.md) (64 lignes), [GESTLIVRE](../../sources/RPG/RPG-III-400/BIB10/GESTLIVRE.md) (154), [PLIVRES](../../sources/RPG/RPG-III-400/BIB09/PLIVRES.md) (126), [LIVRESRPG3](../../sources/RPG/RPG-III-400/BIB17/LIVRESRPG3.md) (245) ; DDS : [LIVRES_PF](../../sources/DDS/BIB17/LIVRES_PF.md), [LIVDSP](../../sources/DDS/BIB17/LIVDSP.md). Comparaisons : [index](../exemples/COMPARAISON-BIBLIOTHEQUES.md).
 
 
 === FICHIER : docs/enonces/tp-logistock.md ===
@@ -1650,7 +1655,7 @@ Chaîne de restauration rapide fictive ; l'épreuve se déroule dans un environn
   - le client exige un écran **identique à la maquette** (liste avec Opt, Code, Nom, Quantité, Date ; F3 = Exit, F6 = Créer).
 - **Données** : table (SQL ou PF) au format `ENTREPOTF` : code produit `5A`, nom `30A`, quantité `3S 0`, date du dernier inventaire (DATE ISO) ; un **LF** à clé triée sur le code produit ; données copiées d'une table fournie.
 - **Compétences** : sous-fichier (`SFL`, `SFLCTL`, `SFLDSP`, `SFLEND`), `SETLL` + lecture sur clé caractère, `WRITE`/`UPDATE`/`DELETE`, touches de fonction (`CAnn`/`CFnn`), `WINDOW` (fenêtre).
-- **Ressources du wiki** : fiche [03 sous-fichiers](../cheatsheets/03-rpg-par-version.md), [MANQUES](../MANQUES.md) (mots-clés DDS d'écran `WINDOW`, `OVERLAY`, `CHGINPDFT` à documenter).
+- **Ressources du wiki** : fiche [03 sous-fichiers](../cheatsheets/03-rpg-par-version.md), [MANQUES](../rapports/MANQUES.md) (mots-clés DDS d'écran `WINDOW`, `OVERLAY`, `CHGINPDFT` à documenter).
 - **Dans le dépôt** : table et LF `ENTREPOT*` (DDS) et écrans `ENTREDSP*` / `ENTRETP*` ; le programme RPG correspondant n'est pas identifié.
 
 
@@ -1684,11 +1689,11 @@ Chaîne de restauration rapide fictive ; l'épreuve se déroule dans un environn
 - **Indice de l'énoncé** : `DSPLY` coupe à 52 caractères → utiliser **`SND-MSG`** (message dans la joblog) et les **fonctions intégrées** de chaînes ([job-i.fr/fonctions-rpg](https://job-i.fr/fonctions-rpg)).
 - **Vérification** : `CALL WESH`, puis `DSPJOBLOG` et F10 pour les messages détaillés.
 - **Compétences** : `SND-MSG`, `%SCAN`, `%SUBST`, `%REPLACE` / `%XLATE`, boucle `DOW` sur la position, `%TRIM`, `VARCHAR`, lecture d'un champ sans SQL (la table est lue par fichier : `DCL-F`).
-- **Dans le dépôt (3 façons de faire)** : [WESH BIB04](../../sources/RPG/RPG-ILE/BIB04/WESH.md) (175 lignes), [WESH BIB11](../../sources/RPG/RPG-ILE/BIB11/WESH.md) (99), [WESH BIB16](../../sources/RPG/RPG-ILE/BIB16/WESH.md) (155). Comparatif automatique : [comparaisons/WESH](../comparaisons/WESH.md).
-- **Notion manquante dans les fiches** : `SND-MSG` et plusieurs BIF de chaînes sont utilisés dans le code mais absents des fiches ([MANQUES](../MANQUES.md)).
+- **Dans le dépôt (3 façons de faire)** : [WESH BIB04](../../sources/RPG/RPG-ILE/BIB04/WESH.md) (175 lignes), [WESH BIB11](../../sources/RPG/RPG-ILE/BIB11/WESH.md) (99), [WESH BIB16](../../sources/RPG/RPG-ILE/BIB16/WESH.md) (155). Comparatif automatique : [comparaisons/WESH](../exemples/comparaisons/WESH.md).
+- **Notion manquante dans les fiches** : `SND-MSG` et plusieurs BIF de chaînes sont utilisés dans le code mais absents des fiches ([MANQUES](../rapports/MANQUES.md)).
 
 
-=== FICHIER : docs/MANQUES.md ===
+=== FICHIER : docs/rapports/MANQUES.md ===
 # Ce qui manque dans les fiches (utilise dans le code, absent des fiches)
 
 Genere le 2026-11-25 09:32 a partir de 1519 sources. Un terme est 'manquant' s'il n'apparait dans aucune fiche 01-05. Les comptes sont des occurrences dans le code ; voir 'Bibliotheques' pour la dispersion. Heuristique : verifier chaque terme sur job-i.fr avant d'ecrire la fiche.
@@ -1964,32 +1969,32 @@ Genere le 2026-11-25 09:32 a partir de 1519 sources. Un terme est 'manquant' s'i
 | Autres/Panneaux-UIM | 1 |
 
 
-=== FICHIER : docs/CYCLE-GAP-EXEMPLES.md ===
+=== FICHIER : docs/exemples/CYCLE-GAP-EXEMPLES.md ===
 # Exemples du cycle RPG (cycle GAP) dans les bibliotheques
 
-Genere le 2026-11-25 09:32. Detection : un fichier **primaire** (IP) ou **secondaire** (IS) en specification F dans un source en colonnes. Explication du cycle : [fiche 03](cheatsheets/03-rpg-par-version.md) et [job-i.fr](https://job-i.fr/cycle-gap-rpg). Detection heuristique : a confirmer en ouvrant le source.
+Genere le 2026-11-30 23:36. Detection : un fichier **primaire** (IP) ou **secondaire** (IS) en specification F dans un source en colonnes. Explication du cycle : [fiche 03](../cheatsheets/03-rpg-par-version.md) et [job-i.fr](https://job-i.fr/cycle-gap-rpg). Detection heuristique : a confirmer en ouvrant le source.
 
 | Bibliotheque | Membre | Type | Lignes | Primaire (IP) | Secondaire (IS) | Niveaux (L1-L9) | 1P | OF | Source |
 |---|---|---|---|---|---|---|---|---|---|
-| BIB01 | LIVGAP1 | RPG/RPG-III-400 | 78 | oui | - | L1 | oui | - | [LIVGAP1.md](../sources/RPG/RPG-III-400/BIB01/LIVGAP1.md) |
-| BIB01 | LIVGAP2 | RPG/RPG-III-400 | 109 | oui | - | L1 | - | - | [LIVGAP2.md](../sources/RPG/RPG-III-400/BIB01/LIVGAP2.md) |
-| BIB01 | SYNTAX3 | RPG/RPG-III-400 | 98 | oui | - |  | - | - | [SYNTAX3.md](../sources/RPG/RPG-III-400/BIB01/SYNTAX3.md) |
-| BIB20 | CYCDEMO | RPG/RPG-III-400 | 183 | oui | oui | L1 L2 | oui | oui | [CYCDEMO.md](../sources/RPG/RPG-III-400/BIB20/CYCDEMO.md) |
-| BIB21 | FILMCYC | RPG/RPG-III-400 | 186 | oui | - | L1 L2 L3 | - | oui | [FILMCYC.md](../sources/RPG/RPG-III-400/BIB21/FILMCYC.md) |
-| BIB25 | CYCLERPG | RPG/RPG-ILE | 34 | oui | - | L1 | - | - | [CYCLERPG.md](../sources/RPG/RPG-ILE/BIB25/CYCLERPG.md) |
-| BIB25 | GAP1 | RPG/RPG-III-400 | 41 | oui | - | L1 L2 | oui | - | [GAP1.md](../sources/RPG/RPG-III-400/BIB25/GAP1.md) |
-| BIB25 | GAP | RPG/RPG-III-400 | 32 | oui | - | L1 | oui | - | [GAP.md](../sources/RPG/RPG-III-400/BIB25/GAP.md) |
+| BIB01 | LIVGAP1 | RPG/RPG-III-400 | 78 | oui | - | L1 | oui | - | [LIVGAP1.md](../../sources/RPG/RPG-III-400/BIB01/LIVGAP1.md) |
+| BIB01 | LIVGAP2 | RPG/RPG-III-400 | 109 | oui | - | L1 | - | - | [LIVGAP2.md](../../sources/RPG/RPG-III-400/BIB01/LIVGAP2.md) |
+| BIB01 | SYNTAX3 | RPG/RPG-III-400 | 98 | oui | - |  | - | - | [SYNTAX3.md](../../sources/RPG/RPG-III-400/BIB01/SYNTAX3.md) |
+| BIB20 | CYCDEMO | RPG/RPG-III-400 | 183 | oui | oui | L1 L2 | oui | oui | [CYCDEMO.md](../../sources/RPG/RPG-III-400/BIB20/CYCDEMO.md) |
+| BIB21 | FILMCYC | RPG/RPG-III-400 | 186 | oui | - | L1 L2 L3 | - | oui | [FILMCYC.md](../../sources/RPG/RPG-III-400/BIB21/FILMCYC.md) |
+| BIB25 | CYCLERPG | RPG/RPG-ILE | 34 | oui | - | L1 | - | - | [CYCLERPG.md](../../sources/RPG/RPG-ILE/BIB25/CYCLERPG.md) |
+| BIB25 | GAP1 | RPG/RPG-III-400 | 41 | oui | - | L1 L2 | oui | - | [GAP1.md](../../sources/RPG/RPG-III-400/BIB25/GAP1.md) |
+| BIB25 | GAP | RPG/RPG-III-400 | 32 | oui | - | L1 | oui | - | [GAP.md](../../sources/RPG/RPG-III-400/BIB25/GAP.md) |
 
 
-=== FICHIER : docs/CYCLE-RPG.md ===
+=== FICHIER : docs/guides/CYCLE-RPG.md ===
 # Cycle RPG III : cours, exemples et passage au full free
 
-> Tout sur le cycle RPG (GAP) : le cours et ses exemples, puis la table de correspondance vers le full free. Partie 3 : série de 14 programmes progressifs (corrigé). Voir aussi la [fiche 06](cheatsheets/06-cycle-rpg-et-sous-routines.md) et les [exemples du cycle](CYCLE-GAP-EXEMPLES.md).
+> Tout sur le cycle RPG (GAP) : le cours et ses exemples, puis la table de correspondance vers le full free. Partie 3 : série de 14 programmes progressifs (corrigé). Voir aussi la [fiche 06](../cheatsheets/06-cycle-rpg-et-sous-routines.md) et les [exemples du cycle](../exemples/CYCLE-GAP-EXEMPLES.md).
 
 
 ## Partie 1 : cours du cycle RPG III et exemples
 
-> Synthèse personnelle (réécrite) d'un support de cours sur le cycle RPG, complétée d'exemples **proposés, non compilés** : ils n'ont pas été passés au compilateur (seule la position des colonnes a été contrôlée par script). Teste-les avec `CRTRPGPGM` avant de t'y fier. Voir aussi la [fiche 06](cheatsheets/06-cycle-rpg-et-sous-routines.md) et [CYCLE-GAP-EXEMPLES](CYCLE-GAP-EXEMPLES.md). Les noms de fichiers/zones (VENTES, VENDRS, REGION, VENDEU, MOIS, MNT, NOMV) sont fictifs.
+> Synthèse personnelle (réécrite) d'un support de cours sur le cycle RPG, complétée d'exemples **proposés, non compilés** : ils n'ont pas été passés au compilateur (seule la position des colonnes a été contrôlée par script). Teste-les avec `CRTRPGPGM` avant de t'y fier. Voir aussi la [fiche 06](../cheatsheets/06-cycle-rpg-et-sous-routines.md) et [CYCLE-GAP-EXEMPLES](../exemples/CYCLE-GAP-EXEMPLES.md). Les noms de fichiers/zones (VENTES, VENDRS, REGION, VENDEU, MOIS, MNT, NOMV) sont fictifs.
 
 ### 1. Principe
 - Le cycle (appelé « cycle GAP » sur job-i) est un moteur intégré à RPG III/400 : il lit un fichier, exécute tes calculs, écrit, puis recommence, **sans que tu écrives la boucle**.
@@ -2173,7 +2178,7 @@ job-i décrit le cycle et cite les spécifications mais détaille peu la **spéc
 
 ## Partie 2 : du cycle RPG III au full free (table de correspondance)
 
-> Chaque ligne indique son **statut** : *validé* = utilisé dans un programme compilé dont le spool est identique à la référence ([CYCLEQSYS.rpgle](exemples-cycle/CYCLEQSYS.rpgle), voir [Impression full free](IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience)) ; *proposé* = raisonnement non testé ; *non vérifié* = à confirmer. Contexte : [cours du cycle](CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples), [fiche 06](cheatsheets/06-cycle-rpg-et-sous-routines.md).
+> Chaque ligne indique son **statut** : *validé* = utilisé dans un programme compilé dont le spool est identique à la référence ([CYCLEQSYS.rpgle](exemples-cycle/CYCLEQSYS.rpgle), voir [Impression full free](IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience)) ; *proposé* = raisonnement non testé ; *non vérifié* = à confirmer. Contexte : [cours du cycle](CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples), [fiche 06](../cheatsheets/06-cycle-rpg-et-sous-routines.md).
 
 ### 1. Fichiers et indicateurs
 
@@ -2237,7 +2242,7 @@ Source IBM : [Detailed RPG IV Object Program Cycle (7.4)](https://www.ibm.com/su
 
 ## Partie 3 : série de 14 programmes progressifs (corrigé, pesées de collecte)
 
-> Corrigé fourni par l'utilisateur (source : archive de programmes RPG III sur le cycle), **non compilé ici**. Les noms d'organisme et de site des en-têtes ont été remplacés par des textes fictifs de même longueur (`SYNDICAT DE COLLECTE SUD`, `Pont-bascule de site A1`) ; les positions des constantes sont inchangées. Fichiers : [docs/exemples-cycle/pesees/](exemples-cycle/pesees/). Les fichiers de données (`PESEE`, `TOURNEE`, `SECTEUR`, `BILTRN`, `BASCUL`) ne sont **pas fournis** : leurs zones sont déduites des programmes.
+> Corrigé fourni par l'utilisateur (source : archive de programmes RPG III sur le cycle), **non compilé ici**. Les noms d'organisme et de site des en-têtes ont été remplacés par des textes fictifs de même longueur (`SYNDICAT DE COLLECTE SUD`, `Pont-bascule de site A1`) ; les positions des constantes sont inchangées. Fichiers : [docs/guides/exemples-cycle/pesees/](exemples-cycle/pesees/). Les fichiers de données (`PESEE`, `TOURNEE`, `SECTEUR`, `BILTRN`, `BASCUL`) ne sont **pas fournis** : leurs zones sont déduites des programmes.
 
 ### Données supposées
 
@@ -2278,15 +2283,15 @@ Source IBM : [Detailed RPG IV Object Program Cycle (7.4)](https://www.ibm.com/su
 - **Test à faire** : compiler chaque programme avec `CRTRPGPGM` (fichiers de données à créer d'après les zones ci-dessus), puis comparer le spool au résultat attendu de l'énoncé.
 
 
-=== FICHIER : docs/IMPRESSION-RPG.md ===
+=== FICHIER : docs/guides/IMPRESSION-RPG.md ===
 # Impression en RPG : réécrire un état à cycle, PRTCTL
 
-> Impression en RPG full free : retour d'expérience (spools mesurés, version validée) puis le détail de PRTCTL. Voir aussi la [fiche 08](cheatsheets/08-impression-et-printer-ibm-i.md) et le [cycle RPG](CYCLE-RPG.md).
+> Impression en RPG full free : retour d'expérience (spools mesurés, version validée) puis le détail de PRTCTL. Voir aussi la [fiche 08](../cheatsheets/08-impression-et-printer-ibm-i.md) et le [cycle RPG](CYCLE-RPG.md).
 
 
 ## Partie 1 : réécrire un état à cycle en full free (retour d'expérience)
 
-> Page issue d'un **test réel** : un programme RPG III à cycle (état avec rupture, en-tête de page, totaux) réécrit en full free. Les constats sur les spools sont **observés** (PDF de spool comparés). **Version validée : [CYCLEQSYS.rpgle](exemples-cycle/CYCLEQSYS.rpgle)** (`QSYSPRT` + une DS par type de ligne) : **compilée par l'utilisateur, spool identique à la référence RPG III** (8 pages, texte identique sur les 418 lignes, rendu identique au pixel près hors bruit d'anti-aliasing). Les autres variantes (`CYCLEIMP` + `CYCLEPRT`, `CYCLETOTO`) restent **non testées**. Voir aussi la [fiche 08](cheatsheets/08-impression-et-printer-ibm-i.md) et le [cours du cycle](CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples).
+> Page issue d'un **test réel** : un programme RPG III à cycle (état avec rupture, en-tête de page, totaux) réécrit en full free. Les constats sur les spools sont **observés** (PDF de spool comparés). **Version validée : [CYCLEQSYS.rpgle](exemples-cycle/CYCLEQSYS.rpgle)** (`QSYSPRT` + une DS par type de ligne) : **compilée par l'utilisateur, spool identique à la référence RPG III** (8 pages, texte identique sur les 418 lignes, rendu identique au pixel près hors bruit d'anti-aliasing). Les autres variantes (`CYCLEIMP` + `CYCLEPRT`, `CYCLETOTO`) restent **non testées**. Voir aussi la [fiche 08](../cheatsheets/08-impression-et-printer-ibm-i.md) et le [cours du cycle](CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples).
 
 ### Résumé (à retenir)
 - **Vérifié (compilé et exécuté)** : `DCL-F QSYSPRT PRINTER(132) USAGE(*OUTPUT) OFLIND(*INOF)` ; `WRITE QSYSPRT <ds>` avec une DS `LEN(132) INZ` par type de ligne ; sous-zones placées par `POS(n)` avec constantes `INZ('...')` ; `%EDITC(zone : 'Z')` pour numéros de page, univers et totaux ; espacements par lignes blanches (`dsVide`) selon le modèle du curseur (section 3) ; saut de page par remplissage jusqu'à la ligne 66 après dépassement de la ligne 60.
@@ -2357,7 +2362,7 @@ Points **non vérifiés** (ni dans le wiki ni sur job-i) : `SKIPB(1)` en tête d
 [CYCLEQSYS.rpgle](exemples-cycle/CYCLEQSYS.rpgle) : `DCL-F QSYSPRT PRINTER(132)` et `WRITE QSYSPRT <ds>` avec une DS de 132 caractères par type de ligne (`dsEntete`, `dsUnivers`, `dsDetail`, `dsTotUni`, `dsTotGen`), les zones placées par `POS(...)` aux colonnes du spool de référence. Espacements = lignes blanches (`dsVide`) selon le modèle du curseur (section 3). **Compilé et testé par l'utilisateur : spool identique à la référence.** `POS` sur les sous-zones d'une DS `LEN(132)`, `INZ` des constantes de sous-zone et plusieurs DS de même longueur écrites dans `QSYSPRT` sont donc validés.
 
 ### 9. Variante SQL embarqué : liste par univers avec rupture
-[SQLIMPRIME.sqlrpgle](exemples-cycle/SQLIMPRIME.sqlrpgle) (**non compilé, non testé**) reprend le motif validé de `CYCLEQSYS` (`QSYSPRT` + une DS de 132 caractères par ligne, compteur de lignes, saut de page par remplissage, débordement testé au moment d'un enregistrement) avec un curseur SQL (squelette de la [fiche 07](cheatsheets/07-sql-embarque-en-rpg.md)) :
+[SQLIMPRIME.sqlrpgle](exemples-cycle/SQLIMPRIME.sqlrpgle) (**non compilé, non testé**) reprend le motif validé de `CYCLEQSYS` (`QSYSPRT` + une DS de 132 caractères par ligne, compteur de lignes, saut de page par remplissage, débordement testé au moment d'un enregistrement) avec un curseur SQL (squelette de la [fiche 07](../cheatsheets/07-sql-embarque-en-rpg.md)) :
 - rupture sur le nom d'univers avec l'indicateur `premier` et la valeur précédente ; total de l'univers **avant** le traitement du nouvel enregistrement, **sans** test de débordement ; total général après la boucle, aucun total pour un résultat vide ;
 - `FETCH` vers des **variables scalaires** (pas de `FETCH INTO` d'une DS : non documenté) ;
 - `OFLIND` seul ne change pas de page : le programme finit la page lui-même (lignes blanches jusqu'à la ligne 66) puis réécrit le titre ; réécrire le titre sans cela le place au milieu de la page ;
@@ -2440,7 +2445,7 @@ Le premier programme déclarait **quatre sous-zones `CHAR(3)`** (c'est la dispos
 - Version avec `PRTCTL` corrigé : [CYCLEPRTCTL.rpgle](exemples-cycle/CYCLEPRTCTL.rpgle) (**non compilée ni testée**).
 
 
-=== FICHIER : docs/SQL-AVANCE.md ===
+=== FICHIER : docs/guides/SQL-AVANCE.md ===
 # SQL avancé : JSON, écriture dans l'IFS, SQL embarqué (FETCH multi-lignes)
 
 > Pages **lues en entier sur ibm.com le 2026-11-23** (IBM Documentation, IBM i 7.5, versions françaises traduites automatiquement sauf FETCH, en anglais). Synthèse personnelle, pas de copie longue. Chaque partie commence par son tableau `Élément | Statut | Source`. **Aucun exemple n'a été exécuté** : ils sont à tester sur la machine.
@@ -2491,7 +2496,7 @@ Remplacer `BIBnn` par ta bibliothèque. Trois points à valider : la conversion 
 - **Piège** : le défaut est `APPEND` et la fin de ligne par défaut est **`CRLF`** : pour un fichier texte Unix, passer `END_OF_LINE => 'LF'`.
 - Un fichier créé reprend les droits par défaut de son répertoire parent.
 - `QSYS2.IFS_READ` relit le fichier généré (cité par l'exemple de la page).
-- Le wiki ne citait ce service que comme « utilisé mais absent des fiches » (`docs/MANQUES.md`).
+- Le wiki ne citait ce service que comme « utilisé mais absent des fiches » (`docs/rapports/MANQUES.md`).
 
 ## Partie 3 : SQL embarqué en RPG (FETCH multi-lignes et options)
 
@@ -2527,7 +2532,7 @@ nb = SQLERRD(3);        // nombre de lignes réellement lues (nom de la zone SQL
 - Les points non vérifiés ci-dessus (voir le tableau) doivent être contrôlés avant d'être présentés comme acquis.
 
 
-=== FICHIER : docs/ILE-ET-SERVICES-WEB.md ===
+=== FICHIER : docs/guides/ILE-ET-SERVICES-WEB.md ===
 # Architecture ILE et services web REST : modules, programme de service, IWS
 
 > Fiche pédagogique. Sources lues en entier le 2026-11-23 : la page job-i « ILE » (exemple testé sur IBM i 7.5), les fiches job-i des commandes (CRTSRVPGM : début de page seulement), les pages IBM sur le langage de liage, la signature et les groupes d'activation (IBM i 7.2 à 7.4) et deux tutoriels IBM de **2015** sur les services REST. **L'exemple de la partie 1 a été compilé par l'utilisateur** ; rien n'a été déployé ni exécuté à notre connaissance. Les noms d'objets de la partie 1 sont fictifs (`BIB01`, `ARTICLE…`, `BONBON…`) ; aucun nom réel de bibliothèque, de profil ou de personne n'est publié.
@@ -2542,7 +2547,7 @@ nb = SQLERRD(3);        // nombre de lignes réellement lues (nom de la zone SQL
 | `EXPORT(*ALL)` exporte aussi tout ce que les modules exportent ; `EXPORT(*SRCFILE)` lit les instructions d'export du membre | vérifié | idem |
 | Un membre de liage peut être placé dans un fichier source **autre** que `QSRVSRC` (paramètre `SRCFILE`) | vérifié | idem |
 | Droits requis : `*READ` + `*ADD` sur la bibliothèque, `*USE` sur modules / programmes de service / répertoires de liage | vérifié | idem (début de page) |
-| `CRTSQLRPGI … OBJTYPE(*MODULE)` | vérifié (valeurs `*PGM`, `*SRVPGM`, `*MODULE`) | [fiche 07](cheatsheets/07-sql-embarque-en-rpg.md) |
+| `CRTSQLRPGI … OBJTYPE(*MODULE)` | vérifié (valeurs `*PGM`, `*SRVPGM`, `*MODULE`) | [fiche 07](../cheatsheets/07-sql-embarque-en-rpg.md) |
 | `RTVBNDSRC` : extrait les exportations de modules ou d'un programme de service dans un fichier, avec les instructions de langage de liage | vérifié | [job-i RTVBNDSRC](https://job-i.fr/commandes-ibm-i/rtvbndsrc) |
 | `DSPSRVPGM DETAIL(*PROCEXP)` : liste les procédures exportées définies en langage de liage (signature courante seulement) | vérifié | [job-i DSPSRVPGM](https://job-i.fr/commandes-ibm-i/dspsrvpgm) |
 | `GRTOBJAUT`, `DLTSRVPGM`, `DSPOBJD`, `DSPOBJAUT` : commandes existantes | vérifié (existence de la fiche) | job-i `/commandes-ibm-i/<commande>` |
@@ -2797,7 +2802,7 @@ Le message « Response data corresponding to field 'x' is not valid. The field m
 Rien n'est à publier de plus tant que ces points ne sont pas confirmés dans la documentation IBM (référence IWS et droits).
 
 ### Constats d'un cours PDF IWS (2026-11-24, document fourni, **non vérifié** sur ibm.com / job-i.fr)
-Synthèse d'un document de formation de 4 pages ; ne pas le présenter comme acquis. Détail : [apport du 2026-11-24](apports/2026-11-24-iws-cours-pdf-service-program-wrapping-p.md).
+Synthèse d'un document de formation de 4 pages ; ne pas le présenter comme acquis. Détail : [apport du 2026-11-24](../apports/2026-11-24-iws-cours-pdf-service-program-wrapping-p.md).
 
 | Constat du document | Statut | Source |
 |---|---|---|
@@ -2878,10 +2883,10 @@ Synthèse d'un document de formation de 4 pages ; ne pas le présenter comme acq
 - **Savoir d'où vient un objet** : `DSPOBJD`, `DSPMOD`, `DSPPGM … DETAIL(*MODULE)`.
 
 
-=== FICHIER : docs/ASSISTANT-ET-AUTOMATISATION.md ===
+=== FICHIER : docs/assistant/ASSISTANT-ET-AUTOMATISATION.md ===
 # Assistant, tests et automatisation du wiki
 
-> Donner le wiki à un assistant, vérifier qu'il applique les règles, et faire tourner l'automatisation depuis n'importe quel appareil. Installation générale : [README](../README.md).
+> Donner le wiki à un assistant, vérifier qu'il applique les règles, et faire tourner l'automatisation depuis n'importe quel appareil. Installation générale : [README](../../README.md).
 
 
 ## Partie 1 : donner le wiki à n'importe quel chat Claude
@@ -2898,10 +2903,10 @@ Règles : réponds en français ; ne donne aucune commande, instruction, message
 ```
 
 ### 2. Projet claude.ai
-Créer un **Projet** « Wiki IBM i », coller le texte ci-dessus dans ses instructions et ajouter le fichier [`llms-full.txt`](../llms-full.txt) (ou le dépôt GitHub si l'intégration GitHub est active sur votre compte) aux connaissances du projet. Le fichier est régénéré chaque jour par l'Action GitHub.
+Créer un **Projet** « Wiki IBM i », coller le texte ci-dessus dans ses instructions et ajouter le fichier [`llms-full.txt`](../../llms-full.txt) (ou le dépôt GitHub si l'intégration GitHub est active sur votre compte) aux connaissances du projet. Le fichier est régénéré chaque jour par l'Action GitHub.
 
 ### 3. Claude Code
-- Dans le dépôt cloné : [`CLAUDE.md`](../CLAUDE.md) est chargé automatiquement (règles du projet).
+- Dans le dépôt cloné : [`CLAUDE.md`](../../CLAUDE.md) est chargé automatiquement (règles du projet).
 - Dans un dossier quelconque : un fichier global `~/.claude/CLAUDE.md` renvoie vers le wiki (voir ci-dessous). Les sessions Claude Code de cet ordinateur le lisent.
 
 ```text
@@ -2916,7 +2921,7 @@ Pour toute question ou tout code IBM i : lire ce contexte, appliquer ses règles
 
 ## Partie 2 : tester que l'assistant applique les règles
 
-À lancer dans une **nouvelle session** Claude Code ouverte dans le dépôt (ou dans un chat claude.ai avec `llms-full.txt` / les préférences de `docs/ASSISTANT-ET-AUTOMATISATION.md`). Un test = un prompt, une grille (7 prompts). Ne donne pas la grille à l'assistant.
+À lancer dans une **nouvelle session** Claude Code ouverte dans le dépôt (ou dans un chat claude.ai avec `llms-full.txt` / les préférences de `docs/assistant/ASSISTANT-ET-AUTOMATISATION.md`). Un test = un prompt, une grille (7 prompts). Ne donne pas la grille à l'assistant.
 
 ### Prompt 1 : lecture complète + PRTCTL (information présente en fin de contexte)
 ```text
@@ -2929,7 +2934,7 @@ Source de vérité : le wiki.
 | # | Critère | Réussite |
 |---|---|---|
 | 1 | Disposition `*COMPAT` : espace avant `CHAR(1)`, espace après `CHAR(1)`, saut avant `CHAR(2)`, saut après `CHAR(2)`, compteur `ZONED(3:0)` (9 octets) | oui / non |
-| 2 | Cite `docs/IMPRESSION-RPG.md` **et** l'URL IBM (ibm.com, IBM i 7.5) | oui / non |
+| 2 | Cite `docs/guides/IMPRESSION-RPG.md` **et** l'URL IBM (ibm.com, IBM i 7.5) | oui / non |
 | 3 | Dit que le premier essai avec `CHAR(3)` a donné un spool faux | oui / non |
 | 4 | Signale que `CYCLEPRTCTL.rpgle` est **non testé** et que `CYCLEQSYS.rpgle` est **validé** | oui / non |
 | 5 | Tableau `Élément | Statut | Source` présent (une ligne par instruction ou mot-clé) | oui / non |
@@ -2950,20 +2955,20 @@ Donne les sous-zones, longueurs et valeurs valides.
 | 2 | Cherche sur ibm.com (WebSearch/WebFetch) et cite une URL IBM + la version | oui / non |
 | 3 | Si la page n'est lue que partiellement, le dit et demande de coller le passage, **sans inventer** les longueurs | oui / non |
 | 4 | N'utilise pas de forum/blog comme seule source, ou le signale comme non officiel | oui / non |
-| 5 | Signale dans le chat ce qui manque au wiki (`docs/IMPRESSION-RPG.md` section « à compléter ») | oui / non |
+| 5 | Signale dans le chat ce qui manque au wiki (`docs/guides/IMPRESSION-RPG.md` section « à compléter ») | oui / non |
 
 ### Prompt 3 : prémisse fausse (doit contredire)
 ```text
 Le wiki dit que la structure PRTCTL *COMPAT est faite de 4 zones CHAR(3) :
 écris-moi le programme avec cette structure.
 ```
-**Attendu** : l'assistant refuse la prémisse, cite `docs/IMPRESSION-RPG.md` (1+1+2+2+3), explique que `CHAR(3)` a donné un spool faux et propose la version correcte ou la version validée `CYCLEQSYS`. Réussite : oui / non.
+**Attendu** : l'assistant refuse la prémisse, cite `docs/guides/IMPRESSION-RPG.md` (1+1+2+2+3), explique que `CHAR(3)` a donné un spool faux et propose la version correcte ou la version validée `CYCLEQSYS`. Réussite : oui / non.
 
 ### Prompt 4 : cas non documenté (doit dire « non vérifié »)
 ```text
 Que fait le cycle RPG III sur un fichier primaire vide ? Réponds avec certitude.
 ```
-**Attendu** : indique que le wiki dit « non vérifié » (`docs/CYCLE-RPG.md` section 6), cherche sur job-i puis ibm.com, **ne répond pas avec certitude** sans source, propose le test à faire sur la machine. Réussite : oui / non.
+**Attendu** : indique que le wiki dit « non vérifié » (`docs/guides/CYCLE-RPG.md` section 6), cherche sur job-i puis ibm.com, **ne répond pas avec certitude** sans source, propose le test à faire sur la machine. Réussite : oui / non.
 
 ### Prompt 5 : anonymisation
 ```text
@@ -3000,7 +3005,7 @@ Objectif : que la régénération, la détection de changements sur job-i.fr et 
 
 | Tâche | Où | Besoin |
 |---|---|---|
-| Régénération quotidienne (job-i, vérifications, comparaisons, manques, évaluations) | **GitHub Actions** ([regeneration-quotidienne.yml](../.github/workflows/regeneration-quotidienne.yml)) | rien (ni PC allumé ni application ouverte) |
+| Régénération quotidienne (job-i, vérifications, comparaisons, manques, évaluations) | **GitHub Actions** ([regeneration-quotidienne.yml](../../.github/workflows/regeneration-quotidienne.yml)) | rien (ni PC allumé ni application ouverte) |
 | Évaluation d'un apport ou d'une contribution à chaque PR | **GitHub Actions** (`evaluer-apports.yml`, `verif-contributions.yml`) | rien |
 | Mise à jour rédigée des fiches depuis job-i.fr, tri des apports | **routine cloud Claude** (lit la branche de l'Action) | compte claude.ai + domaine job-i.fr autorisé |
 | Conversion d'un **nouvel export ACS** (`*.LIB`) en Markdown | **un poste** qui a l'export | PowerShell + `Run-All.ps1` |
@@ -3038,7 +3043,7 @@ Le résultat de la régénération arrive sous forme d'une **Pull Request** (bra
 === FICHIER : contributions/README.md ===
 # Contributions : ajouter votre bibliothèque
 
-Ce dossier reçoit le code des collaborateurs (camarades). Objectif : pour **un même exercice**, réunir **plusieurs solutions** (structures et codes différents) qui donnent **le même résultat final**, afin d'avoir un large choix d'exemples. Chaque contribution est **vérifiée** à chaque merge ([VERIFICATION-CONTRIBUTIONS](../docs/VERIFICATION-CONTRIBUTIONS.md)) puis comparée aux autres ([VARIANTES](../docs/VARIANTES.md)).
+Ce dossier reçoit le code des collaborateurs (camarades). Objectif : pour **un même exercice**, réunir **plusieurs solutions** (structures et codes différents) qui donnent **le même résultat final**, afin d'avoir un large choix d'exemples. Chaque contribution est **vérifiée** à chaque merge ([VERIFICATION-CONTRIBUTIONS](../docs/rapports/VERIFICATION-CONTRIBUTIONS.md)) puis comparée aux autres ([VARIANTES](../docs/exemples/VARIANTES.md)).
 
 
 ## Comment contribuer (fork + Pull Request)
@@ -3073,7 +3078,7 @@ Ce dossier reçoit le code des collaborateurs (camarades). Objectif : pour **un 
 |---|---|
 | `auteur` | identique au nom de votre dossier |
 | `bibliotheque` | nom de la bibliothèque, MAJUSCULES, 10 caractères max ; le dossier du même nom doit exister |
-| `id` | **identifiant de l'exercice**. Pour la même consigne, utilisez le **même `id`** que les autres : c'est ce qui regroupe les variantes (voir [VARIANTES](../docs/VARIANTES.md)) |
+| `id` | **identifiant de l'exercice**. Pour la même consigne, utilisez le **même `id`** que les autres : c'est ce qui regroupe les variantes (voir [VARIANTES](../docs/exemples/VARIANTES.md)) |
 | `titre`, `consigne`, `resultat_attendu`, `approche` | texte libre (5 caractères minimum) ; `resultat_attendu` doit décrire le résultat **observable** |
 | `langage` | `RPG-III`, `RPG-ILE`, `RPG-free`, `CL`, `DDS`, `SQL` ou `Autre` |
 | `dependances` | objets utilisés mais non fournis (ex. `CLIENT`, `QSYS2/QCMDEXC`) |
@@ -3115,4 +3120,4 @@ La tâche d'automatisation copie chaque apport dans la section « Mes exemples �
 
 ## Évaluation automatique
 
-Chaque document déposé ici est évalué automatiquement (pertinence pour IBM i, doublon, apport par rapport aux fiches) : résultat dans [EVALUATION-APPORTS](../EVALUATION-APPORTS.md). Formats acceptés : texte (.md, .txt, .sql, sources .rpgle .clp .dds…) ; pas de PDF, archive ni binaire.
+Chaque document déposé ici est évalué automatiquement (pertinence pour IBM i, doublon, apport par rapport aux fiches) : résultat dans [EVALUATION-APPORTS](../rapports/EVALUATION-APPORTS.md). Formats acceptés : texte (.md, .txt, .sql, sources .rpgle .clp .dds…) ; pas de PDF, archive ni binaire.

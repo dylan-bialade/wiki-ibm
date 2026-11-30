@@ -27,36 +27,36 @@
 - [Emploi et formation](docs/cheatsheets/05-emploi-et-formation.md)
 
 ## Code reel
-- [Index des sources](docs/INDEX-SOURCES.md): un lien par membre, groupes par type
-- [sources.csv](docs/sources.csv): Type,Lib,File,Member,Lines,Width,Path
+- [Index des sources](docs/exemples/INDEX-SOURCES.md): un lien par membre, groupes par type
+- [sources.csv](docs/exemples/sources.csv): Type,Lib,File,Member,Lines,Width,Path
 - sources/<TYPE>/<LIB>/<MEMBRE>.md: TYPE parmi RPG/RPG-ILE, RPG/RPG-III-400, RPG/Copy, CL/CL-procedural, CL/CL-ILE, DDS, Menus, Autres
 - architecture/<LIB>.md: contenu et repartition d'une bibliotheque
 
 ## Controle et apports
-- [Verification job-i](docs/VERIFICATION-JOB-I.md): commandes/instructions du code reconnues sur job-i.fr
+- [Verification job-i](docs/rapports/VERIFICATION-JOB-I.md): commandes/instructions du code reconnues sur job-i.fr
 - [Apports](docs/apports/README.md): notes de l'utilisateur, integrees dans "Mes exemples"
-- [Variantes](docs/VARIANTES.md): meme exercice, plusieurs solutions de collaborateurs (structure et code compares)
-- [Comparaison des bibliotheques](docs/COMPARAISON-BIBLIOTHEQUES.md): meme membre dans plusieurs bibliotheques, versions identiques ou differentes
-- [Exemples du cycle RPG](docs/CYCLE-GAP-EXEMPLES.md): sources avec fichier primaire (IP), L1-L9, 1P, OF
-- [Cours du cycle RPG III](docs/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples): 7 étapes, ruptures L1-L9, spécification O, rapprochement MR, exemples non compilés
-- [Impression full free](docs/IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience): réécrire un état à cycle, mesures de spool, piège PRTCTL, code CYCLETOTO.rpgle
-- [Cycle vers full free](docs/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance): correspondance L1, LR, 1P, OF, PAGE, spec O vers full free, avec statut validé / proposé / non vérifié
-- [PRTCTL](docs/IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression): documenté ou non, constat de terrain
-- [SQL avance](docs/SQL-AVANCE.md): JSON_OBJECT, JSON_ARRAYAGG, QSYS2.IFS_WRITE_UTF8, FETCH multi-lignes (verifie sur ibm.com 7.5)
-- [ILE et services web](docs/ILE-ET-SERVICES-WEB.md): modules NOMAIN, programme de service, source de liage, IWS REST (tutoriels 2015), droits
-- [Test de l'assistant](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles): prompts de contrôle et grille de réussite
+- [Variantes](docs/exemples/VARIANTES.md): meme exercice, plusieurs solutions de collaborateurs (structure et code compares)
+- [Comparaison des bibliotheques](docs/exemples/COMPARAISON-BIBLIOTHEQUES.md): meme membre dans plusieurs bibliotheques, versions identiques ou differentes
+- [Exemples du cycle RPG](docs/exemples/CYCLE-GAP-EXEMPLES.md): sources avec fichier primaire (IP), L1-L9, 1P, OF
+- [Cours du cycle RPG III](docs/guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples): 7 étapes, ruptures L1-L9, spécification O, rapprochement MR, exemples non compilés
+- [Impression full free](docs/guides/IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience): réécrire un état à cycle, mesures de spool, piège PRTCTL, code CYCLETOTO.rpgle
+- [Cycle vers full free](docs/guides/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance): correspondance L1, LR, 1P, OF, PAGE, spec O vers full free, avec statut validé / proposé / non vérifié
+- [PRTCTL](docs/guides/IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression): documenté ou non, constat de terrain
+- [SQL avance](docs/guides/SQL-AVANCE.md): JSON_OBJECT, JSON_ARRAYAGG, QSYS2.IFS_WRITE_UTF8, FETCH multi-lignes (verifie sur ibm.com 7.5)
+- [ILE et services web](docs/guides/ILE-ET-SERVICES-WEB.md): modules NOMAIN, programme de service, source de liage, IWS REST (tutoriels 2015), droits
+- [Test de l'assistant](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles): prompts de contrôle et grille de réussite
 - [Fiche 07](docs/cheatsheets/07-sql-embarque-en-rpg.md): SQL embarque en RPG, CRTSQLRPGI, RUNSQL, RUNSQLSTM
 - [Fiche 08](docs/cheatsheets/08-impression-et-printer-ibm-i.md): impression, fichier imprimante, spool, OUTQ, CRTPRTF, OVRPRTF, CPYSPLF
 - [Fiche 06](docs/cheatsheets/06-cycle-rpg-et-sous-routines.md): cycle RPG (GAP) et sous-routines
 - [Enonces de TP et d'examens](docs/enonces/README.md): resumes anonymises, solutions presentes ou absentes du depot
 - [Analyse des enonces](docs/enonces/ANALYSE-ENONCES.md): notions requises, absentes des fiches, exercices sans solution
-- [Contexte complet en un fichier](llms-full.txt): regles, fiches, enonces, manques (a donner a un assistant) ; [mode d'emploi](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude)
-- [Portabilite](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil): automatisation sans dependre d'un appareil (GitHub Actions, PowerShell 7, variables WIKI_EXPORT_DIR / WIKI_ALIAS_FILE)
-- [Manques](docs/MANQUES.md): termes utilises dans le code mais absents des fiches
-- [Evaluation des apports](docs/EVALUATION-APPORTS.md): verdict automatique (pertinent ou non) sur les documents ajoutes
+- [Contexte complet en un fichier](llms-full.txt): regles, fiches, enonces, manques (a donner a un assistant) ; [mode d'emploi](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude)
+- [Portabilite](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil): automatisation sans dependre d'un appareil (GitHub Actions, PowerShell 7, variables WIKI_EXPORT_DIR / WIKI_ALIAS_FILE)
+- [Manques](docs/rapports/MANQUES.md): termes utilises dans le code mais absents des fiches
+- [Evaluation des apports](docs/rapports/EVALUATION-APPORTS.md): verdict automatique (pertinent ou non) sur les documents ajoutes
 - [Contributions](contributions/README.md): comment un collaborateur ajoute sa bibliotheque
-- [Verification des contributions](docs/VERIFICATION-CONTRIBUTIONS.md): fichiers declares = fichiers reels
+- [Verification des contributions](docs/rapports/VERIFICATION-CONTRIBUTIONS.md): fichiers declares = fichiers reels
 
 ## Regles
-- Ne pas editer sources/, architecture/, docs/INDEX-SOURCES.md (regeneres chaque jour).
+- Ne pas editer sources/, architecture/, docs/exemples/INDEX-SOURCES.md (regeneres chaque jour).
 - Blocs AUTO des fiches regeneres chaque mois ; la section "Mes exemples" est preservee.

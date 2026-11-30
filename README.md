@@ -38,16 +38,16 @@ git clone https://github.com/dylan-bialade/wiki-ibm.git
 cd wiki-ibm
 ```
 - **Claude Code** : ouvrir un terminal dans ce dossier et lancer `claude`. Le fichier [CLAUDE.md](CLAUDE.md) est chargé automatiquement : règles de lecture, de vérification (wiki, job-i.fr, puis ibm.com), tableau « Élément | Statut | Source », remontée automatique des manques.
-- **Claude Code dans un autre projet** (pour avoir le wiki partout) : copier dans `~/.claude/CLAUDE.md` (`%USERPROFILE%\.claude\CLAUDE.md` sous Windows) les lignes de [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude), section 3.
-- **claude.ai** (tous les chats) : coller le texte de la section 1 de [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude) dans les préférences, ou créer un projet et lui donner [llms-full.txt](llms-full.txt) (URL brute : `https://raw.githubusercontent.com/dylan-bialade/wiki-ibm/main/llms-full.txt`, plus de 100 Ko : l'assistant doit le lire en entier).
+- **Claude Code dans un autre projet** (pour avoir le wiki partout) : copier dans `~/.claude/CLAUDE.md` (`%USERPROFILE%\.claude\CLAUDE.md` sous Windows) les lignes de [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude), section 3.
+- **claude.ai** (tous les chats) : coller le texte de la section 1 de [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude) dans les préférences, ou créer un projet et lui donner [llms-full.txt](llms-full.txt) (URL brute : `https://raw.githubusercontent.com/dylan-bialade/wiki-ibm/main/llms-full.txt`, plus de 100 Ko : l'assistant doit le lire en entier).
 
 ### 3. Utiliser
 - **Poser une question ou faire écrire du code** : l'assistant cherche dans le wiki, vérifie sur job-i.fr, puis sur ibm.com (documentation officielle) si job-i n'a pas l'information, cite ses sources, ne dit jamais « ça compile » sans votre confirmation, et signale ce qui manque.
 - **Vérifier du code** : `pwsh scripts/Verify-Code.ps1 -Path mon.rpgle` (commandes CL et instructions RPG reconnues par job-i).
 - **Régénérer les pages calculées** : `pwsh scripts/Run-All.ps1 -SansConversion` (sous Windows 5.1 : `powershell -File scripts\Run-All.ps1 -SansConversion`).
-- **Remonter une information au wiki** : automatique (l'assistant lance `scripts/Report-ToWiki.ps1`), ou à la main : déposer un fichier dans [docs/apports/](docs/apports/README.md), ou ouvrir une Issue « Apport au wiki ». Chaque apport est évalué automatiquement ([EVALUATION-APPORTS](docs/EVALUATION-APPORTS.md)).
+- **Remonter une information au wiki** : automatique (l'assistant lance `scripts/Report-ToWiki.ps1`), ou à la main : déposer un fichier dans [docs/apports/](docs/apports/README.md), ou ouvrir une Issue « Apport au wiki ». Chaque apport est évalué automatiquement ([EVALUATION-APPORTS](docs/rapports/EVALUATION-APPORTS.md)).
 - **Contribuer vos exemples de bibliothèque** : [contributions/README.md](contributions/README.md) (fork + Pull Request).
-- **Vérifier que l'assistant applique bien les règles** : jouer les prompts de [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles) (5 prompts + grille).
+- **Vérifier que l'assistant applique bien les règles** : jouer les prompts de [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles) (5 prompts + grille).
 
 ### 4. Variables d'environnement (facultatives)
 
@@ -60,7 +60,7 @@ cd wiki-ibm
 ### 5. Automatisation (propriétaire du dépôt, une fois)
 1. GitHub > **Settings > Actions > General** : cocher « Allow GitHub Actions to create and approve pull requests » (régénération quotidienne et Pull Requests automatiques).
 2. Routine cloud Claude (facultative) : dans claude.ai > Code > Environnements, autoriser le réseau vers **`job-i.fr`** et **`ibm.com`** pour que la routine relise les pages sources.
-3. Détails, essais et limites : [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil).
+3. Détails, essais et limites : [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil).
 
 ### 6. Règles à respecter (résumé de [CLAUDE.md](CLAUDE.md))
 - **Anonymat** : bibliothèques `BIBnn` uniquement ; aucun nom réel de personne, d'organisme ou de machine dans le dépôt public.
@@ -90,44 +90,46 @@ cd wiki-ibm
 | RPG III / RPG IV / full free, PR-PI, sous-fichiers, DTAARA, API | [docs/cheatsheets/03-rpg-par-version.md](docs/cheatsheets/03-rpg-par-version.md) |
 | PF, LF, services SQL, recettes SQL, Node.js | [docs/cheatsheets/04-db2-for-i-et-sql.md](docs/cheatsheets/04-db2-for-i-et-sql.md) |
 | Emploi, formation, structure de job-i.fr | [docs/cheatsheets/05-emploi-et-formation.md](docs/cheatsheets/05-emploi-et-formation.md) |
-| Un exemple de code réel (mon code) | [docs/INDEX-SOURCES.md](docs/INDEX-SOURCES.md) → `sources/` |
-| Liste machine-lisible des sources (CSV) | [docs/sources.csv](docs/sources.csv) |
+| Un exemple de code réel (mon code) | [docs/exemples/INDEX-SOURCES.md](docs/exemples/INDEX-SOURCES.md) → `sources/` |
+| Liste machine-lisible des sources (CSV) | [docs/exemples/sources.csv](docs/exemples/sources.csv) |
 | Structure d'une bibliothèque (types, objets de données) | `architecture/<BIBLIOTHEQUE>.md` |
-| Si une commande/instruction du code existe sur job-i.fr | [docs/VERIFICATION-JOB-I.md](docs/VERIFICATION-JOB-I.md) |
+| Si une commande/instruction du code existe sur job-i.fr | [docs/rapports/VERIFICATION-JOB-I.md](docs/rapports/VERIFICATION-JOB-I.md) |
 | Ajouter mes propres notes/exemples | [docs/apports/README.md](docs/apports/README.md) |
 | Énoncés de TP et d'examens résumés (anonymisés) | [docs/enonces/README.md](docs/enonces/README.md) |
-| Ce qui manque dans les fiches (utilisé dans le code, absent des fiches) | [docs/MANQUES.md](docs/MANQUES.md) |
-| Verdict automatique sur un document ajouté (pertinent ou non) | [docs/EVALUATION-APPORTS.md](docs/EVALUATION-APPORTS.md) |
-| Plusieurs solutions pour un même exercice | [docs/VARIANTES.md](docs/VARIANTES.md) (collaborateurs), [docs/COMPARAISON-BIBLIOTHEQUES.md](docs/COMPARAISON-BIBLIOTHEQUES.md) (bibliothèques du cours) |
+| Ce qui manque dans les fiches (utilisé dans le code, absent des fiches) | [docs/rapports/MANQUES.md](docs/rapports/MANQUES.md) |
+| Verdict automatique sur un document ajouté (pertinent ou non) | [docs/rapports/EVALUATION-APPORTS.md](docs/rapports/EVALUATION-APPORTS.md) |
+| Plusieurs solutions pour un même exercice | [docs/exemples/VARIANTES.md](docs/exemples/VARIANTES.md) (collaborateurs), [docs/exemples/COMPARAISON-BIBLIOTHEQUES.md](docs/exemples/COMPARAISON-BIBLIOTHEQUES.md) (bibliothèques du cours) |
 | SQL embarqué en RPG (curseur, SQLCODE, RUNSQL) | [fiche 07](docs/cheatsheets/07-sql-embarque-en-rpg.md) |
 | Impression, fichier imprimante, spool, OUTQ | [fiche 08](docs/cheatsheets/08-impression-et-printer-ibm-i.md) |
 | Cycle RPG (cours) ou sous-routines | [fiche 06](docs/cheatsheets/06-cycle-rpg-et-sous-routines.md) |
-| Exemples du cycle RPG (fichier primaire, L1-L9, 1P, OF) | [docs/CYCLE-GAP-EXEMPLES.md](docs/CYCLE-GAP-EXEMPLES.md) |
-| Cours du cycle RPG III (7 étapes, ruptures, spéc. O, rapprochement) + exemples | [docs/CYCLE-RPG.md](docs/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples) |
-| Réécrire un état à cycle en full free (retour d'expérience, spool) | [docs/IMPRESSION-RPG.md](docs/IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience) |
-| SQL avancé : JSON, IFS_WRITE_UTF8, FETCH multi-lignes | [docs/SQL-AVANCE.md](docs/SQL-AVANCE.md) |
-| Architecture ILE (modules, programme de service) et services REST IWS | [docs/ILE-ET-SERVICES-WEB.md](docs/ILE-ET-SERVICES-WEB.md) |
-| Cycle RPG III -> full free : table de correspondance | [docs/CYCLE-RPG.md](docs/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance) |
-| PRTCTL (contrôle d'impression RPG) : ce qui est documenté ou non | [docs/IMPRESSION-RPG.md](docs/IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression) |
-| Tester que l'assistant applique les règles du wiki (prompts + grille) | [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles) |
+| Exemples du cycle RPG (fichier primaire, L1-L9, 1P, OF) | [docs/exemples/CYCLE-GAP-EXEMPLES.md](docs/exemples/CYCLE-GAP-EXEMPLES.md) |
+| Cours du cycle RPG III (7 étapes, ruptures, spéc. O, rapprochement) + exemples | [docs/guides/CYCLE-RPG.md](docs/guides/CYCLE-RPG.md#partie-1--cours-du-cycle-rpg-iii-et-exemples) |
+| Réécrire un état à cycle en full free (retour d'expérience, spool) | [docs/guides/IMPRESSION-RPG.md](docs/guides/IMPRESSION-RPG.md#partie-1--réécrire-un-état-à-cycle-en-full-free-retour-dexpérience) |
+| SQL avancé : JSON, IFS_WRITE_UTF8, FETCH multi-lignes | [docs/guides/SQL-AVANCE.md](docs/guides/SQL-AVANCE.md) |
+| Architecture ILE (modules, programme de service) et services REST IWS | [docs/guides/ILE-ET-SERVICES-WEB.md](docs/guides/ILE-ET-SERVICES-WEB.md) |
+| Cycle RPG III -> full free : table de correspondance | [docs/guides/CYCLE-RPG.md](docs/guides/CYCLE-RPG.md#partie-2--du-cycle-rpg-iii-au-full-free-table-de-correspondance) |
+| PRTCTL (contrôle d'impression RPG) : ce qui est documenté ou non | [docs/guides/IMPRESSION-RPG.md](docs/guides/IMPRESSION-RPG.md#partie-2--prtctl-contrôle-dynamique-dimpression) |
+| Tester que l'assistant applique les règles du wiki (prompts + grille) | [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-2--tester-que-lassistant-applique-les-règles) |
 | Ajouter ma bibliothèque (collaborateur) | [contributions/README.md](contributions/README.md) |
-| Règles de lecture, de vérification et de mise à jour (prompt système) | [docs/PROMPT-SYSTEME.md](docs/PROMPT-SYSTEME.md) (chargé via [CLAUDE.md](CLAUDE.md)) |
-| Ce qui a changé sur job-i.fr depuis la dernière vérification | [docs/JOBI-CHANGES.md](docs/JOBI-CHANGES.md) (présent seulement s'il y a des changements) |
-| Donner le wiki à n'importe quel chat Claude (texte à coller, projet, fichier unique) | [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude), [llms-full.txt](llms-full.txt) |
-| Faire tourner le wiki depuis n'importe quel appareil (Actions, routine cloud, PowerShell 7) | [docs/ASSISTANT-ET-AUTOMATISATION.md](docs/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil) |
+| Règles de lecture, de vérification et de mise à jour (prompt système) | [docs/assistant/PROMPT-SYSTEME.md](docs/assistant/PROMPT-SYSTEME.md) (chargé via [CLAUDE.md](CLAUDE.md)) |
+| Ce qui a changé sur job-i.fr depuis la dernière vérification | [docs/rapports/JOBI-CHANGES.md](docs/rapports/JOBI-CHANGES.md) (présent seulement s'il y a des changements) |
+| Donner le wiki à n'importe quel chat Claude (texte à coller, projet, fichier unique) | [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-1--donner-le-wiki-à-nimporte-quel-chat-claude), [llms-full.txt](llms-full.txt) |
+| Faire tourner le wiki depuis n'importe quel appareil (Actions, routine cloud, PowerShell 7) | [docs/assistant/ASSISTANT-ET-AUTOMATISATION.md](docs/assistant/ASSISTANT-ET-AUTOMATISATION.md#partie-3--faire-tourner-le-wiki-depuis-nimporte-quel-appareil) |
 
 ## Arborescence
 
 ```
 README.md                    ← ce fichier (point d'entrée)
 llms.txt                     ← même carte, format minimal pour agents
-docs/
-  cheatsheets/01..05-*.md    ← fiches mémo (source : https://job-i.fr/)
-  INDEX-SOURCES.md           ← index de toutes les sources converties
-  sources.csv                ← Type;Lib;File;Member;Lines;Width;Path
-  VERIFICATION-JOB-I.md      ← code vs référence job-i.fr
+docs/                        ← documentation (voir docs/README.md ; sommaire : docs/SOMMAIRE.md)
+  formation/                 ← cours en 14 parties
+  cheatsheets/01..08-*.md    ← fiches mémo (source : https://job-i.fr/)
+  guides/                    ← guides par sujet (cycle RPG, impression, SQL avancé, ILE) et exemples-cycle/
+  enonces/                   ← énoncés de TP et d'examens résumés
   apports/                   ← notes de l'utilisateur à intégrer
-  variantes/                 ← un exercice = une page comparant les solutions (généré)
+  exemples/                  ← généré : INDEX-SOURCES.md, sources.csv, comparaisons/, VARIANTES.md, variantes/
+  rapports/                  ← généré : manques, vérifications, évaluations, changements job-i
+  assistant/                 ← prompt système, tests et automatisation
 contributions/               ← bibliothèques des collaborateurs (PR) : <pseudo>/contribution.json + <BIB>/…
 architecture/<LIB>.md        ← une page par bibliothèque (BIB01 … BIB23, noms anonymisés)
 sources/<TYPE>/<LIB>/<MEMBRE>.md   ← code converti, un fichier par membre
@@ -175,7 +177,7 @@ modifie: 2026-11-16
 
 ## Conventions
 - Noms IBM i en MAJUSCULES (`CRTPF`, `QRPGLESRC`). Bibliothèques : noms **anonymisés** `BIBnn` (la correspondance avec les noms réels reste privée, hors dépôt).
-- Ne pas modifier les fichiers de `sources/`, `architecture/` et `docs/INDEX-SOURCES.md` à la main : ils sont régénérés. Les modifications durables vont dans `docs/apports/` ou dans « Mes exemples ».
+- Ne pas modifier les fichiers de `sources/`, `architecture/` et `docs/exemples/INDEX-SOURCES.md` à la main : ils sont régénérés. Les modifications durables vont dans `docs/apports/` ou dans « Mes exemples ».
 - Les ressources brutes (PDF, zips de cours, exports ACS) restent **hors dépôt** dans `Documents\cour et autre` ; elles ne sont jamais extraites ni exécutées par l'automatisation.
 
 ## Automatisation

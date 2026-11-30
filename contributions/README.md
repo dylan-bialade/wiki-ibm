@@ -1,6 +1,6 @@
 # Contributions : ajouter votre bibliothèque
 
-Ce dossier reçoit le code des collaborateurs (camarades). Objectif : pour **un même exercice**, réunir **plusieurs solutions** (structures et codes différents) qui donnent **le même résultat final**, afin d'avoir un large choix d'exemples. Chaque contribution est **vérifiée** à chaque merge ([VERIFICATION-CONTRIBUTIONS](../docs/VERIFICATION-CONTRIBUTIONS.md)) puis comparée aux autres ([VARIANTES](../docs/VARIANTES.md)).
+Ce dossier reçoit le code des collaborateurs (camarades). Objectif : pour **un même exercice**, réunir **plusieurs solutions** (structures et codes différents) qui donnent **le même résultat final**, afin d'avoir un large choix d'exemples. Chaque contribution est **vérifiée** à chaque merge ([VERIFICATION-CONTRIBUTIONS](../docs/rapports/VERIFICATION-CONTRIBUTIONS.md)) puis comparée aux autres ([VARIANTES](../docs/exemples/VARIANTES.md)).
 
 <!-- TOC:START -->
 **Sommaire** (retour : [sommaire general](../docs/SOMMAIRE.md))
@@ -43,7 +43,7 @@ Ce dossier reçoit le code des collaborateurs (camarades). Objectif : pour **un 
 |---|---|
 | `auteur` | identique au nom de votre dossier |
 | `bibliotheque` | nom de la bibliothèque, MAJUSCULES, 10 caractères max ; le dossier du même nom doit exister |
-| `id` | **identifiant de l'exercice**. Pour la même consigne, utilisez le **même `id`** que les autres : c'est ce qui regroupe les variantes (voir [VARIANTES](../docs/VARIANTES.md)) |
+| `id` | **identifiant de l'exercice**. Pour la même consigne, utilisez le **même `id`** que les autres : c'est ce qui regroupe les variantes (voir [VARIANTES](../docs/exemples/VARIANTES.md)) |
 | `titre`, `consigne`, `resultat_attendu`, `approche` | texte libre (5 caractères minimum) ; `resultat_attendu` doit décrire le résultat **observable** |
 | `langage` | `RPG-III`, `RPG-ILE`, `RPG-free`, `CL`, `DDS`, `SQL` ou `Autre` |
 | `dependances` | objets utilisés mais non fournis (ex. `CLIENT`, `QSYS2/QCMDEXC`) |
