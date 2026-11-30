@@ -1,6 +1,6 @@
 # Wiki IBM i : contexte complet pour un assistant
 
-Genere le 2026-11-30 23:37 a partir du depot https://github.com/dylan-bialade/wiki-ibm (public). Source de verite : le depot ; ce fichier n'en est qu'un extrait lisible d'un seul tenant.
+Genere le 2026-11-30 23:40 a partir du depot https://github.com/dylan-bialade/wiki-ibm (public). Source de verite : le depot ; ce fichier n'en est qu'un extrait lisible d'un seul tenant.
 Usage : donne ce fichier a l'assistant (instructions de projet, piece jointe, ou URL brute https://raw.githubusercontent.com/dylan-bialade/wiki-ibm/main/llms-full.txt). Les sources de code converties (sources/) et les index detailles ne sont PAS inclus : voir llms.txt et docs/exemples/INDEX-SOURCES.md dans le depot.
 
 ATTENTION : ce fichier fait environ 285 Ko. LIS-LE EN ENTIER (par morceaux si ta lecture est tronquee) ou cherche chaque mot-cle technique avant de repondre ; ne dis jamais que le wiki ne contient rien sans avoir cherche. Les derniers fichiers (cours du cycle, manques) comptent autant que les premiers.
@@ -813,6 +813,8 @@ Tout document déposé dans `docs/apports/` ou `contributions/` est évalué par
 - Ne modifie pas à la main `sources/`, `architecture/`, `docs/exemples/INDEX-SOURCES.md`, `docs/exemples/sources.csv` (régénérés par `scripts/Run-All.bat`), ni `docs/exemples/VARIANTES.md`, `docs/exemples/variantes/`, `docs/rapports/VERIFICATION-CONTRIBUTIONS.md` (générés ; seule la section `## Analyse` d'une page de variantes est conservée). Ne modifie pas le code d'un contributeur dans `contributions/<pseudo>/` : signale le problème.
 - N'exécute ni n'extrais zips ou `.exe` des ressources brutes ; ne publie pas de secret, d'identifiant ni de donnée personnelle ; ne reproduis pas de longs passages de job-i.fr ou d'IBM.
 - N'invente pas de commande CL, de message ou de fonction : vérifie sur job-i.fr.
+
+**Liens stables** : `liens.json` est utilisé par des outils extérieurs au wiki. Après tout déplacement ou renommage dans `docs/`, lance `scripts/Verify-Liens.ps1 -Corriger` et corrige les erreurs restantes. Ne renomme ni ne supprime jamais un identifiant (voir `docs/README.md`).
 
 ## 8. Remontée automatique au wiki (sans attendre qu'on te le demande)
 Dès que tu détectes, **pendant n'importe quelle tâche**, une information qui manque au wiki ou qui le contredit, remonte-la **toi-même**, puis dis-le dans le chat (« Remonté au wiki : <fichier> »).

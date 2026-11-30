@@ -13,6 +13,17 @@ Navigation détaillée par sujet : [sommaire général](SOMMAIRE.md).
 | [rapports/](rapports/MANQUES.md) | Manques, vérifications, évaluations | généré par les scripts |
 | [assistant/](assistant/PROMPT-SYSTEME.md) | Réglages et tests de l'assistant | à la main |
 
+## Liens stables pour les outils extérieurs
+
+Un outil extérieur au wiki ne doit pas écrire le chemin d'une page : il utilise un identifiant de
+[`liens.json`](../liens.json) (exemple : `formation-rpg3`), qui donne l'emplacement actuel.
+
+* **Déplacer une page** : lancer `scripts/Verify-Liens.ps1 -Corriger`, puis versionner `liens.json`.
+* **Renommer une page ou un titre visé par une ancre** : corriger `page` ou `ancre` à la main.
+* **Ne jamais renommer ni supprimer un identifiant** : les outils en dépendent. On peut en ajouter.
+* Le contrôle GitHub « Verifier les liens stables » échoue si un identifiant pointe dans le vide.
+  Il ne détecte pas la suppression d'un identifiant.
+
 ## Où ranger une nouvelle page
 
 * Un cours de la formation va dans `formation/`, une syntaxe courte dans `cheatsheets/`.
