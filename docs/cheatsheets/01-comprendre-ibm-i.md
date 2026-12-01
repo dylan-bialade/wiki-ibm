@@ -76,9 +76,10 @@
 
 ## Navigator for i  ([source](https://job-i.fr/navigator-for-i))
 - Interface web d'administration livrée avec IBM i (instance HTTP `*ADMIN`) : `http://<système>:2002/Navigator` (2003 en HTTPS une fois TLS configuré) ; connexion avec un profil IBM i.
-- Démarrer / arrêter : `STRTCPSVR SERVER(*HTTP) HTTPSVR(*ADMIN)` / `ENDTCPSVR SERVER(*HTTP) HTTPSVR(*ADMIN)` ; arrêter `*ADMIN` coupe aussi DCM (certificats).
-- Erreur de première connexion NAV_300068 (nom d'hôte complet introuvable) : pas de DNS ni d'entrée dans la table d'hôtes → `ADDTCPHTE` (IP + nom complet + nom court).
-- Chaque liste a un bouton SQL qui montre le service Db2 sous-jacent (ex. `QSYS2.ACTIVE_JOB_INFO`) ; 14 rubriques de menu, pas de rubrique Base de données. Rester en HTTP sur réseau ouvert expose profil et mot de passe.
+- Démarrer / arrêter : `STRTCPSVR SERVER(*HTTP) HTTPSVR(*ADMIN)` / `ENDTCPSVR SERVER(*HTTP) HTTPSVR(*ADMIN)` ; arrêter `*ADMIN` coupe aussi DCM (certificats, port 2006).
+- Ports : 2001 (redirection), 2002 (Navigator HTTP), 2003 (HTTPS), 2004 (ADMIN2), 2006 (DCM), 2008 (ADMIN4).
+- Erreurs : NAV_300068 (nom d'hôte complet introuvable) → `ADDTCPHTE` (IP + nom complet + nom court) ; NAV_209003 (ADMIN1 sur port non sécurisé) ; NAV_201001 (nœud non chiffré, à imposer par PTF future).
+- Session : délai 30 min par défaut (réglable de 5 à 720), 5 sessions simultanées par utilisateur (1 à 25) ; chaque liste a un bouton SQL (ex. `QSYS2.ACTIVE_JOB_INFO`) ; pas de rubrique Base de données (SQL → ACS ou Code for IBM i). Rester en HTTP sur réseau ouvert expose profil et mot de passe.
 - Non vérifié ailleurs : page job-i seule consultée (relevés chiffrés sur une machine de formation 7.5 TR8).
 <!-- AUTO:END -->
 

@@ -14,12 +14,12 @@
 <!-- TOC:END -->
 
 ## Offres d'emploi  ([toutes](https://job-i.fr/offres-emploi-ibm-i), [par département](https://job-i.fr/emploi-ibm-i))
-- Veille des offres IBM i en France (sources : API France Travail et Adzuna, sans scraping) ; 144 offres au 2026-11-23 en début d'après-midi, puis **133 offres localisées dans 30 départements** sur la page « par département » relevée plus tard le même jour (le nombre varie : mises à jour plusieurs fois par jour) ; 176 le 2026-11-17 ; page de liste : 24 offres du 17 au 22/11, départements les plus fournis : Paris, Hauts-de-Seine, Rhône, Loire-Atlantique, Ille-et-Vilaine ; CDI majoritaires, salaires publiés ~36-60 k€/an ou 400-450 €/j en freelance).
+- Veille des offres IBM i en France (sources : France Travail, Adzuna et Jooble, sans scraping) ; **152 offres localisées dans 31 départements** au 2026-12-01 (le nombre varie : mises à jour plusieurs fois par jour) ; 133 au 2026-11-23, 176 au 2026-11-17 ; top départements : Paris 28, Hauts-de-Seine 21, Nord 14, Loire-Atlantique 11, Rhône 11, Alpes-Maritimes 6, Bas-Rhin 6 ; CDI majoritaires, salaires publiés ~36-60 k€/an ou 400-450 €/j en freelance.
 - Profils recherchés : RPG, CL, SQL, COBOL ; relève des développeurs historiques.
 
 ## Se former  ([source](https://job-i.fr/se-former-ibm-i))
-- Un centre de formation de Montpellier (nom masqué) : alternance RNCP niveau 6 sans prérequis IBM i ; POEI France Travail ; formations courtes.
-- Autres : OCSI Academy (bootcamp consultant IBM i), Volubis (formation continue), CFD Innovation (PHP, Node.js, DB2 Web Query).
+- Un centre de formation de Montpellier (nom masqué) : alternance RNCP niveau 6, Qualiopi ; financements POEI France Travail / OPCO, sans prérequis IBM i ; mis en avant sur la page.
+- Autres : OCSI Academy (bootcamp « Pépinière i », Paris), Volubis (formation continue), CFD Innovation (PHP, Node.js, DB2 Web Query).
 - Étapes : identifier le statut/financement → consulter les programmes → candidater.
 
 ## Structure du site (pour retrouver une fiche)

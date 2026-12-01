@@ -15,8 +15,8 @@
 
 ## Compiler un source RPG contenant du SQL : CRTSQLRPGI  ([source](https://job-i.fr/commandes-ibm-i/crtsqlrpgi))
 - Lance le **précompilateur SQL** sur le source RPG, crée un membre temporaire, puis appelle le compilateur ILE RPG pour produire un programme, un module ou un programme de service.
-- Paramètres : `OBJ` (obligatoire), `SRCFILE` / `SRCMBR` (défaut `QRPGLESRC`), `SRCSTMF` (source dans l'IFS), `COMMIT`, `OBJTYPE` (`*PGM`, `*SRVPGM`, `*MODULE`), `OUTPUT` (`*PRINT` pour la liste), `DBGVIEW`, `REPLACE` (`*YES` par défaut), `COMPILEOPT`, `RPGPPOPT`.
-- Pièges : si le précompilateur dépasse la gravité `GENLVL` (10 par défaut), le compilateur n'est pas appelé ; avec `SRCSTMF`, les `/COPY` ne sont pas développés sans `RPGPPOPT` ; `*SRVPGM` exige un membre de même nom dans `QSRVSRC` ; `COMMIT(*NONE)` obligatoire si le programme contient `DROP SCHEMA`.
+- Paramètres clés (défauts) : `OBJ` (obligatoire), `SRCFILE`/`SRCMBR` (`QRPGLESRC`/`*OBJ`), `SRCSTMF` (IFS), `COMMIT(*CHG)`, `OBJTYPE(*PGM)`, `OUTPUT(*PRINT)`, `DBGVIEW(*NONE)`, `REPLACE(*YES)`, `GENLVL(10)`, `CLOSQLCSR(*ENDACTGRP)`, `DECRESULT(31 31 0)`, `DECFLTRND(*HALFEVEN)`, `TGTRLS(*CURRENT)`.
+- Pièges : si le précompilateur dépasse `GENLVL`, le compilateur n'est pas appelé ; avec `SRCSTMF`, les `/COPY` ne sont pas développés sans `RPGPPOPT(*LVL1)` ou `(*LVL2)` ; `*SRVPGM` exige un membre de même nom dans `QSRVSRC` ; `COMMIT(*NONE)` obligatoire si le programme contient `DROP SCHEMA`.
 
 ## Exécuter une instruction SQL : RUNSQL  ([source](https://job-i.fr/commandes-ibm-i/runsql))
 - Exécute **une** instruction (paramètre `SQL`, 5 000 octets maximum) en session 5250 ou dans un CL. Paramètres utiles : `COMMIT`, `NAMING` (`*SYS` bibliothèque/fichier, `*SQL` schéma.table), formats de date et d'heure.

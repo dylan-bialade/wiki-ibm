@@ -62,7 +62,9 @@ SELECT OBJNAME, OBJTYPE, OBJSIZE FROM TABLE(QSYS2.OBJECT_STATISTICS('MABIB','*AL
 (Requêtes adaptées : vérifier les noms de colonnes sur votre version.)
 
 ## Node.js + Db2 for i  ([source](https://job-i.fr/nodejs-ibm-i))
-- `yum -y install nodejs24`, `node -p process.platform` → `os400` ; connexion `idb-pconnector` (`*LOCAL`) avec `enableNumericTypeConversion: true` ; toujours des marqueurs `?`.
+- `yum -y install nodejs24 nodever` (v24.22.1, npm 11.19.1) ; `node -p process.platform` → `os400` ; depuis QSH : `export PATH=/QOpenSys/pkgs/bin:$PATH`.
+- Connexion Db2 locale : `idb-pconnector` (`*LOCAL`, sans mot de passe), `enableNumericTypeConversion: true`, pool via `DBPool` ; `idb-connector` : variante synchrone ; `itoolkit` : appel de programmes RPG/CL via XMLSERVICE ; `odbc` : Db2 à distance. Toujours des marqueurs `?`.
+- Profil de service recommandé : `NODEAPP` (sans `*SECOFR`) ; architecture typique : HTTP Server en proxy TLS (port 3443) → Node.js (127.0.0.1:3030).
 <!-- AUTO:END -->
 
 ## Mes exemples
