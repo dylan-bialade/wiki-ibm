@@ -68,6 +68,7 @@
 - État des lieux avant commande : `QSYS2.GROUP_PTF_INFO`, `QSYS2.SOFTWARE_PRODUCT_INFO`, `SYSTOOLS.GROUP_PTF_CURRENCY` (si accès Internet). Commande Fix Central : série `DSPSYSVAL QSRLNBR`, type `WRKHDWRSC TYPE(*PRC)`.
 - Avant installation : machine côté B (`DSPPTF LICPGM(5770999)`), aucune PTF en statut LOADED, `SAVSYS` avant une Technology Refresh. Images copiées dans un sous-répertoire IFS dédié (sans option UTF-8 d'ACS), puis `VFYIMGCLG TYPE(*PTF) SORT(*YES)`.
 - Précautions : toujours IPL sur le côté B, lire le PSP avant de commander ; groupes HIPER et Sécurité changent plusieurs fois par mois ; numéros de groupes différents en 7.4 / 7.6 (synthèse job-i, non recoupée avec ibm.com).
+- Compléments (page lue le 2026-11-20, synthèse job-i non recoupée avec ibm.com) : PTF **immédiate** ou **différée** (le microcode 5770999 est toujours différé) ; groupes cités pour 7.5 : `SF99959` (HIPER), `SF99958` (sécurité), `SF99957` (Technology Refresh), PSP `SF98750` ; unité optique virtuelle type 632B (`CRTDEVOPT RSRCNAME(*VRT)`), ne pas toucher à la 632C ; pièges : `RESTART(*NO)` avec `INSPTF` → CPF0006, application permanente trop tôt → CPF3575.
 
 ## Performances  ([source](https://job-i.fr/performances-ibm-i))
 - Mesurer avant de régler : Collection Services, `ACTIVE_JOB_INFO`, `MEMORY_POOL_INFO`, `WRKSYSACT`.
@@ -80,6 +81,8 @@
 - Ports : 2001 (redirection), 2002 (Navigator HTTP), 2003 (HTTPS), 2004 (ADMIN2), 2006 (DCM), 2008 (ADMIN4).
 - Erreurs : NAV_300068 (nom d'hôte complet introuvable) → `ADDTCPHTE` (IP + nom complet + nom court) ; NAV_209003 (ADMIN1 sur port non sécurisé) ; NAV_201001 (nœud non chiffré, à imposer par PTF future).
 - Session : délai 30 min par défaut (réglable de 5 à 720), 5 sessions simultanées par utilisateur (1 à 25) ; chaque liste a un bouton SQL (ex. `QSYS2.ACTIVE_JOB_INFO`) ; pas de rubrique Base de données (SQL → ACS ou Code for IBM i). Rester en HTTP sur réseau ouvert expose profil et mot de passe.
+- TLS / certificats (page du 2026-12-04) : CA locale valide 3 650 jours (DCM : 2 à 7 300), certificat serveur 1 an à renouveler ; protocoles TLS 1.2 et 1.3 retenus ; relance d'ADMIN1 par `STRTCPSVR SERVER(*IAS) INSTANCE(ADMIN1)` (≈ 40 s avant réponse du port 2003) ; après installation de PTF, `STRSBS QHTTPSVR` si le sous-système a été arrêté.
+- Fonctions (page du 2026-12-06) : tableau de bord (UC, ASP système, licence), travaux / sous-systèmes / OUTQ (équivalents WRKACTJOB, DSPJOBLOG, WRKSBS, WRKOUTQ), spools en PDF, QSYSOPR, valeurs système, groupes de PTF, serveurs TCP/IP, IFS, profils, journal d'audit, historique UC (Collection Services). Prérequis : nom complet résolu (DNS ou table d'hôtes), sinon NAV_300068.
 - Non vérifié ailleurs : page job-i seule consultée (relevés chiffrés sur une machine de formation 7.5 TR8).
 <!-- AUTO:END -->
 

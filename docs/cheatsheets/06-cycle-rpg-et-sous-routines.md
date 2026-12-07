@@ -42,6 +42,7 @@
 - Pièges : ne pas initialiser un calcul `L1` avant le premier groupe (utiliser `1P` ou des calculs de détail conditionnés) ; une zone éditée peut en recouvrir une autre sans message ; en RPG/400 avec fichier externe, la ligne I porte le nom externe et le nom RPG aux bonnes positions ; sans cycle, mettre `*INLR = *ON` ou `RETURN` (sinon boucle ; `RETURN` seul laisse les fichiers ouverts).
 - Pour le code neuf, job-i conseille la boucle explicite : `READ` + `DOW NOT %EOF`.
 - **`MR`** : concordance avec un fichier secondaire (`IS`) sur les zones `M1` à `M9`. **Erreur RPG1031** : le fichier secondaire n'est pas trié sur la zone de concordance ; en batch, la réponse par défaut annule le programme. Exemple de concordance : `CYCDEMO` ci-dessous (constat dans le code du dépôt).
+- **Format libre** (d'après job-i, page lue le 2026-11-20) : les spécifications H, F, D et P passent en format libre par PTF sur 7.1 (2013) ; I et O restent en colonnes. Full free : PTF sur 7.1/7.2 (7.2 TR3), d'origine en 7.3. Un fichier `IP` se déclare en spécification F colonnée (pas `DCL-F`).
 - **Aujourd'hui** : le cycle tourne toujours sur IBM i 7.5 et 7.6 ; une boucle explicite (`READ` + `DOW`) reste préférable pour du code qui évolue souvent. Le débogueur s'arrête aussi sur des lignes non exécutées : seules les lignes de sortie prouvent qu'un total est imprimé.
 
 ## Sous-routines BEGSR / ENDSR / EXSR  ([source](https://job-i.fr/instructions-rpg/begsr))
@@ -50,6 +51,9 @@
 - Piège : un même indice de boucle utilisé par l'appelant et le sous-programme donne un résultat faux sans erreur ; nommer à part les variables du sous-programme.
 - `LEAVESR` quitte le sous-programme immédiatement ; aucun indicateur ni fonction d'état n'est positionné ; les zones modifiées restent modifiées. Instructions voisines citées par la page : `EXSR`, `ENDSR`, `RETURN`, `CALLP`, `MONITOR`.
 - Pour le code neuf, job-i recommande une **procédure** (`DCL-PROC`) plutôt qu'un sous-programme. **`*INZSR`** : nom réservé, jamais appelé par `EXSR` ; il s'exécute une seule fois, à l'initialisation du programme, avant le premier calcul. `CASxx` n'est pas traité par la page.
+- RPG IV colonné : le nom du sous-programme se place en facteur 1 (colonnes 12 à 25), le code opération en colonnes 26 à 35.
+- Exemples de la page (testés selon elle, CRTBNDRPG, IBM i 7.5, page mise à jour le 2026-11-18) : `EXSR` + `LEAVESR` sur des clients à solde nul ; indice `i` partagé qui interrompt la boucle ; `*INZSR` qui initialise un taux avant le premier calcul. Résultats identiques en full free et en colonné.
+- Noms réservés (page du 2026-12-06) : `*INZSR` et `*PSSR` existent aussi en RPG III. Usage typique de `LEAVESR` : sortie anticipée sur condition (`IF solde <= 0; LEAVESR; ENDIF;`) sans imbriquer le reste du traitement.
 - La page donne ses exemples en full free et en colonné (testés sur IBM i 7.5) ; en RPG III, le nom d'un sous-programme est limité à 6 caractères (selon la page, résumé non relu en entier).
 <!-- AUTO:END -->
 
