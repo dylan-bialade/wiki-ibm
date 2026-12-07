@@ -1,17 +1,17 @@
 # Wiki IBM i : contexte complet pour un assistant
 
-Genere le 2026-12-07 11:40 a partir du depot https://github.com/dylan-bialade/wiki-ibm (public). Source de verite : le depot ; ce fichier n'en est qu'un extrait lisible d'un seul tenant.
+Genere le 2026-12-07 16:44 a partir du depot https://github.com/dylan-bialade/wiki-ibm (public). Source de verite : le depot ; ce fichier n'en est qu'un extrait lisible d'un seul tenant.
 Usage : donne ce fichier a l'assistant (instructions de projet, piece jointe, ou URL brute https://raw.githubusercontent.com/dylan-bialade/wiki-ibm/main/llms-full.txt). Les sources de code converties (sources/) et les index detailles ne sont PAS inclus : voir llms.txt et docs/exemples/INDEX-SOURCES.md dans le depot.
 
-ATTENTION : ce fichier fait environ 292 Ko. LIS-LE EN ENTIER (par morceaux si ta lecture est tronquee) ou cherche chaque mot-cle technique avant de repondre ; ne dis jamais que le wiki ne contient rien sans avoir cherche. Les derniers fichiers (cours du cycle, manques) comptent autant que les premiers.
+ATTENTION : ce fichier fait environ 289 Ko. LIS-LE EN ENTIER (par morceaux si ta lecture est tronquee) ou cherche chaque mot-cle technique avant de repondre ; ne dis jamais que le wiki ne contient rien sans avoir cherche. Les derniers fichiers (cours du cycle, manques) comptent autant que les premiers.
 Table des matieres (ordre du fichier) :
 - README.md (16 Ko)
-- docs/SOMMAIRE.md (20 Ko)
+- docs/SOMMAIRE.md (19 Ko)
 - docs/formation/README.md (32 Ko)
 - CLAUDE.md (19 Ko)
 - docs/cheatsheets/README.md (7 Ko)
 - docs/cheatsheets/01-comprendre-ibm-i.md (8 Ko)
-- docs/cheatsheets/02-reference-systeme.md (4 Ko)
+- docs/cheatsheets/02-reference-systeme.md (3 Ko)
 - docs/cheatsheets/03-rpg-par-version.md (10 Ko)
 - docs/cheatsheets/04-db2-for-i-et-sql.md (5 Ko)
 - docs/cheatsheets/05-emploi-et-formation.md (2 Ko)
@@ -32,10 +32,10 @@ Table des matieres (ordre du fichier) :
 - docs/rapports/MANQUES.md (7 Ko)
 - docs/exemples/CYCLE-GAP-EXEMPLES.md (2 Ko)
 - docs/guides/CYCLE-RPG.md (26 Ko)
-- docs/guides/IMPRESSION-RPG.md (19 Ko)
-- docs/guides/SQL-AVANCE.md (9 Ko)
-- docs/guides/ILE-ET-SERVICES-WEB.md (32 Ko)
-- docs/assistant/ASSISTANT-ET-AUTOMATISATION.md (17 Ko)
+- docs/guides/IMPRESSION-RPG.md (18 Ko)
+- docs/guides/SQL-AVANCE.md (8 Ko)
+- docs/guides/ILE-ET-SERVICES-WEB.md (31 Ko)
+- docs/assistant/ASSISTANT-ET-AUTOMATISATION.md (16 Ko)
 - contributions/README.md (4 Ko)
 - docs/apports/README.md (1 Ko)
 
@@ -410,7 +410,7 @@ Code converti, comparaisons entre bibliothèques et contributions.
 Ce que le wiki vérifie automatiquement et ce qui lui manque.
 
 - [Manques des fiches](rapports/MANQUES.md) : Termes utilisés dans le code et absents des fiches (généré).
-  - [Commandes CL : 70 manquants sur 115 utilises](rapports/MANQUES.md#commandes-cl--70-manquants-sur-115-utilises)
+  - [Commandes CL : 69 manquants sur 115 utilises](rapports/MANQUES.md#commandes-cl--69-manquants-sur-115-utilises)
   - [Instructions / fonctions RPG (reconnues par job-i) : 45 manquants sur 113 utilises](rapports/MANQUES.md#instructions--fonctions-rpg-reconnues-par-job-i--45-manquants-sur-113-utilises)
   - [Messages (MONMSG, SQLCODE...) : 66 manquants sur 82 utilises](rapports/MANQUES.md#messages-monmsg-sqlcode--66-manquants-sur-82-utilises)
   - [Services SQL (QSYS2, SYSTOOLS) : 80 manquants sur 91 utilises](rapports/MANQUES.md#services-sql-qsys2-systools--80-manquants-sur-91-utilises)
@@ -1711,10 +1711,10 @@ Chaîne de restauration rapide fictive ; l'épreuve se déroule dans un environn
 === FICHIER : docs/rapports/MANQUES.md ===
 # Ce qui manque dans les fiches (utilise dans le code, absent des fiches)
 
-Genere le 2026-12-06 14:15 a partir de 1519 sources. Un terme est 'manquant' s'il n'apparait dans aucune fiche 01-05. Les comptes sont des occurrences dans le code ; voir 'Bibliotheques' pour la dispersion. Heuristique : verifier chaque terme sur job-i.fr avant d'ecrire la fiche.
+Genere le 2026-12-07 16:44 a partir de 1519 sources. Un terme est 'manquant' s'il n'apparait dans aucune fiche 01-05. Les comptes sont des occurrences dans le code ; voir 'Bibliotheques' pour la dispersion. Heuristique : verifier chaque terme sur job-i.fr avant d'ecrire la fiche.
 
 
-## Commandes CL : 70 manquants sur 115 utilises
+## Commandes CL : 69 manquants sur 115 utilises
 
 | Terme | Occurrences | Bibliotheques |
 |---|---|---|
@@ -1751,7 +1751,6 @@ Genere le 2026-12-06 14:15 a partir de 1519 sources. Un terme est 'manquant' s'i
 | DOUNTIL | 5 | 4 |
 | RMVLIBLE | 5 | 4 |
 | RTVMBRD | 5 | 2 |
-| STRSBS | 5 | 3 |
 | CALLPRC | 4 | 1 |
 | CALLSUBR | 4 | 3 |
 | DLYJOB | 4 | 2 |
@@ -1763,6 +1762,7 @@ Genere le 2026-12-06 14:15 a partir de 1519 sources. Un terme est 'manquant' s'i
 | CRTDSPF | 3 | 3 |
 | SNDMSG | 3 | 2 |
 | STRPCCMD | 3 | 1 |
+| ADDENVVAR | 2 | 1 |
 
 ## Instructions / fonctions RPG (reconnues par job-i) : 45 manquants sur 113 utilises
 
@@ -1987,7 +1987,7 @@ Genere le 2026-12-06 14:15 a partir de 1519 sources. Un terme est 'manquant' s'i
 === FICHIER : docs/exemples/CYCLE-GAP-EXEMPLES.md ===
 # Exemples du cycle RPG (cycle GAP) dans les bibliotheques
 
-Genere le 2026-12-06 14:15. Detection : un fichier **primaire** (IP) ou **secondaire** (IS) en specification F dans un source en colonnes. Explication du cycle : [fiche 03](../cheatsheets/03-rpg-par-version.md) et [job-i.fr](https://job-i.fr/cycle-gap-rpg). Detection heuristique : a confirmer en ouvrant le source.
+Genere le 2026-12-07 16:44. Detection : un fichier **primaire** (IP) ou **secondaire** (IS) en specification F dans un source en colonnes. Explication du cycle : [fiche 03](../cheatsheets/03-rpg-par-version.md) et [job-i.fr](https://job-i.fr/cycle-gap-rpg). Detection heuristique : a confirmer en ouvrant le source.
 
 | Bibliotheque | Membre | Type | Lignes | Primaire (IP) | Secondaire (IS) | Niveaux (L1-L9) | 1P | OF | Source |
 |---|---|---|---|---|---|---|---|---|---|
