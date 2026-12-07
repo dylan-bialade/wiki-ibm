@@ -80,6 +80,7 @@
 - Ports : 2001 (redirection), 2002 (Navigator HTTP), 2003 (HTTPS), 2004 (ADMIN2), 2006 (DCM), 2008 (ADMIN4).
 - Erreurs : NAV_300068 (nom d'hôte complet introuvable) → `ADDTCPHTE` (IP + nom complet + nom court) ; NAV_209003 (ADMIN1 sur port non sécurisé) ; NAV_201001 (nœud non chiffré, à imposer par PTF future).
 - Session : délai 30 min par défaut (réglable de 5 à 720), 5 sessions simultanées par utilisateur (1 à 25) ; chaque liste a un bouton SQL (ex. `QSYS2.ACTIVE_JOB_INFO`) ; pas de rubrique Base de données (SQL → ACS ou Code for IBM i). Rester en HTTP sur réseau ouvert expose profil et mot de passe.
+- Fonctions (page du 2026-12-06) : tableau de bord (UC, ASP système, licence), travaux / sous-systèmes / OUTQ (équivalents WRKACTJOB, DSPJOBLOG, WRKSBS, WRKOUTQ), spools en PDF, QSYSOPR, valeurs système, groupes de PTF, serveurs TCP/IP, IFS, profils, journal d'audit, historique UC (Collection Services). Prérequis : nom complet résolu (DNS ou table d'hôtes), sinon NAV_300068.
 - Non vérifié ailleurs : page job-i seule consultée (relevés chiffrés sur une machine de formation 7.5 TR8).
 <!-- AUTO:END -->
 

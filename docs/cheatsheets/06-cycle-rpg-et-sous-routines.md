@@ -50,6 +50,7 @@
 - Piège : un même indice de boucle utilisé par l'appelant et le sous-programme donne un résultat faux sans erreur ; nommer à part les variables du sous-programme.
 - `LEAVESR` quitte le sous-programme immédiatement ; aucun indicateur ni fonction d'état n'est positionné ; les zones modifiées restent modifiées. Instructions voisines citées par la page : `EXSR`, `ENDSR`, `RETURN`, `CALLP`, `MONITOR`.
 - Pour le code neuf, job-i recommande une **procédure** (`DCL-PROC`) plutôt qu'un sous-programme. **`*INZSR`** : nom réservé, jamais appelé par `EXSR` ; il s'exécute une seule fois, à l'initialisation du programme, avant le premier calcul. `CASxx` n'est pas traité par la page.
+- Noms réservés (page du 2026-12-06) : `*INZSR` et `*PSSR` existent aussi en RPG III. Usage typique de `LEAVESR` : sortie anticipée sur condition (`IF solde <= 0; LEAVESR; ENDIF;`) sans imbriquer le reste du traitement.
 - La page donne ses exemples en full free et en colonné (testés sur IBM i 7.5) ; en RPG III, le nom d'un sous-programme est limité à 6 caractères (selon la page, résumé non relu en entier).
 <!-- AUTO:END -->
 
