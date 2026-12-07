@@ -1,21 +1,21 @@
 # Wiki IBM i : contexte complet pour un assistant
 
-Genere le 2026-12-06 14:15 a partir du depot https://github.com/dylan-bialade/wiki-ibm (public). Source de verite : le depot ; ce fichier n'en est qu'un extrait lisible d'un seul tenant.
+Genere le 2026-12-07 11:40 a partir du depot https://github.com/dylan-bialade/wiki-ibm (public). Source de verite : le depot ; ce fichier n'en est qu'un extrait lisible d'un seul tenant.
 Usage : donne ce fichier a l'assistant (instructions de projet, piece jointe, ou URL brute https://raw.githubusercontent.com/dylan-bialade/wiki-ibm/main/llms-full.txt). Les sources de code converties (sources/) et les index detailles ne sont PAS inclus : voir llms.txt et docs/exemples/INDEX-SOURCES.md dans le depot.
 
-ATTENTION : ce fichier fait environ 286 Ko. LIS-LE EN ENTIER (par morceaux si ta lecture est tronquee) ou cherche chaque mot-cle technique avant de repondre ; ne dis jamais que le wiki ne contient rien sans avoir cherche. Les derniers fichiers (cours du cycle, manques) comptent autant que les premiers.
+ATTENTION : ce fichier fait environ 292 Ko. LIS-LE EN ENTIER (par morceaux si ta lecture est tronquee) ou cherche chaque mot-cle technique avant de repondre ; ne dis jamais que le wiki ne contient rien sans avoir cherche. Les derniers fichiers (cours du cycle, manques) comptent autant que les premiers.
 Table des matieres (ordre du fichier) :
 - README.md (16 Ko)
-- docs/SOMMAIRE.md (19 Ko)
+- docs/SOMMAIRE.md (20 Ko)
 - docs/formation/README.md (32 Ko)
 - CLAUDE.md (19 Ko)
-- docs/cheatsheets/README.md (6 Ko)
-- docs/cheatsheets/01-comprendre-ibm-i.md (7 Ko)
-- docs/cheatsheets/02-reference-systeme.md (3 Ko)
+- docs/cheatsheets/README.md (7 Ko)
+- docs/cheatsheets/01-comprendre-ibm-i.md (8 Ko)
+- docs/cheatsheets/02-reference-systeme.md (4 Ko)
 - docs/cheatsheets/03-rpg-par-version.md (10 Ko)
 - docs/cheatsheets/04-db2-for-i-et-sql.md (5 Ko)
 - docs/cheatsheets/05-emploi-et-formation.md (2 Ko)
-- docs/cheatsheets/06-cycle-rpg-et-sous-routines.md (16 Ko)
+- docs/cheatsheets/06-cycle-rpg-et-sous-routines.md (17 Ko)
 - docs/cheatsheets/07-sql-embarque-en-rpg.md (6 Ko)
 - docs/cheatsheets/08-impression-et-printer-ibm-i.md (7 Ko)
 - docs/enonces/README.md (2 Ko)
@@ -32,10 +32,10 @@ Table des matieres (ordre du fichier) :
 - docs/rapports/MANQUES.md (7 Ko)
 - docs/exemples/CYCLE-GAP-EXEMPLES.md (2 Ko)
 - docs/guides/CYCLE-RPG.md (26 Ko)
-- docs/guides/IMPRESSION-RPG.md (18 Ko)
-- docs/guides/SQL-AVANCE.md (8 Ko)
-- docs/guides/ILE-ET-SERVICES-WEB.md (31 Ko)
-- docs/assistant/ASSISTANT-ET-AUTOMATISATION.md (16 Ko)
+- docs/guides/IMPRESSION-RPG.md (19 Ko)
+- docs/guides/SQL-AVANCE.md (9 Ko)
+- docs/guides/ILE-ET-SERVICES-WEB.md (32 Ko)
+- docs/assistant/ASSISTANT-ET-AUTOMATISATION.md (17 Ko)
 - contributions/README.md (4 Ko)
 - docs/apports/README.md (1 Ko)
 
@@ -828,7 +828,9 @@ Dès que tu détectes, **pendant n'importe quelle tâche**, une information qui 
 === FICHIER : docs/cheatsheets/README.md ===
 # Cheat sheets IBM i (d'après job-i.fr)
 
-Dernière mise à jour : 2026-12-01
+Dernière mise à jour : 2026-12-07
+- 2026-12-07 (bis) : intégration des régénérations en attente : fiche 01 Navigator for i (TLS et durées de validité, page du 2026-12-04) et PTF (groupes 7.5, unité 632B, pièges CPF0006 / CPF3575, page du 2026-11-20) ; fiche 06 BEGSR en RPG IV colonné et exemples testés (page du 2026-11-18), historique du format libre. Apport IWS non repris ici : déjà dans [ILE-ET-SERVICES-WEB](../guides/ILE-ET-SERVICES-WEB.md).
+- 2026-12-07 : pages job-i modifiées le 2026-12-06 (`/instructions-rpg/begsr`, `/navigator-for-i`) relues : fiche 06 (`*PSSR`, usage de `LEAVESR`) et fiche 01 (liste des fonctions Navigator) complétées ; aucun nombre ni règle contredits. `sitemap-messages.xml` : -789 URL signalées, fiche 02 non modifiée (comptes à recontrôler : 13 213 messages). Non vérifié : texte intégral des pages (synthèse d'outil).
 - 2026-12-01 : fiche 01 Navigator for i : ajout des ports 2004/2006/2008 (ADMIN2/DCM/ADMIN4), nouveaux codes d'erreur NAV_209003 et NAV_201001, paramètres de session (délai 30 min, 5 connexions simultanées). Fiche 04 Node.js : version v24.22.1 / npm 11.19.1, pool `DBPool`, profil `NODEAPP`, architecture proxy TLS (3443→3030). Fiche 05 : offres emploi 133 → **152 dans 31 départements** (Jooble ajouté comme source), top Paris 28, Hauts-de-Seine 21, Nord 14 ; Se former : Qualiopi + financement OPCO précisé, OCSI Academy « Pépinière i ». Fiche 07 CRTSQLRPGI : valeurs par défaut `CLOSQLCSR(*ENDACTGRP)`, `DECRESULT(31 31 0)`, `DECFLTRND(*HALFEVEN)`, `RPGPPOPT(*LVL1/LVL2)` précisé. Chiffres inchangés : commandes 1 830, messages 13 213 (107 fiches), services SQL 390, valeurs système 158, recettes 36, instructions RPG 54, fonctions 95, codes RPG III 79. Pas de nouvelle page job-i détectée.
 - 2026-11-23 (comparaison de texte, limites) : l'ancien texte des pages n'est pas conservé (le suivi ne garde que des empreintes) et aucun instantané d'archive n'existe : un **avant/après exact est impossible**. Contrôles faits à la place : (1) date de modification par page dans `sitemap-pages.xml` : 22 pages sources ont été modifiées le **2026-11-22** (api-systeme, as400-vs-ibm-i, coder-rpg-iii, cycle-gap-rpg, fichier-physique-pf, ile, installer-ptf, mots-edition, navigator-for-i, nodejs, objets, outq, performances, profils-utilisateurs, prototypes-rpg-pr-pi, securite, se-former, sous-fichier-rpg, travaux, zone-de-donnees-dtaara) ; `commandes-ibm-i` (2026-09-29) et `messages-ibm-i` (2026-09-30) n'ont pas de modification récente, `recettes-sql`, `services-sql` et `valeurs-systeme` n'ont pas de date dans ce sitemap ; (2) deux lectures successives du même jour donnent des pages identiques (pas de contenu qui varie à chaque lecture) ; (3) **les termes techniques entre accents graves cités dans les blocs AUTO** (commandes, paramètres, fonctions, services SQL) ont été cherchés dans les pages : tous présents, **aucune affirmation de fiche contredite ou retirée au niveau des termes** ; (4) la couverture des titres de sections n'est pas un indicateur de changement (les fiches résument, elles ne reprennent pas chaque section). **Non contrôlé** : reformulation du sens d'un paragraphe, nouveaux paragraphes non cités dans les fiches.
 - 2026-11-23 (relecture après la détection `Check-JobIUpdates` : 25 pages signalées modifiées depuis le 17/11) : tous les nombres des blocs AUTO des fiches 01, 02, 03, 04, 06 et 08 ont été recherchés dans le texte actuel de leurs pages job-i sources (34 pages relues) : **aucun nombre périmé** (hors exemples de code de la fiche 08 et règle de colonnes de la fiche 03, qui ne viennent pas d'une page). Fiche 05 : 133 offres localisées dans 30 départements relevées plus tard le même jour. **Non contrôlé** : les changements de texte sans nombre (reformulations, nouveaux paragraphes) : seul le contrôle des chiffres a été fait.
@@ -911,6 +913,7 @@ Dernière mise à jour : 2026-12-01
 - État des lieux avant commande : `QSYS2.GROUP_PTF_INFO`, `QSYS2.SOFTWARE_PRODUCT_INFO`, `SYSTOOLS.GROUP_PTF_CURRENCY` (si accès Internet). Commande Fix Central : série `DSPSYSVAL QSRLNBR`, type `WRKHDWRSC TYPE(*PRC)`.
 - Avant installation : machine côté B (`DSPPTF LICPGM(5770999)`), aucune PTF en statut LOADED, `SAVSYS` avant une Technology Refresh. Images copiées dans un sous-répertoire IFS dédié (sans option UTF-8 d'ACS), puis `VFYIMGCLG TYPE(*PTF) SORT(*YES)`.
 - Précautions : toujours IPL sur le côté B, lire le PSP avant de commander ; groupes HIPER et Sécurité changent plusieurs fois par mois ; numéros de groupes différents en 7.4 / 7.6 (synthèse job-i, non recoupée avec ibm.com).
+- Compléments (page lue le 2026-11-20, synthèse job-i non recoupée avec ibm.com) : PTF **immédiate** ou **différée** (le microcode 5770999 est toujours différé) ; groupes cités pour 7.5 : `SF99959` (HIPER), `SF99958` (sécurité), `SF99957` (Technology Refresh), PSP `SF98750` ; unité optique virtuelle type 632B (`CRTDEVOPT RSRCNAME(*VRT)`), ne pas toucher à la 632C ; pièges : `RESTART(*NO)` avec `INSPTF` → CPF0006, application permanente trop tôt → CPF3575.
 
 ## Performances  ([source](https://job-i.fr/performances-ibm-i))
 - Mesurer avant de régler : Collection Services, `ACTIVE_JOB_INFO`, `MEMORY_POOL_INFO`, `WRKSYSACT`.
@@ -923,6 +926,8 @@ Dernière mise à jour : 2026-12-01
 - Ports : 2001 (redirection), 2002 (Navigator HTTP), 2003 (HTTPS), 2004 (ADMIN2), 2006 (DCM), 2008 (ADMIN4).
 - Erreurs : NAV_300068 (nom d'hôte complet introuvable) → `ADDTCPHTE` (IP + nom complet + nom court) ; NAV_209003 (ADMIN1 sur port non sécurisé) ; NAV_201001 (nœud non chiffré, à imposer par PTF future).
 - Session : délai 30 min par défaut (réglable de 5 à 720), 5 sessions simultanées par utilisateur (1 à 25) ; chaque liste a un bouton SQL (ex. `QSYS2.ACTIVE_JOB_INFO`) ; pas de rubrique Base de données (SQL → ACS ou Code for IBM i). Rester en HTTP sur réseau ouvert expose profil et mot de passe.
+- TLS / certificats (page du 2026-12-04) : CA locale valide 3 650 jours (DCM : 2 à 7 300), certificat serveur 1 an à renouveler ; protocoles TLS 1.2 et 1.3 retenus ; relance d'ADMIN1 par `STRTCPSVR SERVER(*IAS) INSTANCE(ADMIN1)` (≈ 40 s avant réponse du port 2003) ; après installation de PTF, `STRSBS QHTTPSVR` si le sous-système a été arrêté.
+- Fonctions (page du 2026-12-06) : tableau de bord (UC, ASP système, licence), travaux / sous-systèmes / OUTQ (équivalents WRKACTJOB, DSPJOBLOG, WRKSBS, WRKOUTQ), spools en PDF, QSYSOPR, valeurs système, groupes de PTF, serveurs TCP/IP, IFS, profils, journal d'audit, historique UC (Collection Services). Prérequis : nom complet résolu (DNS ou table d'hôtes), sinon NAV_300068.
 - Non vérifié ailleurs : page job-i seule consultée (relevés chiffrés sur une machine de formation 7.5 TR8).
 <!-- AUTO:END -->
 
@@ -1238,6 +1243,7 @@ SELECT OBJNAME, OBJTYPE, OBJSIZE FROM TABLE(QSYS2.OBJECT_STATISTICS('MABIB','*AL
 - Pièges : ne pas initialiser un calcul `L1` avant le premier groupe (utiliser `1P` ou des calculs de détail conditionnés) ; une zone éditée peut en recouvrir une autre sans message ; en RPG/400 avec fichier externe, la ligne I porte le nom externe et le nom RPG aux bonnes positions ; sans cycle, mettre `*INLR = *ON` ou `RETURN` (sinon boucle ; `RETURN` seul laisse les fichiers ouverts).
 - Pour le code neuf, job-i conseille la boucle explicite : `READ` + `DOW NOT %EOF`.
 - **`MR`** : concordance avec un fichier secondaire (`IS`) sur les zones `M1` à `M9`. **Erreur RPG1031** : le fichier secondaire n'est pas trié sur la zone de concordance ; en batch, la réponse par défaut annule le programme. Exemple de concordance : `CYCDEMO` ci-dessous (constat dans le code du dépôt).
+- **Format libre** (d'après job-i, page lue le 2026-11-20) : les spécifications H, F, D et P passent en format libre par PTF sur 7.1 (2013) ; I et O restent en colonnes. Full free : PTF sur 7.1/7.2 (7.2 TR3), d'origine en 7.3. Un fichier `IP` se déclare en spécification F colonnée (pas `DCL-F`).
 - **Aujourd'hui** : le cycle tourne toujours sur IBM i 7.5 et 7.6 ; une boucle explicite (`READ` + `DOW`) reste préférable pour du code qui évolue souvent. Le débogueur s'arrête aussi sur des lignes non exécutées : seules les lignes de sortie prouvent qu'un total est imprimé.
 
 ## Sous-routines BEGSR / ENDSR / EXSR  ([source](https://job-i.fr/instructions-rpg/begsr))
@@ -1246,6 +1252,9 @@ SELECT OBJNAME, OBJTYPE, OBJSIZE FROM TABLE(QSYS2.OBJECT_STATISTICS('MABIB','*AL
 - Piège : un même indice de boucle utilisé par l'appelant et le sous-programme donne un résultat faux sans erreur ; nommer à part les variables du sous-programme.
 - `LEAVESR` quitte le sous-programme immédiatement ; aucun indicateur ni fonction d'état n'est positionné ; les zones modifiées restent modifiées. Instructions voisines citées par la page : `EXSR`, `ENDSR`, `RETURN`, `CALLP`, `MONITOR`.
 - Pour le code neuf, job-i recommande une **procédure** (`DCL-PROC`) plutôt qu'un sous-programme. **`*INZSR`** : nom réservé, jamais appelé par `EXSR` ; il s'exécute une seule fois, à l'initialisation du programme, avant le premier calcul. `CASxx` n'est pas traité par la page.
+- RPG IV colonné : le nom du sous-programme se place en facteur 1 (colonnes 12 à 25), le code opération en colonnes 26 à 35.
+- Exemples de la page (testés selon elle, CRTBNDRPG, IBM i 7.5, page mise à jour le 2026-11-18) : `EXSR` + `LEAVESR` sur des clients à solde nul ; indice `i` partagé qui interrompt la boucle ; `*INZSR` qui initialise un taux avant le premier calcul. Résultats identiques en full free et en colonné.
+- Noms réservés (page du 2026-12-06) : `*INZSR` et `*PSSR` existent aussi en RPG III. Usage typique de `LEAVESR` : sortie anticipée sur condition (`IF solde <= 0; LEAVESR; ENDIF;`) sans imbriquer le reste du traitement.
 - La page donne ses exemples en full free et en colonné (testés sur IBM i 7.5) ; en RPG III, le nom d'un sous-programme est limité à 6 caractères (selon la page, résumé non relu en entier).
 <!-- AUTO:END -->
 
