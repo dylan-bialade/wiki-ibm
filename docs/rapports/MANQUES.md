@@ -1,11 +1,11 @@
 # Ce qui manque dans les fiches (utilise dans le code, absent des fiches)
 
-Genere le 2026-12-06 14:15 a partir de 1519 sources. Un terme est 'manquant' s'il n'apparait dans aucune fiche 01-05. Les comptes sont des occurrences dans le code ; voir 'Bibliotheques' pour la dispersion. Heuristique : verifier chaque terme sur job-i.fr avant d'ecrire la fiche.
+Genere le 2026-12-09 18:44 a partir de 1519 sources. Un terme est 'manquant' s'il n'apparait dans aucune fiche 01-05. Les comptes sont des occurrences dans le code ; voir 'Bibliotheques' pour la dispersion. Heuristique : verifier chaque terme sur job-i.fr avant d'ecrire la fiche.
 
 <!-- TOC:START -->
 **Sommaire** (retour : [sommaire general](../SOMMAIRE.md))
 
-- [Commandes CL : 70 manquants sur 115 utilises](#commandes-cl--70-manquants-sur-115-utilises)
+- [Commandes CL : 69 manquants sur 115 utilises](#commandes-cl--69-manquants-sur-115-utilises)
 - [Instructions / fonctions RPG (reconnues par job-i) : 45 manquants sur 113 utilises](#instructions--fonctions-rpg-reconnues-par-job-i--45-manquants-sur-113-utilises)
 - [Messages (MONMSG, SQLCODE...) : 66 manquants sur 82 utilises](#messages-monmsg-sqlcode--66-manquants-sur-82-utilises)
 - [Services SQL (QSYS2, SYSTOOLS) : 80 manquants sur 91 utilises](#services-sql-qsys2-systools--80-manquants-sur-91-utilises)
@@ -13,7 +13,7 @@ Genere le 2026-12-06 14:15 a partir de 1519 sources. Un terme est 'manquant' s'i
 - [Sources par type et bibliotheque](#sources-par-type-et-bibliotheque)
 <!-- TOC:END -->
 
-## Commandes CL : 70 manquants sur 115 utilises
+## Commandes CL : 69 manquants sur 115 utilises
 
 | Terme | Occurrences | Bibliotheques |
 |---|---|---|
@@ -50,7 +50,6 @@ Genere le 2026-12-06 14:15 a partir de 1519 sources. Un terme est 'manquant' s'i
 | DOUNTIL | 5 | 4 |
 | RMVLIBLE | 5 | 4 |
 | RTVMBRD | 5 | 2 |
-| STRSBS | 5 | 3 |
 | CALLPRC | 4 | 1 |
 | CALLSUBR | 4 | 3 |
 | DLYJOB | 4 | 2 |
@@ -62,6 +61,7 @@ Genere le 2026-12-06 14:15 a partir de 1519 sources. Un terme est 'manquant' s'i
 | CRTDSPF | 3 | 3 |
 | SNDMSG | 3 | 2 |
 | STRPCCMD | 3 | 1 |
+| ADDENVVAR | 2 | 1 |
 
 ## Instructions / fonctions RPG (reconnues par job-i) : 45 manquants sur 113 utilises
 
