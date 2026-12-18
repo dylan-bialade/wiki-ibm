@@ -14,7 +14,7 @@
 <!-- TOC:END -->
 
 ## Offres d'emploi  ([toutes](https://job-i.fr/offres-emploi-ibm-i), [par département](https://job-i.fr/emploi-ibm-i))
-- Veille des offres IBM i en France (sources : France Travail, Adzuna et Jooble, sans scraping) ; **152 offres localisées dans 31 départements** au 2026-12-01 (le nombre varie : mises à jour plusieurs fois par jour) ; 133 au 2026-11-23, 176 au 2026-11-17 ; top départements : Paris 28, Hauts-de-Seine 21, Nord 14, Loire-Atlantique 11, Rhône 11, Alpes-Maritimes 6, Bas-Rhin 6 ; CDI majoritaires, salaires publiés ~36-60 k€/an ou 400-450 €/j en freelance.
+- Veille des offres IBM i en France (sources : France Travail, Adzuna et Jooble, sans scraping) ; **177 offres localisées dans 30 départements** au 2026-12-18 (le nombre varie : mises à jour plusieurs fois par jour) ; 152 au 2026-12-01, 133 au 2026-11-23, 176 au 2026-11-17 ; top départements : Paris 25, Nord 17, Hauts-de-Seine 17, Loire-Atlantique 15, Rhône 12, Bas-Rhin 10, Alpes-Maritimes 8, Seine-Maritime 8 ; CDI majoritaires, salaires publiés ~36-60 k€/an ou 400-450 €/j en freelance.
 - Profils recherchés : RPG, CL, SQL, COBOL ; relève des développeurs historiques.
 
 ## Se former  ([source](https://job-i.fr/se-former-ibm-i))
