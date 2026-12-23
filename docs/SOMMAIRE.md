@@ -70,6 +70,7 @@ Syntaxe, commandes et concepts IBM i, avec une zone « Mes exemples » par fiche
   - [PTF  (source)](cheatsheets/01-comprendre-ibm-i.md#ptf--source)
   - [Performances  (source)](cheatsheets/01-comprendre-ibm-i.md#performances--source)
   - [Navigator for i  (source)](cheatsheets/01-comprendre-ibm-i.md#navigator-for-i--source)
+  - [Certificat SSL/TLS  (source)](cheatsheets/01-comprendre-ibm-i.md#certificat-ssltls--source)
   - [Mes exemples](cheatsheets/01-comprendre-ibm-i.md#mes-exemples)
 - [02 Référence système](cheatsheets/02-reference-systeme.md) : Commandes CL, messages CPF/MCH, valeurs système.
   - [Commandes CL  (source) — 1 830 fiches](cheatsheets/02-reference-systeme.md#commandes-cl--source--1-830-fiches)
@@ -187,7 +188,7 @@ Code converti, comparaisons entre bibliothèques et contributions.
 Ce que le wiki vérifie automatiquement et ce qui lui manque.
 
 - [Manques des fiches](rapports/MANQUES.md) : Termes utilisés dans le code et absents des fiches (généré).
-  - [Commandes CL : 70 manquants sur 115 utilises](rapports/MANQUES.md#commandes-cl--70-manquants-sur-115-utilises)
+  - [Commandes CL : 69 manquants sur 115 utilises](rapports/MANQUES.md#commandes-cl--69-manquants-sur-115-utilises)
   - [Instructions / fonctions RPG (reconnues par job-i) : 45 manquants sur 113 utilises](rapports/MANQUES.md#instructions--fonctions-rpg-reconnues-par-job-i--45-manquants-sur-113-utilises)
   - [Messages (MONMSG, SQLCODE...) : 66 manquants sur 82 utilises](rapports/MANQUES.md#messages-monmsg-sqlcode--66-manquants-sur-82-utilises)
   - [Services SQL (QSYS2, SYSTOOLS) : 80 manquants sur 91 utilises](rapports/MANQUES.md#services-sql-qsys2-systools--80-manquants-sur-91-utilises)

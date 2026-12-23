@@ -16,6 +16,7 @@
 - [PTF  (source)](#ptf--source)
 - [Performances  (source)](#performances--source)
 - [Navigator for i  (source)](#navigator-for-i--source)
+- [Certificat SSL/TLS  (source)](#certificat-ssltls--source)
 - [Mes exemples](#mes-exemples)
 <!-- TOC:END -->
 
@@ -84,6 +85,14 @@
 - TLS / certificats (page du 2026-12-04) : CA locale valide 3 650 jours (DCM : 2 à 7 300), certificat serveur 1 an à renouveler ; protocoles TLS 1.2 et 1.3 retenus ; relance d'ADMIN1 par `STRTCPSVR SERVER(*IAS) INSTANCE(ADMIN1)` (≈ 40 s avant réponse du port 2003) ; après installation de PTF, `STRSBS QHTTPSVR` si le sous-système a été arrêté.
 - Fonctions (page du 2026-12-06) : tableau de bord (UC, ASP système, licence), travaux / sous-systèmes / OUTQ (équivalents WRKACTJOB, DSPJOBLOG, WRKSBS, WRKOUTQ), spools en PDF, QSYSOPR, valeurs système, groupes de PTF, serveurs TCP/IP, IFS, profils, journal d'audit, historique UC (Collection Services). Prérequis : nom complet résolu (DNS ou table d'hôtes), sinon NAV_300068.
 - Non vérifié ailleurs : page job-i seule consultée (relevés chiffrés sur une machine de formation 7.5 TR8).
+## Certificat SSL/TLS  ([source](https://job-i.fr/certificat-ssl-ibm-i))
+- Sans certificat, le 5250 envoie le mot de passe en clair. Outil : DCM (`http://<système>:2006/dcm`, `https://…:2007/dcm` une fois TLS actif), magasin `*SYSTEM` ; droits spéciaux `*ALLOBJ` + `*SECADM` ; produits 5770-SS1 option 34, 5770-DG1, 5770-JV1 option 17 ; instance `*ADMIN` démarrée (`STRTCPSVR SERVER(*HTTP) HTTPSVR(*ADMIN)`). Sur le port 2006 les mots de passe passent en clair : tunnel SSH en attendant le 2007.
+- Autorité : locale (gratuite, racine à installer sur chaque poste) ou externe (CSR créée dans DCM, signée ailleurs ; importer racine, intermédiaire, puis certificat « Server or Client » ; fichiers déposés par Upload Certificate, CCSID 850). Noms alternatifs : nom complet (DCM refuse un nom sans point) et IP si besoin.
+- Affecter (Assign) le certificat à Telnet (`QIBM_QTV_TELNET_SERVER`, port 992) **et** aux serveurs hôtes (central 9470, connexion 9476, etc. 9471-9475) : Telnet seul ne suffit pas pour ACS (erreur MSGGEN004). Vue SQL : `QSYS2.CERTIFICATE_USAGE_INFO` (7.5). Instance HTTP : définition `QIBM_HTTP_SERVER_<INSTANCE>`, `SSLEngine On`, `SSLAppName`, redémarrage `STRTCPSVR SERVER(*HTTP) RESTART(*HTTP) HTTPSVR(<instance>)` ; Telnet et serveurs hôtes présentent le nouveau certificat dès l'affectation (constaté), IBM conseille pourtant de les redémarrer (`ENDTCPSVR`/`STRTCPSVR`, `ENDHOSTSVR`/`STRHOSTSVR`).
+- Contrôle : `openssl s_client -connect <hôte>:992 -CAfile ca.crt -verify_hostname <hôte>` ; code 0 = ok, 19 = autorité inconnue du poste, 62/64 = nom ou IP absents du certificat. Poste : empreinte vérifiée par un autre canal, puis `certutil -user -addstore Root ca.crt` (Windows), `update-ca-certificates` (Debian/Ubuntu) ; ACS : Outils > Gestion des clés (liste de confiance propre) ; connexion SSL cochée, port 992.
+- Renouvellement : DCM colore en jaune sous 90 jours ; `QSYS2.CERTIFICATE_INFO` (mot de passe `*NOPWD`) pour lister les échéances ; renouveler l'autorité locale oblige à recréer le certificat serveur et à réinstaller la racine partout. Un certificat expiré empêche le démarrage d'une instance HTTP en TLS (HTP8351, selon IBM).
+- Messages cités par la page : MSGGEN004, MSGSSL002 (ACS), ZUI_54036 / ZUI_13321 (assistant TLS), HTP8351 / HTP8083, CRYPT_E_NO_REVOCATION_CHECK (curl : `--ssl-no-revoke`).
+- Non vérifié ailleurs : page job-i seule consultée (relevés sur machines de formation 7.5, décembre 2026) ; les passages « selon IBM » n'ont pas été recoupés sur ibm.com ; `QSYS2.CERTIFICATE_USAGE_INFO` / `CERTIFICATE_INFO` absents de la fiche 04.
 <!-- AUTO:END -->
 
 ## Mes exemples
