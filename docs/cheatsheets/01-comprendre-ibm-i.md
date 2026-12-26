@@ -83,6 +83,7 @@
 - Session : délai 30 min par défaut (réglable de 5 à 720), 5 sessions simultanées par utilisateur (1 à 25) ; chaque liste a un bouton SQL (ex. `QSYS2.ACTIVE_JOB_INFO`) ; pas de rubrique Base de données (SQL → ACS ou Code for IBM i). Rester en HTTP sur réseau ouvert expose profil et mot de passe.
 - TLS / certificats (page du 2026-12-04) : CA locale valide 3 650 jours (DCM : 2 à 7 300), certificat serveur 1 an à renouveler ; protocoles TLS 1.2 et 1.3 retenus ; relance d'ADMIN1 par `STRTCPSVR SERVER(*IAS) INSTANCE(ADMIN1)` (≈ 40 s avant réponse du port 2003) ; après installation de PTF, `STRSBS QHTTPSVR` si le sous-système a été arrêté.
 - Fonctions (page du 2026-12-06) : tableau de bord (UC, ASP système, licence), travaux / sous-systèmes / OUTQ (équivalents WRKACTJOB, DSPJOBLOG, WRKSBS, WRKOUTQ), spools en PDF, QSYSOPR, valeurs système, groupes de PTF, serveurs TCP/IP, IFS, profils, journal d'audit, historique UC (Collection Services). Prérequis : nom complet résolu (DNS ou table d'hôtes), sinon NAV_300068.
+- Relevé du 2026-12-26 (page relue, aucun chiffre ou règle contredits) : menu de 14 rubriques, 33 serveurs TCP/IP listés, listes paginées par 100 ; TLS 1.0 et 1.1 à décocher (1.1 refusé au test, 1.2 et 1.3 acceptés) ; DCM refuse un nom alternatif court sans point (utiliser nom complet et IPv4) ; piège : lancer l'assistant TLS depuis un nœud portant un autre nom.
 - Non vérifié ailleurs : page job-i seule consultée (relevés chiffrés sur une machine de formation 7.5 TR8).
 <!-- AUTO:END -->
 
